@@ -1,0 +1,23 @@
+{
+  "submitted_utc": "2026-11-08T19:15:57.100104+00:00",
+  "submission": "submitted",
+  "parent_array": "25978767",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--job-name=r1108_collect",
+    "--dependency=afterany:25978767",
+    "--partition=short",
+    "--cpus-per-task=1",
+    "--mem=2G",
+    "--time=00:20:00",
+    "--output=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-11-08_oom_retry/logs/%x_%j.log",
+    "/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-11-08_oom_retry/collection-control/collect.sbatch"
+  ],
+  "collector_sha256": "07111357f1f7683663d7e1b2e9c6b453c57137b2d91160721dc3ccc686e6062f",
+  "check": "PASS: successful, OOM, missing and malformed rows stay distinct; exact source counts retained",
+  "stdout": "25978902\n",
+  "stderr": "",
+  "exit_code": 0,
+  "job_id": "25978902"
+}

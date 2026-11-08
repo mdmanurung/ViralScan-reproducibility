@@ -13,3 +13,5 @@ Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remai
 Read `analysis/round_2026-11-08/reconciliation.md` and `oom_retry_receipt.json`. Check `sacct -j 25978767` before collecting retries; require completion plus expected summary files. Do not relaunch completed tasks or reuse failed output trees. No remote push or merge was performed.
 
 Live telemetry recovered: use `sstat --allsteps -j 25978767`, or actual task-0 JobIDRaw `25978768`. `analysis/round_2026-11-08/live_usage_checkpoint.json` preserves two samples. Final retry summaries are still pending.
+
+Automatic collection submitted as 25978902 (afterany:25978767, 1 CPU, 2G, 20 minutes). It reads summary files only, writes data/runs/round_2026-11-08_oom_retry/collection/, preserves every failed/missing row, and makes no scientific adjudication. Check collection/receipt.json after it finishes; native retry outputs and failed attempts remain unchanged.

@@ -54,3 +54,9 @@ The target table is an exact per-sample lookup and execution audit. It is not a 
 ## Resume checkpoint
 
 Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remain pending. Task 0 extracted 26,978,706 target reads; raw competitive BAM and UMI-deduplicated FASTA exist. Final evidence summaries are not yet complete. See resume_checkpoint.json for scheduler state, live-use availability and file metadata.
+
+## Automatic result collection
+
+Automatic collection submitted as 25978902 (afterany:25978767, 1 CPU, 2G, 20 minutes). It reads summary files only, writes data/runs/round_2026-11-08_oom_retry/collection/, preserves every failed/missing row, and makes no scientific adjudication. Check collection/receipt.json after it finishes; native retry outputs and failed attempts remain unchanged.
+
+Runnable check: `python analysis/round_2026-11-08/check_oom_collector.py`.
