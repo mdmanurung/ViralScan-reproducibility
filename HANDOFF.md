@@ -11,3 +11,5 @@ Worktree: `.claude/worktrees/reconcile-2026-11-08`; branch `codex/reconcile-2026
 Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remain pending. Task 0 extracted 26,978,706 target reads; raw competitive BAM and UMI-deduplicated FASTA exist. Final evidence summaries are not yet complete. See resume_checkpoint.json for scheduler state, live-use availability and file metadata.
 
 Read `analysis/round_2026-11-08/reconciliation.md` and `oom_retry_receipt.json`. Check `sacct -j 25978767` before collecting retries; require completion plus expected summary files. Do not relaunch completed tasks or reuse failed output trees. No remote push or merge was performed.
+
+Live telemetry recovered: use `sstat --allsteps -j 25978767`, or actual task-0 JobIDRaw `25978768`. `analysis/round_2026-11-08/live_usage_checkpoint.json` preserves two samples. Final retry summaries are still pending.

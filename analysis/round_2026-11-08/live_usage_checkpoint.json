@@ -1,0 +1,26 @@
+{
+  "array_id": "25978767",
+  "samples": [
+    {
+      "captured_utc": "2026-11-08T18:36:56.718433+00:00",
+      "stdout": "JobID|AveCPU|MaxRSS|AveRSS\n25978768.extern|00:00:00|940K|884K\n25978768.batch|02:35:07|90156788K|90156788K\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "captured_utc": "2026-11-08T18:37:01.769274+00:00",
+      "stdout": "JobID|AveCPU|MaxRSS|AveRSS\n25978768.extern|00:00:00|940K|884K\n25978768.batch|02:35:12|90163328K|90163328K\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "batch": [
+    {
+      "JobID": "25978768.batch",
+      "AveCPU": "02:35:12",
+      "MaxRSS": "90163328K",
+      "AveRSS": "90163328K"
+    }
+  ],
+  "note": "Use --allsteps with array ID, or actual JobIDRaw 25978768 for task 0. Array task spelling in sstat previously returned a missing step."
+}
