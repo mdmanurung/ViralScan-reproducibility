@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-11-08T15:49:40.288282+00:00",
+  "target_rows_verified_against_raw_counts": 8,
+  "evidence_hashes_verified": 68,
+  "distinct_retry_inputs_verified": 9,
+  "unchanged_evidence_wrapper_snapshots": 2,
+  "native_cli_dry_runs": 9,
+  "bash_syntax": "pass",
+  "git_diff_check": "pass",
+  "confidence_adjudication": "pending_user_review",
+  "job_id": "25978767"
+}

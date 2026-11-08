@@ -6,13 +6,15 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `RECON-2026-11-08` — collected the eight target-verdict outputs and both matched negatives; refreshed scheduler states and preserved output hashes. Nine full-depth KSHV OOM calls submitted as 25978767_0-8 (256G, highmem, array throttle %1, fresh outputs); completion pending. Details and submission receipt: `analysis/round_2026-11-08/`. Review remains open; no scientific gate or default changed.
+
 - [~] `TARGET-VERDICT-01` (2026-11-04, user decision; branch `codex/round-2026-11-04-target-verdicts`): read-level verdicts on the EXPECTED virus of eight positive libraries
   (EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641, KSHV GSM5725695 / GSM5725696 / BC-1 GSM4682311, HPV16 SRR19537341 and HN18 SRR13419165) with
   `viralscan evidence --splice --host-gtf`, on the round 2026-11-02 `combined_off` arm (`combined_off_r2` for HSV-1 and GSM5725696). Package `13ea776` worktree
   (`data/pkg_13ea776`; main is `ed7da79`, evidence/splice/strand code identical by `git diff`). GSM5725696 (23.7 M HHV-8 molecules, OOM at 24G/48G) runs on a seeded
   20,000-molecule subset (`scripts/target_verdict_subset.py`, seed 20261104); the other seven run in full. Job 25950550 (HPV16 evidence) has no `--splice`; HPV16 gets its own splice run here.
   CONFIDENT = expected positive by design + predominantly virus-best + clean matched negative where one exists (viral_summary.tsv of SRR19537339 / HN01). Exploratory, not reportable (pre G3/G4 freeze).
-  Note, scripts and calls table: `analysis/round_2026-11-04/target_verdicts.md`. Jobs (2026-11-04): subset 25957773 (GSM5725696), libraries array 25957774 (rows 0-3,5-7), GSM5725696 evidence 25957775 (afterok 25957773). Results pending.
+  Note, scripts and calls table: `analysis/round_2026-11-04/target_verdicts.md`. Jobs (2026-11-04): subset 25957773 (GSM5725696), libraries array 25957774 (rows 0-3,5-7), GSM5725696 evidence 25957775 (afterok 25957773). All eight evidence jobs COMPLETED; results collected 2026-11-08. See `analysis/round_2026-11-08/reconciliation.md`. Technical collection done; confidence adjudication and user review remain open. The collector majority cut 0.5 is provisional.
 - [~] `SENS-CAL-01` (package row; result recorded here by user decision 2026-11-02, branch `codex/round-2026-11-02-sens`): iid-substitution arm run on the cat42d index.
   Measured capture matches `fragment_capture_exact` within about 1 point (best effective length L_eff = 88 for 90 nt reads; capture 1.00 at 0 %, 0.71 at 5 %, 0.25 at 10 %, 0.06 at 15 %);
   Luebbert's 55 % at 4.4 % is not reproduced (curve gives about 0.76). Clustered substitutions and the frozen WP5 index are not done. `analysis/round_2026-11-02/senscal01_capture.md`.
@@ -3808,7 +3810,8 @@ homology negatives cannot become probable/strong calls.
   completed. `--genome-dlist` is now documented as the *weakest* option: it cut
   `p_unique` 2.1 % -> 0.6 % (3.5x) to remove only 14 % of the anellovirus
   artifact, because a k-mer D-list cannot see diverged host sequence.
-- [ ] `HOST-05` — **open.** The sensitivity cost of the v3 STARsolo path is still
+- [~] `HOST-05` — **open.** The sensitivity cost of the v3 STARsolo path is still
+  - 2026-11-08 reconciliation: Recent tasks reconciled: four completed, four failed (three chemistry checks; one host-only cell-calling input). Non-OOM failures remain open. See `analysis/round_2026-11-08/reconciliation.md`.
   unmeasured. It blocks `MS-02`/`CMP-01`–`CMP-03` and the preregistered
   `D15`/`D16` endpoints; no number should be quoted for it until then.
   - 2026-11-02, moved from package PLAN (package row text at the move, verbatim in the quote; the package-code sub-rows `HOST-05a`/`b`/`d` are done there):
@@ -5661,14 +5664,18 @@ elapsed time: 2-4 weeks, dominated by downloads, queues, and comparator setup.
 
 ### WP6A — Public v3 reruns
 
-- [ ] `RUN-01` — HHV-6B `SRR20710641` under measured 10xv2 geometry (5′, reverse strand, R1 150 nt untrimmed).
+- [~] `RUN-01` — HHV-6B `SRR20710641` under measured 10xv2 geometry (5′, reverse strand, R1 150 nt untrimmed).
+  - 2026-11-08 reconciliation: All three primary arms now completed; two-step 25949103 completed 2026-11-08. Target evidence collected. Output validation and scientific review remain open. See `analysis/round_2026-11-08/reconciliation.md`.
   - 2026-11-02: user decision 2026-11-02: measured chemistry wins; R1 stays untrimmed. Measured in `data/runs/work/dsr_round1/chem/SRR20710641.json`: 10xv2 (88.2% on the bundled 10xv2 on-list; 9.7% 10xv3), 5p end, strand pilot `reverse` (45.5% vs 5.8% forward), R1 length 150, UMI 10. The earlier "10x v3" label was wrong.
-- [ ] `RUN-02` — EBV `SRR12682296` under measured 10x v2 geometry.
+- [~] `RUN-02` — EBV `SRR12682296` under measured 10x v2 geometry.
+  - 2026-11-08 reconciliation: All three primary arms completed; target evidence collected 2026-11-08. Output validation and scientific review remain open. See `analysis/round_2026-11-08/reconciliation.md`.
 - [x] `RUN-03` — HSV-1 `SRR8315713` under measured Drop-seq geometry.
   - 2026-11-02 (`codex/round-2026-11-02-hsv1`): four arms submitted on package de55424, jobs 25941198-25941201; see `analysis/round_2026-11-02/hsv1_SRR8315713.md`. Results pending; row stays open.
   - 2026-11-04: arms: the first try (25941198-25941200) FAILED on `--tchem auto` (Drop-seq has no kb technology); rerun with `--tchem off` (25941698-25941700, dirs `_r2`) COMPLETED. Molecule totals equal round 2 (`e7c1b08`) in every arm: HSV-1 32,014 (off), 32,023 (artefact), 34,562 (twostep), in 737 / 773 / 850 called-infected cells; HHV-2 53.8 / 53.8 / 59.3 molecules. SCAUTOQC-01 gate PASS on a4ca989 (25949687; see `SCAUTOQC-01-RUN`). DSR-02 on the 7 off-target calls: array 25949505_0-6 COMPLETED (the first array 25949114 FAILED on a spool path). HHV-2 152 virus-best / 0 host-best / 16 unaligned in all three arms, `sibling_or_host_ambiguity` 0.67 (not separable from the HSV-1 target); Cercopithecine herpesvirus 4 virus-best, hotspot flags; HPV29 (twostep) 1 virus-best / 4 host-best, `host_homology` 0.80. Closed 2026-11-04: all four arms, the SCAUTOQC gate and the DSR-02 verdicts are in `analysis/round_2026-11-02/hsv1_SRR8315713.md`; expected-virus recovery stays contextual evidence.
-- [ ] `RUN-04` — KSHV latent/lytic series `GSE190558`.
-- [ ] `RUN-05` — KSHV plus EBV replicates `GSE154900`.
+- [~] `RUN-04` — KSHV latent/lytic series `GSE190558`.
+  - 2026-11-08 reconciliation: Induced two-step 25941254_3 completed; 33/36 follow-up evidence calls completed. Three two-step target calls plus six combined-arm OOMs resubmitted in array 25978767; review remains open. See `analysis/round_2026-11-08/reconciliation.md`.
+- [~] `RUN-05` — KSHV plus EBV replicates `GSE154900`.
+  - 2026-11-08 reconciliation: BC-1 two-step 25941254_4 completed 2026-11-08. Target and off-target evidence now present; full review remains open. See `analysis/round_2026-11-08/reconciliation.md`.
 
 Each sample must produce a validated output tree plus input/reference hashes,
 command manifest, tool versions, scheduler accounting, and failure log. Expected
@@ -6762,8 +6769,10 @@ only the rows that were missing are added below, verbatim and grouped as in the 
   `--scautoqc` on the public HSV-1 library `SRR8315713` (needs the kb/kallisto/bustools env, a reference and user-approved compute). Also untested:
   clusterwise multi-resolution QC (absent in SCTK 0.2.0) and ribo/globin marker sensitivity. Closing this row lets the package flip `SCAUTOQC-01` to `[x]`.
   - 2026-11-03 PASS: job 25949687, package a4ca989, `--scautoqc --umap`, HSV-1 SRR8315713, run dir `data/runs/round_2026-11-02/hsv1_SRR8315713/scautoqc_gate_a4ca989/`, 29:52 wall, 4.4 GB RSS. The scautoqc rule ran after detection (detection.done 12:07:59, scautoqc.done 12:09:18, umap.done 12:10:08). `n_cells_scored` = 3767 = called cells (both adata.h5ad and adata_multimap.h5ad, clusterwise complete) of 1,432,678 barcodes; non-called flags all NA; called flags none NA; three scautoqc UMAP HTML plots written (about 5 MB each). `scripts/check_scautoqc_gate.py` GATE_DATA_CHECKS PASS. Caveats: gene annotations were pre-seeded from the 77b1fc8 run's BioMart fetch because www.ensembl.org now 308-redirects and pybiomart fails (so the live BioMart path is not validated); clusterwise multi-resolution QC and ribo/globin sensitivity stay untested. Earlier attempts: 77b1fc8 failed on the obsm bug (fixed #178), aed1a80 twice on the BioMart redirect. Note: `analysis/round_2026-11-02/hsv1_SRR8315713.md`, repro PR #24.
-- [ ] `COVMAP-01-RUN` — (2026-11-02, split from package `COVMAP-01`; the coverage-map code, tests and STAR option A are done there) a pyGenomeTracks run on a real library beyond HHV-6B AF157706.1. Closing this row, with the package items (user layout review, `environment.coverage.yml` CI solve), lets the package flip `COVMAP-01` to `[x]`.
-- [ ] `REVIEW-C-RUN` — (2026-11-02, split from package `REVIEW-C`; the coverage-map code and fixtures pass there) real-directory qualification pending. Closing this row lets the package flip `REVIEW-C` to `[x]`.
+- [x] `COVMAP-01-RUN` — (2026-11-02, split from package `COVMAP-01`; the coverage-map code, tests and STAR option A are done there) a pyGenomeTracks run on a real library beyond HHV-6B AF157706.1. Closing this row, with the package items (user layout review, `environment.coverage.yml` CI solve), lets the package flip `COVMAP-01` to `[x]`.
+  - 2026-11-08: job 25956750 completed. Six raw-layer PNG/PDF artifacts present for EBV GSM4796271; all three PNG panels inspected. `analysis/round_2026-11-08/coverage_outputs.tsv` records paths and hashes. Package layout review and environment CI remain separate.
+- [~] `REVIEW-C-RUN` — (2026-11-02, split from package `REVIEW-C`; the coverage-map code and fixtures pass there) real-directory qualification pending. Closing this row lets the package flip `REVIEW-C` to `[x]`.
+  - 2026-11-08: raw real-directory rendering verified in COVMAP-01-RUN. Broader/deduplicated qualification remains open; do not infer it from this raw-only run.
 
 `AUD3-REF08-DIVERGED` was checked and not split: it has no run part (the homology threshold is deferred to `REF-08`), so it stays as one row above.
 

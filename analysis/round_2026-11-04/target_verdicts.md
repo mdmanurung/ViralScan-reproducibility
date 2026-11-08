@@ -1,7 +1,6 @@
 # Target verdicts, round 2026-11-04
 
-**Exploratory, not reportable (pre G3/G4 freeze).** Status: jobs submitted 2026-11-04; results tables below are filled by
-`scripts/target_verdict_collect.py` once the jobs finish (see "To finish").
+**Exploratory, not reportable (pre G3/G4 freeze).** Status: all eight evidence jobs completed; results collected 2026-11-08. Scientific adjudication remains pending.
 
 ## Question and rule
 
@@ -67,15 +66,17 @@ Also in `target_verdict_negatives.tsv`. KSHV, EBV, HSV-1 and HHV-6B libraries ha
 
 ## Results
 
-Pending: the evidence jobs had not started when this note was committed. `target_verdicts.tsv` holds the table once they finish.
+All eight jobs COMPLETED by 2026-11-08. Collected molecule, read, splice and strand tables are in `target_verdicts.tsv`; matched negatives are in `target_verdict_negatives.tsv`.
 
-## To finish
+| Target | Counted virus-best | Counted total | Virus-best share | Annotated spliced molecules |
+|---|---:|---:|---:|---:|
+| EBV (NC_007605.1) (SRR12682296) | 916606 | 920888 | 99.535% | 5148 |
+| HSV-1 (SRR8315713) | 33451 | 34473 | 97.035% | 0 |
+| HHV-6B RNA detected (SRR20710641) | 3469 | 3474 | 99.856% | not evaluable |
+| KSHV latent (GSM5725695) | 58314 | 61011 | 95.579% | 0 |
+| KSHV induced (subset) (GSM5725696) | 19490 | 20000 | 97.450% | 0 |
+| KSHV BC-1 (GSM4682311) | 685302 | 686095 | 99.884% | 7 |
+| HPV16 raft (SRR19537341) | 8106 | 8122 | 99.803% | 0 |
+| HPV16 HN18 (SRR13419165) | 680 | 687 | 98.981% | 0 |
 
-Jobs (2026-11-04): subset 25957773 COMPLETED; libraries array 25957774 (rows 0-3,5-7: EBV, HSV-1, HHV-6B, GSM5725695, BC-1, HPV16, HN18) pending; GSM5725696 evidence 25957775 (row 4, on the subset) pending.
-Per-job log: `data/runs/round_2026-11-04_target_verdicts/logs/r1104_tverdict_<array id>_<row>.log`.
-When all rows are COMPLETED (`sacct -j 25957774,25957775`):
-1. `VIRALSCAN_DATA=<repro>/data python scripts/target_verdict_collect.py` rewrites `target_verdicts.tsv` and `target_verdict_negatives.tsv`.
-2. Replace "Results" above with the table (per library: counted and all virus-best / host-best / tie / unaligned counts and fractions, read verdicts, spliced molecules and annotated, strand status and fraction in expected orientation, host-homology flag, CONFIDENT or NOT CONFIDENT).
-   Compare the splice columns with the prior-evidence table; EBV should show annotated splicing, HHV-6B cannot match junctions (CDS-only annotation).
-3. Set the `TARGET-VERDICT-01` row in `PLAN.md` to done and list the verdicts.
-A failed row leaves a partial directory: rerun with a new output name, never overwrite.
+Adjudication remains pending user review. The collector's 0.5 cut is provisional; its label column is named `exploratory_majority_rule`. All eight strand checks are `not_assessed` (`too_few_host_blocks`). See [dated reconciliation](../round_2026-11-08/reconciliation.md) for flags, hashes, scheduler receipts and full-depth OOM retries.

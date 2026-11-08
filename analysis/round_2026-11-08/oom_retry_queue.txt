@@ -1,0 +1,2 @@
+             JOBID        STATE   MIN_MEMORY     NODELIST(REASON)
+  25978767_[0-8%1]      PENDING         256G               (None)
