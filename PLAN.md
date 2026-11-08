@@ -3499,6 +3499,16 @@ about 8 cluster hours per full GRCh38 build.
     `content_sha256` and every per-file digest, else 1 with one `field: a != b` line per difference. The
     binary `.idx` is not claimed. Test: `tests/test_compare_reference_reproducibility.py`. **Left (cluster
     task):** rebuild the real frozen-input panel twice and save the comparison as the audit.
+  - 2026-11-08 (diagnosis, no resubmission): G4 rebuild job 25954275 (`codex/g4-cat42d-rebuild`, package pin `d01043c`) FAILED after 1 min at
+    `_list_ensembl_files` (`Connection refused`, log `data/references/panel_builds/viral_ref_cat42d/g4_rebuild_25954275.log`). Cause: at the
+    pin, `fetch_host_cdna` lists the Ensembl cDNA and GTF directories over the network before it looks in the cache, so the closed-port proxy
+    of commit 8e821a4 cannot work with that code. Second gap: the pin's cache path is `~/.cache/viralscan/ensembl/human/<file>`, but the
+    cached files sit under `human/release-116/`, so even with network the pin would re-download both host files. The cached files are
+    byte-identical to the frozen build's `build/host/*.gz` (sha256 `ed992f0e...` GTF, `683eb193...` cDNA). Options (user): (a) copy or
+    hard-link the two release-116 files into `~/.cache/viralscan/ensembl/human/` and drop the proxy block, then check `build/host/*.gz`
+    hashes against the frozen build after the run (the listing fetches names only, the bytes come from the cache); (b) patch the pin's
+    worktree so `fetch_host_cdna` skips the listing on a cache hit (a code change to the frozen recipe, so it must be recorded in `env.txt`).
+    Note the frozen `build.sbatch` ran with network on, so (a) matches the original build. Nothing was resubmitted.
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
