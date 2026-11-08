@@ -60,3 +60,7 @@ Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remai
 Automatic collection submitted as 25978902 (afterany:25978767, 1 CPU, 2G, 20 minutes). It reads summary files only, writes data/runs/round_2026-11-08_oom_retry/collection/, preserves every failed/missing row, and makes no scientific adjudication. Check collection/receipt.json after it finishes; native retry outputs and failed attempts remain unchanged.
 
 Runnable check: `python analysis/round_2026-11-08/check_oom_collector.py`.
+
+## G4 rebuild failure (diagnosis 2026-11-08, no resubmission)
+
+Job 25954275 failed at `_list_ensembl_files` with `Connection refused`. At package pin `d01043c`, `fetch_host_cdna` lists the Ensembl cDNA and GTF directories over the network before consulting the cache, so the closed-port proxy of commit 8e821a4 blocks the run before any cache lookup. The pin also reads its cache from `~/.cache/viralscan/ensembl/human/<file>`, while the cached release-116 files sit one level down in `human/release-116/`. Those cached files are byte-identical to the frozen build's `build/host/*.gz`. The fix needs a user decision (recorded under PLAN `REF-04`); no job was resubmitted.
