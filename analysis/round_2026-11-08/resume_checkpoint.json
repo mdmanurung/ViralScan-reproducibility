@@ -1,0 +1,91 @@
+{
+  "captured_utc": "2026-11-08T18:30:39.861097+00:00",
+  "job_id": "25978767",
+  "scheduler": {
+    "accounting": {
+      "exit_code": 0,
+      "stdout": "JobID|State|ExitCode|Elapsed|End\n25978767_0|RUNNING|0:0|02:46:57|Unknown\n25978767_[1-8%1]|PENDING|0:0|00:00:00|Unknown\n",
+      "stderr": ""
+    },
+    "queue": {
+      "exit_code": 0,
+      "stdout": "             JOBID        STATE   MIN_MEMORY               NODELIST(REASON)\n  25978767_[1-8%1]      PENDING         256G            (JobArrayTaskLimit)\n        25978767_0      RUNNING         256G                 res-hpc-exe049\n",
+      "stderr": ""
+    },
+    "live_usage": {
+      "exit_code": 0,
+      "stdout": "JobID|AveCPU|MaxRSS|AveRSS\n",
+      "stderr": "sstat: error: StepId=25978767.batch not found running.\n"
+    }
+  },
+  "task_0_log_tail": [
+    "calls.tsv: OK",
+    "retry.sbatch: OK",
+    "scripts/dsr02_validate_call.py: OK",
+    "scripts/dsr02_verdicts.py: OK",
+    "package=de5542436b3331b87270f331a707b43aae2f0630 row=0 memory=262144",
+    "INFO  Tracing exact target Human herpesvirus 8 (98 genes) \u2026",
+    "INFO  Replay barcode correction: disabled (the primary run corrected nothing)",
+    "INFO  Replay strand: forward (from config.yaml, what kb count used)",
+    "INFO  26978706 exact target read records found by replay",
+    "INFO  Extracted 26978706 viral-assigned reads (of 288232582) -> /exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-11-08_oom_retry/outputs/GSE190558__GSM5725696__combined_artefact_r2__Human_herpesvirus_8/viral_reads.fasta"
+  ],
+  "outputs": [
+    {
+      "directory": "GSE190558__GSM5725696__combined_artefact_r2__Human_herpesvirus_8",
+      "files": [
+        {
+          "name": "viral_reads.fasta",
+          "bytes": 3168959552,
+          "modified_utc": "2026-11-08T16:33:57.175378+00:00"
+        },
+        {
+          "name": "competitive_host_target.fasta",
+          "bytes": 3162831844,
+          "modified_utc": "2026-11-08T16:34:20.480791+00:00"
+        },
+        {
+          "name": "target.by_flag.bus",
+          "bytes": 863318641,
+          "modified_utc": "2026-11-08T15:58:14.406100+00:00"
+        },
+        {
+          "name": "target.bus",
+          "bytes": 863318641,
+          "modified_utc": "2026-11-08T15:58:09.231120+00:00"
+        },
+        {
+          "name": "competitive_reads.raw.bam.bai",
+          "bytes": 1188992,
+          "modified_utc": "2026-11-08T16:36:34.805341+00:00"
+        },
+        {
+          "name": "read_lineage.tsv.gz",
+          "bytes": 497381466,
+          "modified_utc": "2026-11-08T16:33:57.142617+00:00"
+        },
+        {
+          "name": "target_transcripts.txt",
+          "bytes": 2606,
+          "modified_utc": "2026-11-08T15:56:41.649870+00:00"
+        },
+        {
+          "name": "competitive_reads.raw.bam",
+          "bytes": 701358516,
+          "modified_utc": "2026-11-08T16:36:27.638945+00:00"
+        },
+        {
+          "name": "viral_reads.umi_dedup.fasta",
+          "bytes": 2849701637,
+          "modified_utc": "2026-11-08T16:46:22.013193+00:00"
+        },
+        {
+          "name": "target.by_flag.bus.txt",
+          "bytes": 1182688354,
+          "modified_utc": "2026-11-08T15:58:37.404908+00:00"
+        }
+      ],
+      "complete_summaries": false
+    }
+  ]
+}

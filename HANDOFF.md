@@ -8,4 +8,6 @@ Worktree: `.claude/worktrees/reconcile-2026-11-08`; branch `codex/reconcile-2026
 - Nine full-depth KSHV OOM calls submitted as array 25978767_0-8: 256G, highmem, 8 CPUs, 24 hours, concurrency 1. Fresh root `data/runs/round_2026-11-08_oom_retry`; unchanged package de5542436b3331b87270f331a707b43aae2f0630 and frozen DSR-02 wrapper snapshots. Failed attempts retained.
 - G4 rebuild failed; HOST-05 has four non-OOM failures. Causes and evidence hashes are in the reconciliation report. No held-out run or scientific gate was advanced.
 
+Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remain pending. Task 0 extracted 26,978,706 target reads; raw competitive BAM and UMI-deduplicated FASTA exist. Final evidence summaries are not yet complete. See resume_checkpoint.json for scheduler state, live-use availability and file metadata.
+
 Read `analysis/round_2026-11-08/reconciliation.md` and `oom_retry_receipt.json`. Check `sacct -j 25978767` before collecting retries; require completion plus expected summary files. Do not relaunch completed tasks or reuse failed output trees. No remote push or merge was performed.

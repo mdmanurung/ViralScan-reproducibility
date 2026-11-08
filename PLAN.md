@@ -6,7 +6,7 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
-- [~] `RECON-2026-11-08` — collected the eight target-verdict outputs and both matched negatives; refreshed scheduler states and preserved output hashes. Nine full-depth KSHV OOM calls submitted as 25978767_0-8 (256G, highmem, array throttle %1, fresh outputs); completion pending. Details and submission receipt: `analysis/round_2026-11-08/`. Review remains open; no scientific gate or default changed.
+- [~] `RECON-2026-11-08` — collected the eight target-verdict outputs and both matched negatives; refreshed scheduler states and preserved output hashes. Nine full-depth KSHV OOM calls submitted as 25978767_0-8 (256G, highmem, array throttle %1, fresh outputs); completion pending. Resume checkpoint: task 0 RUNNING, 26,978,706 target reads extracted; no completed retry summaries yet. See `analysis/round_2026-11-08/resume_checkpoint.json`. Details and submission receipt: `analysis/round_2026-11-08/`. Review remains open; no scientific gate or default changed.
 
 - [~] `TARGET-VERDICT-01` (2026-11-04, user decision; branch `codex/round-2026-11-04-target-verdicts`): read-level verdicts on the EXPECTED virus of eight positive libraries
   (EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641, KSHV GSM5725695 / GSM5725696 / BC-1 GSM4682311, HPV16 SRR19537341 and HN18 SRR13419165) with

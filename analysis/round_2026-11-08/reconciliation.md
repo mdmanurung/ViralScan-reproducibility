@@ -50,3 +50,7 @@ These panels establish rendering of the raw real-library coverage tracks only. T
 - [Stacked raw coverage](/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/work/star_hostvirus/covmap_ebv_13ea776/VIRUS_NC_007605.1_coverage_stacked.raw.png)
 
 The target table is an exact per-sample lookup and execution audit. It is not a replacement for an interpretive figure. Scientific adjudication stays pending.
+
+## Resume checkpoint
+
+Checkpoint 2026-11-08T18:30:39.861097+00:00: 25978767_0 RUNNING; tasks 1-8 remain pending. Task 0 extracted 26,978,706 target reads; raw competitive BAM and UMI-deduplicated FASTA exist. Final evidence summaries are not yet complete. See resume_checkpoint.json for scheduler state, live-use availability and file metadata.
