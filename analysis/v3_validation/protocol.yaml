@@ -2917,6 +2917,7 @@ frozen_inputs:
     - DEV-039
     - DEV-040
     - DEV-041
+    - DEV-042
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 7ea52498bb3955bc430d2a4f1c9f0fb154d483fef9a37067524c2dedcc44ba13
@@ -2951,7 +2952,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 2d2dc15f20cdfebec3593e69eb90759751b861b15a004da0d381d0b28112df04
+  contract_sha256: e9c0a24fa52897c7abea22fd77aaf68fc9316d36500232d218a6b3426c929651
 
 exclusions:
   - id: X1_invalid_input
