@@ -3492,6 +3492,15 @@ about 8 cluster hours per full GRCh38 build.
     Next (user decision): (1) find the frozen GTF inputs (git history of `src/viralscan/data/*.gtf` or the frozen build's own input copy) and
     rerun with those, or (2) accept that cat42d's annotation is defined by the frozen files and amend G4 from byte-rebuild to
     sequence-rebuild plus annotation hash check. Nothing resubmitted.
+  - 2026-11-09 cause (read-only audit, agent report `scratchpad/g4_gtf_inputs_report.md`; two facts re-checked by hand): the frozen build.log says
+    `Found 324 bundled GTFs` (the rebuild read 323; NC_002076.2 appears twice in the frozen file), and `grep -v '^ENST'` of the frozen
+    `combined.gtf` has sha256 `d80b1fdb...`, equal to `viral_panel.gtf` (a manual DSR-01 extraction of 2026-10-06; the d01043c builder has no such step).
+    116 accessions differ, all in GTF files dated 2026-10-05 or 2026-10-10: 91 differ only in gene-row transcript_id (frozen `NC_001925_BUNYAMW_`,
+    rebuild `BUNYAMW_`), 20 have frozen exon-only NCBI rows against July RefSeq gene/CDS rows plus comment lines in the rebuild, 3 are the HAV, HTLV-2
+    and astrovirus edits, 2 add modelled CDS (M12737.1, NC_039089.1; +11 rows). The 126 files dated 2026-09-28 agree. The local GTFs were untracked
+    in git from 2026-07-21, so **git cannot supply the frozen inputs**; they survive only inside the frozen `combined.gtf`. Option (1) is therefore
+    closed for about 111 files; option (2) (G4 = sequence rebuild plus annotation hash check against the frozen GTF) is the only route.
+    Not checked: the 8 extra cDNA records. `viral.fa.fai` has no known producer (mtime 2026-10-13).
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
