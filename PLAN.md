@@ -2525,6 +2525,7 @@ https://claude.ai/artifact/QXWXwBk3BiJNSBnioYiUKH (2026-09-29).
   masking → GTF emitter → index with a recorded D-list. The prototype is
   `viral_panel_max_2026-09-28/01–04`.
   Software side done under `AUD-15` (2026-10-11/12): source adapters, `_prepare_viral_fasta` masking gate, `_emit_viral_gtf` emitter, `_finish_reference_build` index boundary with `genome_dlist_applied` in the manifest. Left: governance re-pin and a real (non-mock) index build.
+  - 2026-11-09: the full-panel G4 rebuild (job 25979186) ran: sequences byte-identical, annotation outputs (`combined.gtf`, `cdna.fa`, `panel.t2g`) not. Row stays `[~]`; details and options under `REF-04`.
 - [~] `MECH-F` — the corrected-BUS boundary, index-aware denominators, and one
   - 2026-10-04 (1203250): **off-list drops are now counted.** The count audit gains:
     - `barcode_correction`;
