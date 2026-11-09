@@ -2525,7 +2525,7 @@ https://claude.ai/artifact/QXWXwBk3BiJNSBnioYiUKH (2026-09-29).
   masking → GTF emitter → index with a recorded D-list. The prototype is
   `viral_panel_max_2026-09-28/01–04`.
   Software side done under `AUD-15` (2026-10-11/12): source adapters, `_prepare_viral_fasta` masking gate, `_emit_viral_gtf` emitter, `_finish_reference_build` index boundary with `genome_dlist_applied` in the manifest. Left: governance re-pin and a real (non-mock) index build.
-  - 2026-11-09: the full-panel G4 rebuild (job 25979186) ran: sequences byte-identical, annotation outputs (`combined.gtf`, `cdna.fa`, `panel.t2g`) not. Row stays `[~]`; details and options under `REF-04`.
+  - 2026-11-09: the full-panel G4 rebuild (job 25979186) ran: sequences byte-identical, annotation outputs (`combined.gtf`, `cdna.fa`, `panel.t2g`) not. Row stays `[~]`; details and options under `REF-04`. User decision 2026-11-09: G4 = sequence rebuild plus annotation hash (see `REF-04`).
 - [~] `MECH-F` — the corrected-BUS boundary, index-aware denominators, and one
   - 2026-10-04 (1203250): **off-list drops are now counted.** The count audit gains:
     - `barcode_correction`;
@@ -3531,6 +3531,13 @@ about 8 cluster hours per full GRCh38 build.
     in git from 2026-07-21, so **git cannot supply the frozen inputs**; they survive only inside the frozen `combined.gtf`. Option (1) is therefore
     closed for about 111 files; option (2) (G4 = sequence rebuild plus annotation hash check against the frozen GTF) is the only route.
     Not checked: the 8 extra cDNA records. `viral.fa.fai` has no known producer (mtime 2026-10-13).
+  - 2026-11-09 user decision (grilling Q4): G4 is redefined as sequence rebuild plus annotation hash check against the frozen build. Pass
+    means `combined.fa` and `viral.fa` rebuild byte-identical (attempt 2: they did) and the frozen annotation files keep these sha256
+    values in `viral_ref_cat42d/build/`: `combined.gtf` fa4c9c3b8551d04815d9734160255ab365c5a1dc0f6cbcbab6d39a878ec06c06,
+    `cdna.fa` d5c38d81a63422fed6d7c1d7162638100d75638de72d8f7bf92a5c56533e6462, `panel.t2g`
+    2818d2ed19f3258d75a6a5a40891149252b967263d8ba50c3c58f78078b5e91c. Annotation is not rebuilt; the rebuild's different annotation
+    (116 accessions, GTF files dated 2026-10-05 and 2026-10-10) is recorded, not adopted. Effect: attempt 2 meets the sequence half; the
+    hash half is a file check, not yet run as a gate. The protocol text amendment (G3/G4 definition) still needs the usual review.
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
