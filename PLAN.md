@@ -3479,6 +3479,18 @@ about 8 cluster hours per full GRCh38 build.
     hashes against the frozen build after the run (the listing fetches names only, the bytes come from the cache); (b) patch the pin's
     worktree so `fetch_host_cdna` skips the listing on a cache hit (a code change to the frozen recipe, so it must be recorded in `env.txt`).
     Note the frozen `build.sbatch` ran with network on, so (a) matches the original build. Nothing was resubmitted.
+  - 2026-11-08/09 G4 attempt 2 (job 25979186, COMPLETED 3 h 26 min, option a; guard and `HOST_INPUTS_IDENTICAL` passed; output
+    `viral_ref_cat42d/rebuild_g4_2026-11-08/`): **not byte-identical, G4 not passed.** Identical: `combined.fa`, `viral.fa`,
+    `lowcomplexity_mask.tsv`, `catalogued_not_indexed.tsv`, `host/host_cdna.gtf`, and both host input `.gz` files. Different:
+    `combined.gtf`, `cdna.fa`, `panel.t2g` (and `panel.idx`, never claimed). Same 2,343 sequences and names, so the difference is annotation:
+    the rebuild has 58 `ViralScan` modelled-CDS exon rows against 47 in the frozen build, and 8 more cDNA records (471,952 against 471,944);
+    e.g. M12737.1 (HPV8) is one `whole_genome` gene in the frozen build and a modelled `E6` in the rebuild; the rebuild also keeps GTF comment
+    lines (`###`, `#!genome-build-accession`) that the frozen file lacks. This fits the rebuild reading the current 323-file GTF corpus
+    (`pin-d01043c/src/viralscan/data/*.gtf`) while the frozen build read earlier versions of some files; not yet shown by file hash. The recipe also
+    did not write `viral_panel.gtf` or `viral.fa.fai`, which the frozen directory holds (extra steps outside this script, unidentified).
+    Next (user decision): (1) find the frozen GTF inputs (git history of `src/viralscan/data/*.gtf` or the frozen build's own input copy) and
+    rerun with those, or (2) accept that cat42d's annotation is defined by the frozen files and amend G4 from byte-rebuild to
+    sequence-rebuild plus annotation hash check. Nothing resubmitted.
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
