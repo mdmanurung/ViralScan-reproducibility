@@ -6,6 +6,14 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `CMP-SIMPLEAF-01` (2026-11-26, `codex/cmp-simpleaf`; user request, comparator only, no package change for 3.0): simpleaf 0.31.0 /
+  alevin-fry 0.19.0 against the cat42d panel on EBV SRR12682296, HHV-6B SRR20710641, KSHV GSM5725695. User choices: index
+  `--ref-type spliced+intronic` on Ensembl 116 GRCh38 primary assembly + Ensembl 116 GTF (the cat42d host release), `--resolution
+  parsimony-em`, cells `--knee`; all else simpleaf defaults (rlen 91, k 31). Viral targets are the 6175 cat42d viral cDNA records
+  added verbatim with `--spliced` (viral_panel.gtf lacks exon records for 2461 of them), so both tools see the same viral sequences.
+  Scripts `scripts/cmp_simpleaf/{build_index.sh,quant.sh,compare.py}`; index job 26137930. Measures: cell-set overlap, per-virus
+  molecules and infected cells (run's `infected_min_molecules`), per-gene molecules on shared cells. A `--quantifier` backend is
+  scoped only if this shows a real gain; kb stays the default.
 - [~] `SENS-CAL-01` (package row; result recorded here by user decision 2026-11-02, branch `codex/round-2026-11-02-sens`): iid-substitution arm run on the cat42d index.
   Measured capture matches `fragment_capture_exact` within about 1 point (best effective length L_eff = 88 for 90 nt reads; capture 1.00 at 0 %, 0.71 at 5 %, 0.25 at 10 %, 0.06 at 15 %);
   Luebbert's 55 % at 4.4 % is not reproduced (curve gives about 0.76). Clustered substitutions and the frozen WP5 index are not done. `analysis/round_2026-11-02/senscal01_capture.md`.
