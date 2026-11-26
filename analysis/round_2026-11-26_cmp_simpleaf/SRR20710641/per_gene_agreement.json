@@ -1,0 +1,20 @@
+{
+  "Human herpesvirus 6A": {
+    "n_genes": 5,
+    "spearman": -0.7905694150420948,
+    "pearson_log1p": -0.9410037532009018,
+    "ratio_simpleaf_over_viralscan": 0.6666666666666666
+  },
+  "Human herpesvirus 6b": {
+    "n_genes": 77,
+    "spearman": 0.8393052487616702,
+    "pearson_log1p": 0.8276056220285787,
+    "ratio_simpleaf_over_viralscan": 0.6337370125256291
+  },
+  "Human immunodeficiency virus 1": {
+    "n_genes": 4,
+    "spearman": 0.7071067811865477,
+    "pearson_log1p": 0.6701239569638167,
+    "ratio_simpleaf_over_viralscan": 0.3333333333333333
+  }
+}

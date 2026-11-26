@@ -16,7 +16,7 @@ VS="python -m viralscan"
 D=$OUTROOT/$ID
 mkdir -p "$D"
 STEPS=$D/steps.tsv
-printf 'step\texit\tseconds\n' > "$STEPS"
+[ -s "$STEPS" ] || printf 'step\texit\tseconds\n' > "$STEPS"
 step() {  # step NAME CMD...
   local name=$1; shift
   local t0=$SECONDS
@@ -26,6 +26,12 @@ step() {  # step NAME CMD...
   printf '%s\t%s\t%s\n' "$name" "$rc" "$((SECONDS - t0))" >> "$STEPS"
   return $rc
 }
+
+if [ "${STEP_ONLY:-}" = discover ]; then
+  RUN=$D/run
+  step discover env PATH="$PATH:$DISCENV" $VS discover run --run-dir "$RUN" -o "$D/posthoc_discover" --kraken2-db "$K2" --host-filter starsolo --host-index "$HOSTREF/star" --cores "$CORES"
+  exit $?
+fi
 
 step check_env $VS check env --profile full
 step check_chemistry $VS check chemistry --r1 "$R1" --r2 "$R2" -i "$REF/panel.idx" -t "$REF/panel.t2g" --json "$D/chemistry.json"
@@ -59,7 +65,7 @@ step rerun_multimap $VS rerun multimap --run-dir "$RUN" -o "$D/posthoc_rerun_mul
 step rerun_programs $VS rerun programs --run-dir "$RUN" -o "$D/posthoc_rerun_programs"
 ADATA=$(ls "$RUN"/*/kb-python/counts_unfiltered/adata.h5ad 2>/dev/null | head -1)
 step rerun_hostresponse $VS rerun hostresponse --run-dir "$RUN" --output "$D/posthoc_hostresponse" --host-h5ad "$ADATA"
-step discover env PATH="$PATH:$DISCENV" $VS discover run --run-dir "$RUN" -o "$D/posthoc_discover" --kraken2-db "$K2" --cores "$CORES"
+step discover env PATH="$PATH:$DISCENV" $VS discover run --run-dir "$RUN" -o "$D/posthoc_discover" --kraken2-db "$K2" --host-filter starsolo --host-index "$HOSTREF/star" --cores "$CORES"
 
 echo "done $ID" >> "$D/commands.log"
 cat "$STEPS"
