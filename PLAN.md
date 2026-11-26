@@ -6,6 +6,13 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `FUNC-NEW-01` (2026-11-26, user: "Test all"): full functional check (every CLI verb, package `bce1abb`) on three more datasets.
+  GSE351695 (Zarkoob 2022): SARS-CoV-2 WA1 and influenza A PR8 in EpiAir airway tissue, each with a mock arm (GSM10139033/35, 29/31;
+  mock arms test specificity). GSE230239 (Miranda 2023): LCLs with EBV + inherited HHV-6B (GSM7208744) and EBV + HHV-6A (GSM7208745);
+  6A vs 6B specificity, very weak HHV-6 signal. GSE154900 (Rondeau 2020): BC-1 KSHV + EBV coinfection (GSM4682311/12; already in the
+  development set, RUN-05). None is in EVID-06, GSE336913 or a planted panel; the owner-only package_holdout registry (Q128) was not
+  checked. Fetch: `scripts/fetch_10x_library.sh` (SRA spot-count or ENA md5 check; lanes concatenated), jobs 26143850-857;
+  runs 26143867-874 under `data/runs/round_2026-11-26_new_datasets/`. Paper inclusion needs its own protocol row before any scored use.
 - [x] `REPIN-6106-01` (2026-11-26, `codex/cmp-simpleaf`): pin moves to package `6106d65f` (PR #257, PREFLIGHT-GTF-01:
   `run` fails before kb count when no viral GTF is available). No inventoried path changed since 3728a96; only
   PACKAGE_BASE_SHA, README and environment.yml move.
