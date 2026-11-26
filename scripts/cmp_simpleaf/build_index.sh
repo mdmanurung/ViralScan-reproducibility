@@ -3,7 +3,7 @@
 #   host  : Ensembl 116 GRCh38 primary assembly + Ensembl 116 GTF, --ref-type spliced+intronic (user choice 2026-11-26)
 #   viral : the 6175 cat42d viral cDNA records from cdna.fa (the kb index input; combined.fa holds 2343 whole genomes), added verbatim with --spliced,
 #           so simpleaf and ViralScan see the same viral targets.
-# Usage: sbatch -p all -c 16 --mem=96G -t 12:00:00 build_index.sh OUTDIR
+# Usage: sbatch -p all --constraint=avx2 -c 16 --mem=128G -t 12:00:00 build_index.sh OUTDIR
 set -euo pipefail
 OUT=$1
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility

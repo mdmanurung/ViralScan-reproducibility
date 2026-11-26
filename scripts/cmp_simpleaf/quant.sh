@@ -2,7 +2,7 @@
 # CMP-SIMPLEAF-01: simpleaf quant on one library against the cat42d simpleaf index.
 # User choices 2026-11-26: --resolution parsimony-em, cell list --knee. Chemistry is the
 # registry name matching ViralScan's `check chemistry` call; every other option is the simpleaf default.
-# Usage: sbatch -p all -c 16 --mem=64G -t 12:00:00 quant.sh ID CHEMISTRY R1 R2 INDEX OUTROOT
+# Usage: sbatch -p all --constraint=avx2 -c 16 --mem=64G -t 12:00:00 quant.sh ID CHEMISTRY R1 R2 INDEX OUTROOT
 set -euo pipefail
 ID=$1; CHEM=$2; R1=$3; R2=$4; INDEX=$5; OUTROOT=$6
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility
