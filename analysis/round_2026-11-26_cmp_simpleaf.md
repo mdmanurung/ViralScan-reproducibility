@@ -72,3 +72,37 @@ sensitivity, report), not counting alone, and used half the threads, so the time
 A `--quantifier simpleaf` backend would mainly buy speed and intron-aware host counts. It would not add detections on these
 libraries. The EBV strain split is the one open question; it concerns ViralScan's sibling allocation (try `rerun multimap
 --multimap-method em` against the EBV-2 numbers), not the quantifier. Scoping a backend is the user's call.
+
+## Follow-up: how the tools split EBV-1 and EBV-2 (user request 2026-11-26)
+
+Figure: `round_2026-11-26_cmp_simpleaf/SRR12682296/ebv_types/fig_ebv_types.png`; table `ebv_types.tsv` (script
+`scripts/cmp_simpleaf/ebv_types.py`). Totals are over the 2130 cells both tools call. The simpleaf arms re-quantify the same
+mapping (`simpleaf quant --map-dir`), so only the UMI resolution changes.
+
+The two references are near copies. The median EBV-2 transcript shares 89.5 % of its 31-mers with EBV-1, and 22 of 82 share at
+least 95 %. Most molecules on EBV genes are therefore compatible with both strains.
+
+Molecules unique to one gene put EBV-2 at under 1 %: ViralScan `counts_unique` 723 of 111930 (0.6 %), simpleaf `parsimony` 0.9 %
+and `cr-like` 0.7 % (both drop multi-gene UMIs). At virus level ViralScan's `molecules_unique` is 1132 for EBV-2 against 448380
+for EBV-1, about 1:396.
+
+The methods differ only in how they hand out the ambiguous molecules:
+
+| Method | EBV-2 fraction |
+|---|---|
+| simpleaf `parsimony-em` / `parsimony-gene-em` | 2.6 % |
+| ViralScan EM rerun (`rerun multimap --multimap-method em`) | 10.4 % |
+| ViralScan `sibling_weighted` / `unique_weighted` layers | 14.8 % |
+| ViralScan headline (host-conservative; ambiguous viral molecules split equally) | 16.1 % |
+
+simpleaf's EM follows the unique evidence, so the ambiguous molecules go almost all to EBV-1. ViralScan's default splits a
+molecule compatible with both strains equally between them, whatever the unique evidence says, so EBV-2 inherits about a fifth
+of the shared signal.
+
+Consequence in the ViralScan report: EBV-2 is `detected` with 786 infected called cells (29.7 %), and `sibling_crossmap_note`
+is empty. `check_sibling_crossmapping` (detection.py) flags the weaker sibling only when the dominant:weaker ratio is at least
+`SIBLING_CROSSMAP_RATIO_THRESHOLD` = 50, and it computes that ratio on the allocated totals (594328 / 111538, about 5:1). The
+allocation it is meant to doubt hides the 396:1 unique-molecule ratio.
+
+Whether this library holds any EBV-2 is not settled here: 723 unique-gene molecules could be low-level EBV-2 or EBV-1 strain
+variants hitting EBV-2-specific k-mers. Either way the EBV-2 call rests on molecules split by rule, not on evidence for EBV-2.
