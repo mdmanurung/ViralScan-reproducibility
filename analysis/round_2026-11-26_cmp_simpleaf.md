@@ -106,3 +106,20 @@ allocation it is meant to doubt hides the 396:1 unique-molecule ratio.
 
 Whether this library holds any EBV-2 is not settled here: 723 unique-gene molecules could be low-level EBV-2 or EBV-1 strain
 variants hitting EBV-2-specific k-mers. Either way the EBV-2 call rests on molecules split by rule, not on evidence for EBV-2.
+
+## em-cell-af and the unique-molecule sibling note (package a57a432, 2026-11-27)
+
+`rerun multimap --multimap-method em-cell-af` (PLAN EM-CELL-AF-01, PR #262) on the same three runs. Figure:
+`round_2026-11-26_cmp_simpleaf/SRR12682296/sibling_split_emaf/fig_sibling_split.png` (inspected); tables `sibling_split.tsv`.
+
+EBV-2 share of EBV molecules on the 2130 shared cells: host-conservative 16.1 %, em-cell 10.4 %, em-cell-af 4.1 %,
+simpleaf parsimony-em 2.6 %, unique-only 0.6 %, em-global 0.4 %. em-cell-af moves most of the way to simpleaf without
+matching it. Known remaining differences: ViralScan resolves molecules by CB-UMI over kb classes while alevin-fry uses its
+UMI graph on piscem mappings; the simpleaf index adds intronic sequence; float precision.
+
+HHV-6B library (SRR20710641, `SRR20710641/sibling_split_emaf/`): HHV-6A gets 0.3 % (headline), 0.06 % (em-cell and
+em-cell-af) and 0.3 % (simpleaf) of HHV-6 molecules; all methods keep HHV-6A near zero.
+
+The sibling note now fires on unique molecules (PR #263): EBV-2 "396:1 ratio of unique molecules vs Epstein-Barr virus
+(448380 vs 1132)"; HHV-6A "773:1 ... vs Human herpesvirus 6b (3093 vs 4)". KSHV has no sibling in the panel, so no note.
+Whether em-cell-af becomes a default is decided at G5 (DEV-042 draft, repro PR #41).
