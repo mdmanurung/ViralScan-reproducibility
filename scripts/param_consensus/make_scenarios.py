@@ -138,6 +138,8 @@ def main():
             for b in blocks:
                 b["fraction"] = 1 / len(blocks)
             for key, src in sources.items():
+                if src["kind"] == "transcript":  # the simulator reads transcripts from this cDNA file
+                    src["fasta"] = str(Path(args.cdna).resolve())
                 role = next(
                     (r for r, v in ROLE_TO_SOURCE.items() if v == key and held.get(r)), None
                 )
