@@ -23,6 +23,8 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   library roles (GEO sheet), single-strain typing, simulation grid, the host-layer arm, consensus tiers and priors (flat Dirichlet(1) proposed),
   MIN_ROW_COUNT, tie margin, figure list (plot plan), package PR for per-method molecule weights. Every conclusion later cites an inspected
   figure; until then `unsupported: no inspected figure`.
+  2026-11-27: user said "Go" on slice 1 (grid and inherited --knee list confirmed). Submitted af_sweep 26153219 and vs_sweep
+  26153220 on EBV SRR12682296 (no seed used). Smoke simulation waits for a user seed; decisions 3-5 still open.
 - [~] `TARGET-VERDICT-01` (2026-11-04, user decision; branch `codex/round-2026-11-04-target-verdicts`): read-level verdicts on the EXPECTED virus of eight positive libraries
   (EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641, KSHV GSM5725695 / GSM5725696 / BC-1 GSM4682311, HPV16 SRR19537341 and HN18 SRR13419165) with
   `viralscan evidence --splice --host-gtf`, on the round 2026-11-02 `combined_off` arm (`combined_off_r2` for HSV-1 and GSM5725696). Package `13ea776` worktree
