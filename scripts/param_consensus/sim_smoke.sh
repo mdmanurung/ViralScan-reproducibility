@@ -14,7 +14,7 @@ SAMTOOLS=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/biomni_e1/
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build
 GRID=$REPRO/data/runs/round_2026-11-27_param_grid/sim_smoke_s$SEED
 ANALYSIS=$REPRO/analysis/round_2026-11-27_param_grid/sim_smoke_s$SEED
-MOCK=$REPRO/data/inputs/round_2026-11-26_new/GSE351695/GSM10139029   # airway mock (host background); roles to be confirmed against the GEO sample sheet
+MOCK=$REPRO/data/inputs/round_2026-11-26_new/GSE351695/GSM10139029   # airway PR8 mock (EpiAir_PR1934_48h_mock_1, GEO sample sheet checked 2026-11-27) as host background
 MOCKRUN=$REPRO/data/runs/round_2026-11-26_new_datasets/GSM10139029
 EBV_EVID=$REPRO/data/runs/round_2026-11-26_b1_functional_r2/SRR12682296/evidence
 mkdir -p "$GRID" "$ANALYSIS"
