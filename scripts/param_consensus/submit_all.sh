@@ -29,18 +29,18 @@ if [ "${SUBMIT:-0}" = 1 ]; then mkdir -p "$JOBS"; cp "$HERE"/*.sh "$HERE"/*.py "
 J=$JOBS   # the copies; in a dry run the path is printed only
 lib() {   # lib ID : the two cheap jobs for one real library
   local ID=$1
-  run "sbatch -p all -c 8 --mem=32G -t 06:00:00 --constraint=avx2 -J af_sweep_$ID $J/af_sweep.sh $CMP/$ID/simpleaf/af_quant $GRID/$ID/spliced_intronic $IDX/ref/t2g_3col.tsv"
-  run "sbatch -p all -c 8 --mem=32G -t 12:00:00 -J vs_sweep_$ID $J/vs_multimap_sweep.sh $B1/$ID/run $GRID/$ID/vs equal host-conservative unique-weighted sibling-weighted"
+  run "sbatch -o $J/%x_%j.out -p all -c 8 --mem=32G -t 06:00:00 --constraint=avx2 -J af_sweep_$ID $J/af_sweep.sh $CMP/$ID/simpleaf/af_quant $GRID/$ID/spliced_intronic $IDX/ref/t2g_3col.tsv"
+  run "sbatch -o $J/%x_%j.out -p all -c 8 --mem=32G -t 12:00:00 -J vs_sweep_$ID $J/vs_multimap_sweep.sh $B1/$ID/run $GRID/$ID/vs equal host-conservative unique-weighted sibling-weighted"
 }
 case $STAGE in
   slice1) lib SRR12682296 ;;
   slice2) lib SRR20710641; lib GSM5725695 ;;
   slice3)
-    run "sbatch -p all -c 16 --mem=64G -t 12:00:00 --constraint=avx2 -J idx_spliced $J/build_index_spliced_only.sh $REPRO/data/references/simpleaf_cat42d/build_spliced_only"
+    run "sbatch -o $J/%x_%j.out -p all -c 16 --mem=64G -t 12:00:00 --constraint=avx2 -J idx_spliced $J/build_index_spliced_only.sh $REPRO/data/references/simpleaf_cat42d/build_spliced_only"
     echo "# once the index exists, per library (header of cmp_simpleaf/quant.sh gives the shape; copy it first, it takes INDEX = the --output dir):"
     echo "# sbatch -p all --constraint=avx2 -c 16 --mem=64G -t 12:00:00 <copy of $HERE/../cmp_simpleaf/quant.sh> ID CHEM R1 R2 $REPRO/data/references/simpleaf_cat42d/build_spliced_only $GRID/spliced_only" ;;
   sim) : "${SCENARIO:?SCENARIO json required}"; : "${VIRUS:?VIRUS name for the evidence step required}"
-    run "sbatch -p all -c 16 --mem=48G -t 24:00:00 --constraint=avx2 -J sim_lib --export=ALL $J/sim_library_pipeline.sh $SCENARIO $GRID/sim_$(basename "$SCENARIO" .json) $VIRUS" ;;
-  smoke) : "${SEED:?SEED required}"; run "SEED=$SEED sbatch -p short -c 4 --mem=16G -t 00:30:00 --export=ALL -J sim_smoke $J/sim_smoke.sh" ;;
+    run "sbatch -o $J/%x_%j.out -p all -c 16 --mem=48G -t 24:00:00 --constraint=avx2 -J sim_lib --export=ALL,JOBDIR=$J $J/sim_library_pipeline.sh $SCENARIO $GRID/sim_$(basename "$SCENARIO" .json) $VIRUS" ;;
+  smoke) : "${SEED:?SEED required}"; run "SEED=$SEED JOBDIR=$J sbatch -o $J/%x_%j.out -p short -c 4 --mem=16G -t 00:30:00 --export=ALL -J sim_smoke $J/sim_smoke.sh" ;;
   *) echo "unknown stage $STAGE" >&2; exit 2 ;;
 esac
