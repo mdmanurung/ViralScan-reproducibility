@@ -36,7 +36,12 @@ for RUN in "$@"; do
       echo -e "$RUN\tsra\t$SPOTS" >> "$OUT/${LIB}.runs.tsv"
       ;;
     ena)
-      META=$(curl -sS -fL "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=$RUN&result=read_run&fields=fastq_ftp,fastq_md5&format=tsv" | tail -1)
+      META=""
+      for try in 1 2 3 4 5 6 7 8 9 10; do  # the ENA portal API returns transient 5xx
+        META=$(curl -sS -fL "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=$RUN&result=read_run&fields=fastq_ftp,fastq_md5&format=tsv" | tail -1) && [ -n "$META" ] && break
+        sleep 60
+      done
+      [ -n "$META" ] || { echo "ENA metadata unavailable for $RUN" >&2; exit 2; }
       URLS=$(echo "$META" | cut -f2); MD5S=$(echo "$META" | cut -f3)
       for k in 1 2; do
         u=$(echo "$URLS" | cut -d';' -f$k); m=$(echo "$MD5S" | cut -d';' -f$k)
