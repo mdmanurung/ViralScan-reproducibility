@@ -13,6 +13,9 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   development set, RUN-05). None is in EVID-06, GSE336913 or a planted panel; the owner-only package_holdout registry (Q128) was not
   checked. Fetch: `scripts/fetch_10x_library.sh` (SRA spot-count or ENA md5 check; lanes concatenated), jobs 26143850-857;
   runs 26143867-874 under `data/runs/round_2026-11-26_new_datasets/`. Paper inclusion needs its own protocol row before any scored use.
+  2026-11-27: BC-1 rep 2 (GSM4682312, SRR12287753/754) is unusable: its SRA spots are 101+101 bp, both biological, with no
+  barcode read (rep 1 is 28+89); `check chemistry` diagnosed it as cDNA-only R1. BC-1 continues with rep 1 only. Package fixes found on
+  these data: CHEM-R1LEN-01 (#264, 10xv2 with 28 bp R1 refused) and PROGRAMS-EMPTY-01 (#265, rerun programs crashed on mock runs).
 - [x] `REPIN-6106-01` (2026-11-26, `codex/cmp-simpleaf`): pin moves to package `6106d65f` (PR #257, PREFLIGHT-GTF-01:
   `run` fails before kb count when no viral GTF is available). No inventoried path changed since 3728a96; only
   PACKAGE_BASE_SHA, README and environment.yml move.

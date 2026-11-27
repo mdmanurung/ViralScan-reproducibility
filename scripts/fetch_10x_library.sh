@@ -40,7 +40,12 @@ for RUN in "$@"; do
       URLS=$(echo "$META" | cut -f2); MD5S=$(echo "$META" | cut -f3)
       for k in 1 2; do
         u=$(echo "$URLS" | cut -d';' -f$k); m=$(echo "$MD5S" | cut -d';' -f$k)
-        curl -sS -fL --retry 5 -o "$TMP/${RUN}_$k.fastq.gz" "https://$u"
+        # old curl here has no --retry-all-errors: resume (-C -) in a loop until the md5 matches
+        for try in 1 2 3 4 5 6 7 8 9 10; do
+          curl -sS -fL --retry 5 --retry-delay 30 -C - -o "$TMP/${RUN}_$k.fastq.gz" "https://$u" || true
+          echo "$m  $TMP/${RUN}_$k.fastq.gz" | md5sum -c --status - && break
+          sleep 30
+        done
         echo "$m  $TMP/${RUN}_$k.fastq.gz" | md5sum -c -
       done
       echo "$TMP/${RUN}_1.fastq.gz" >> "$TMP/r1.list"; echo "$TMP/${RUN}_2.fastq.gz" >> "$TMP/r2.list"
