@@ -6,6 +6,23 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `PARAM-CONSENSUS-01` (2026-11-27, `codex/param-consensus`; user: "Do experiments to find best parameters" and "Is it possible to do some
+  probabilistic approach to make a consensus of reads call by the different methods?"). **explore / development only; nothing here picks a
+  default before G5** (Q75 rule on planted truth; em-cell-af enters that grid by DEV-042; no arm is dropped from G5 because of this round).
+  Scripts only so far, no job submitted. `scripts/param_consensus/`: fresh simulator `sim_spike_10x.py` (whole cells of an uninfected mock,
+  held-out NCBI strain genomes via `fetch_heldout_genomes.py`, Phred-derived errors on R2/barcode/UMI, prevalence and heavy-tailed load as
+  factors, per-molecule truth, protected-path guard), `sim_acceptance.py`, `panel_sibling_identity.py`, `extract_3p_offsets.py`, joiner
+  `join_molecules.py` (+ `bam_to_molecules.py`), consensus `consensus_model.py`/`consensus_fit.py` (C0 vote, M0 plain Dawid-Skene
+  baseline, M1 tempered dependence-aware model with simulation-trained rows), `score_arms.py`, `figs_param_consensus.py`, Slurm drivers
+  `af_sweep.sh`, `vs_multimap_sweep.sh`, `build_index_spliced_only.sh`, `sim_smoke.sh`, `sim_library_pipeline.sh`, `submit_all.sh`
+  (prints sbatch lines; `SUBMIT=1` to run). Tests `tests/test_param_consensus.py`.
+  Review fixes applied: F3 (evidence BAM) is conditional on kb selection, so it is a sibling-split family only, never a detection or FP
+  family; F1 label is the allocation-independent candidate set; one molecule export per library; alevin-fry quant always writes to a NEW dir
+  from a symlinked read-only input; background viral molecules of the mock are dropped; mocks are an FP upper bound; EBV/HHV-6B/KSHV share is
+  read as bleed only after orthogonal typing (`scripts/cmp_simpleaf/ebv_types.py` pattern). Open user choices: replicate count and every seed,
+  library roles (GEO sheet), single-strain typing, simulation grid, the host-layer arm, consensus tiers and priors (flat Dirichlet(1) proposed),
+  MIN_ROW_COUNT, tie margin, figure list (plot plan), package PR for per-method molecule weights. Every conclusion later cites an inspected
+  figure; until then `unsupported: no inspected figure`.
 - [~] `TARGET-VERDICT-01` (2026-11-04, user decision; branch `codex/round-2026-11-04-target-verdicts`): read-level verdicts on the EXPECTED virus of eight positive libraries
   (EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641, KSHV GSM5725695 / GSM5725696 / BC-1 GSM4682311, HPV16 SRR19537341 and HN18 SRR13419165) with
   `viralscan evidence --splice --host-gtf`, on the round 2026-11-02 `combined_off` arm (`combined_off_r2` for HSV-1 and GSM5725696). Package `13ea776` worktree
