@@ -8,7 +8,7 @@
 set -euo pipefail
 : "${SEED:?SEED required}"
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility
-HERE=$(dirname "$(readlink -f "$0")")   # the copied job dir also holds the helper scripts (submit_all.sh copies them)
+HERE=${JOBDIR:-$(dirname "$(readlink -f "$0")")}   # Slurm runs a spool copy, so submit_all.sh passes JOBDIR (the copied job dir with the helpers)
 PY=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python
 SAMTOOLS=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/biomni_e1/bin/samtools
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build

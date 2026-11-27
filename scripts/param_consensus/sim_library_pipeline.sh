@@ -13,7 +13,7 @@ SC=$1; OUT=$2; VIRUS=$3
 case "$OUT" in *round_2026-11-26_*|*round_2026-11-27_bc1_chemfix*) echo "refusing a finished run root: $OUT" >&2; exit 2;; esac
 [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ] && { echo "run dir exists: $OUT" >&2; exit 2; }
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility
-HERE=$(dirname "$(readlink -f "$0")")
+HERE=${JOBDIR:-$(dirname "$(readlink -f "$0")")}   # Slurm runs a spool copy; submit_all.sh passes JOBDIR
 PY=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build
 HOSTREF=/exports/archive/hg-funcgenom-research/evonk/old/intern/human_reference/refdata-gex-GRCh38-2024-A
