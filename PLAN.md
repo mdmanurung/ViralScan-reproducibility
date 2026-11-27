@@ -23,6 +23,8 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   library roles (GEO sheet), single-strain typing, simulation grid, the host-layer arm, consensus tiers and priors (flat Dirichlet(1) proposed),
   MIN_ROW_COUNT, tie margin, figure list (plot plan), package PR for per-method molecule weights. Every conclusion later cites an inspected
   figure; until then `unsupported: no inspected figure`.
+  2026-11-27: user said "Go" on slice 1 (grid and inherited --knee list confirmed). Submitted af_sweep 26153219 and vs_sweep
+  26153220 on EBV SRR12682296 (no seed used). Smoke simulation waits for a user seed; decisions 3-5 still open.
 - [~] `FUNC-NEW-01` (2026-11-26, user: "Test all"): full functional check (every CLI verb, package `bce1abb`) on three more datasets.
   GSE351695 (Zarkoob 2022): SARS-CoV-2 WA1 and influenza A PR8 in EpiAir airway tissue, each with a mock arm (GSM10139033/35, 29/31;
   mock arms test specificity). GSE230239 (Miranda 2023): LCLs with EBV + inherited HHV-6B (GSM7208744) and EBV + HHV-6A (GSM7208745);
