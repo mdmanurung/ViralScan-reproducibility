@@ -25,6 +25,13 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   figure; until then `unsupported: no inspected figure`.
   2026-11-27: user said "Go" on slice 1 (grid and inherited --knee list confirmed). Submitted af_sweep 26153219 and vs_sweep
   26153220 on EBV SRR12682296 (no seed used). Smoke simulation waits for a user seed; decisions 3-5 still open.
+  2026-11-27 grill round 1 (user answers): Q1 M1 dependence-aware is primary, M0 and C0 baselines. Q2 EBV-2 held-out: find
+  Kaymaz 2020 (PMID 32581102) genomes first. Q3 HPV16 held-out: A3 HQ644236 + D3 AF402678 (Burk 2013 Table 1). Q4 4 replicates
+  per scenario (protocol.yaml:676 floor). Q5 root seed 123, stage seeds by the protocol hash scheme. Q6 2000 cells, prevalence
+  0.5/2/10%. Q7 rebuild drift levels from within-type NCBI genome pairs (measured held-out divergence 0.53-0.99% vs synthetic
+  1.25/3.0/4.8% from 2 pairs). Q8 add the spliced-only simpleaf arm. Q9 1-SE tie rule (protocol.yaml:810-823). Q10 package PR for
+  per-method molecule weights (opt-in, no default change). Q11 strain typing gate before any share is called bleed. Smoke seed 123:
+  job 26153284 failed (spool path), 26153287 failed (KeyError fasta, fixed 9e5769f5), rerun 26153670.
 - [~] `FUNC-NEW-01` (2026-11-26, user: "Test all"): full functional check (every CLI verb, package `bce1abb`) on three more datasets.
   GSE351695 (Zarkoob 2022): SARS-CoV-2 WA1 and influenza A PR8 in EpiAir airway tissue, each with a mock arm (GSM10139033/35, 29/31;
   mock arms test specificity). GSE230239 (Miranda 2023): LCLs with EBV + inherited HHV-6B (GSM7208744) and EBV + HHV-6A (GSM7208745);
