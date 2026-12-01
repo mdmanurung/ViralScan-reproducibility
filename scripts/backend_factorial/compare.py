@@ -32,6 +32,7 @@ Outputs (in --out, default <factorial-root>/<ID>/compare):
 
 import argparse
 import re
+from functools import partial
 from pathlib import Path
 
 import matplotlib
@@ -59,7 +60,7 @@ SIBLINGS = {
     "SRR12682296": ("Epstein-Barr virus", "Human gammaherpesvirus 4 type 2"),
     "SRR20710641": ("Human herpesvirus 6b", "Human herpesvirus 6A"),
 }
-ARMS = ["A1", "A1_hostcons", "A2", "A3", "A4", "A5", "A3x", "A4x", "A5x", "A6"]
+ARMS = ["A1", "A1_hostcons", "A2", "A3", "A4", "A5", "A3x", "A4x", "A5x", "A3em", "A6"]
 # A3-A5 used the first STAR index, which dropped CDS-only viral genes (STAR-CDS-AUDIT-01);
 # A3x-A5x are the same arms on the exon-fixed index (package PR #277). Report both.
 STAR_DIRS = {
@@ -69,7 +70,10 @@ STAR_DIRS = {
     "A3x": "A3_star2p_raw_exonfix",
     "A4x": "A4_star2p_hostfilter_exonfix",
     "A5x": "A5_star1p_raw_exonfix",
+    "A3em": "A3em_star2p_raw_exonfix_em",
 }
+# A3em reads STAR's EM matrix (multi-gene UMIs allocated by EM); the others read Unique.
+STAR_MTX = {"A3em": "UniqueAndMult-EM.mtx"}
 COLORS = {
     "A1": "#4C72B0",
     "A1_hostcons": "#8DA0CB",
@@ -80,6 +84,7 @@ COLORS = {
     "A3x": "#F0B27A",
     "A4x": "#E8888B",
     "A5x": "#C4A484",
+    "A3em": "#2CA02C",
     "A6": "#8172B3",
 }
 TOP_VIRUSES = 8  # viruses shown in fig_per_virus (ranked by A1 headline molecules)
@@ -104,7 +109,7 @@ def load_kb(sample_dir: Path, g2v: dict) -> tuple:
     return x[seen][:, cols], norm_barcodes(a.obs_names[seen]), genes
 
 
-def load_star(arm_dir: Path, g2v: dict) -> tuple:
+def load_star(arm_dir: Path, g2v: dict, mtx: str = "matrix.mtx") -> tuple:
     raw = sorted(arm_dir.glob("**/Solo.out/GeneFull/raw"))
     if len(raw) != 1:
         raise FileNotFoundError(
@@ -121,7 +126,7 @@ def load_star(arm_dir: Path, g2v: dict) -> tuple:
     barcodes = (raw / "barcodes.tsv").read_text().split()
     rr, cc, vv = [], [], []
     total = np.zeros(len(barcodes))
-    with open(raw / "matrix.mtx") as f:
+    with open(raw / mtx) as f:
         line = f.readline()
         while line.startswith("%"):
             line = f.readline()
@@ -233,7 +238,7 @@ def main() -> None:
         "A1_hostcons": load_kb,
         "A2": load_kb,
         "A6": load_legacy,
-        **dict.fromkeys(STAR_DIRS, load_star),
+        **{k: partial(load_star, mtx=STAR_MTX.get(k, "matrix.mtx")) for k in STAR_DIRS},
     }
     gene_mats, match, errors = {}, {}, {}
     for arm in ARMS:
