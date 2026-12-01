@@ -1,0 +1,259 @@
+library	arm	virus	measure	value	status	note
+GSM5725695	A1	ALL	barcode_match_rate	1.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	ALL	n_common_cells	5690.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cercopithecine herpesvirus	molecules	14.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cercopithecine herpesvirus	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cercopithecine herpesvirus	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 1	molecules	1.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 1	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 1	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 1	n_genes_spearman	1.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 8	molecules	55789.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 8	infected_cells	2483.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 8	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human herpesvirus 8	n_genes_spearman	78.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 118	molecules	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 118	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 118	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 118	n_genes_spearman	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 29	molecules	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 29	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 29	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 29	n_genes_spearman	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 77	molecules	2.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 77	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 77	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Human papillomavirus 77	n_genes_spearman	2.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1_hostcons	ALL	barcode_match_rate		missing	arm directory not found
+GSM5725695	A1_hostcons	Cercopithecine herpesvirus	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Cercopithecine herpesvirus	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Cercopithecine herpesvirus	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Cercopithecine herpesvirus	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 1	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 1	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 1	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 1	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 8	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 8	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 8	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Human herpesvirus 8	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 118	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 118	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 118	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 118	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 29	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 29	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 29	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 29	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 77	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 77	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 77	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Human papillomavirus 77	n_genes_spearman		missing	arm directory not found
+GSM5725695	A2	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A2	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A2	Cercopithecine herpesvirus	molecules	8.0	ok	
+GSM5725695	A2	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A2	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A2	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A2	Human herpesvirus 1	molecules	1.0	ok	
+GSM5725695	A2	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A2	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A2	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A2	Human herpesvirus 8	molecules	56960.0	ok	
+GSM5725695	A2	Human herpesvirus 8	infected_cells	2519.0	ok	
+GSM5725695	A2	Human herpesvirus 8	spearman_vs_A1	0.9571461920935471	ok	
+GSM5725695	A2	Human herpesvirus 8	n_genes_spearman	80.0	ok	
+GSM5725695	A2	Human papillomavirus 118	molecules	1.0	ok	
+GSM5725695	A2	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A2	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A2	Human papillomavirus 118	n_genes_spearman	1.0	ok	
+GSM5725695	A2	Human papillomavirus 29	molecules	1.0	ok	
+GSM5725695	A2	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A2	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A2	Human papillomavirus 29	n_genes_spearman	2.0	ok	
+GSM5725695	A2	Human papillomavirus 77	molecules	2.0	ok	
+GSM5725695	A2	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A2	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A2	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A3	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A3	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A3	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A3	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A3	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A3	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A3	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A3	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A3	Human herpesvirus 1	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Human herpesvirus 8	molecules	23831.0	ok	
+GSM5725695	A3	Human herpesvirus 8	infected_cells	2072.0	ok	
+GSM5725695	A3	Human herpesvirus 8	spearman_vs_A1	0.8904810569680268	ok	
+GSM5725695	A3	Human herpesvirus 8	n_genes_spearman	13.0	ok	
+GSM5725695	A3	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A3	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A3	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A3	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A3	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A3	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A3	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A3	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A3	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A3	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A4	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A4	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A4	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A4	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A4	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A4	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A4	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A4	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A4	Human herpesvirus 1	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Human herpesvirus 8	molecules	23831.0	ok	
+GSM5725695	A4	Human herpesvirus 8	infected_cells	2072.0	ok	
+GSM5725695	A4	Human herpesvirus 8	spearman_vs_A1	0.8904810569680268	ok	
+GSM5725695	A4	Human herpesvirus 8	n_genes_spearman	13.0	ok	
+GSM5725695	A4	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A4	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A4	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A4	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A4	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A4	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A4	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A4	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A4	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A4	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A5	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A5	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A5	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A5	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A5	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A5	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A5	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A5	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A5	Human herpesvirus 1	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Human herpesvirus 8	molecules	23820.0	ok	
+GSM5725695	A5	Human herpesvirus 8	infected_cells	2072.0	ok	
+GSM5725695	A5	Human herpesvirus 8	spearman_vs_A1	0.8904810569680268	ok	
+GSM5725695	A5	Human herpesvirus 8	n_genes_spearman	13.0	ok	
+GSM5725695	A5	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A5	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A5	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A5	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A5	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A5	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A5	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A5	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A5	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A5	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A3x	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A3x	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A3x	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A3x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A3x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A3x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A3x	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A3x	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A3x	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A3x	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A3x	Human herpesvirus 8	molecules	24570.0	ok	
+GSM5725695	A3x	Human herpesvirus 8	infected_cells	2103.0	ok	
+GSM5725695	A3x	Human herpesvirus 8	spearman_vs_A1	0.37286604950913693	ok	
+GSM5725695	A3x	Human herpesvirus 8	n_genes_spearman	81.0	ok	
+GSM5725695	A3x	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A3x	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A3x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A3x	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A3x	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A4x	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A4x	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A4x	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A4x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A4x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A4x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A4x	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A4x	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A4x	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A4x	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A4x	Human herpesvirus 8	molecules	24570.0	ok	
+GSM5725695	A4x	Human herpesvirus 8	infected_cells	2103.0	ok	
+GSM5725695	A4x	Human herpesvirus 8	spearman_vs_A1	0.37286604950913693	ok	
+GSM5725695	A4x	Human herpesvirus 8	n_genes_spearman	81.0	ok	
+GSM5725695	A4x	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A4x	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A4x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A4x	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A4x	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A5x	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A5x	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A5x	Cercopithecine herpesvirus	molecules	0.0	ok	
+GSM5725695	A5x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A5x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A5x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A5x	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A5x	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A5x	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A5x	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A5x	Human herpesvirus 8	molecules	24574.0	ok	
+GSM5725695	A5x	Human herpesvirus 8	infected_cells	2103.0	ok	
+GSM5725695	A5x	Human herpesvirus 8	spearman_vs_A1	0.37286604950913693	ok	
+GSM5725695	A5x	Human herpesvirus 8	n_genes_spearman	81.0	ok	
+GSM5725695	A5x	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A5x	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A5x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A5x	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A5x	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A6	ALL	barcode_match_rate		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cercopithecine herpesvirus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cercopithecine herpesvirus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cercopithecine herpesvirus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cercopithecine herpesvirus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 1	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 1	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 1	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 1	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 8	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 8	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 8	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human herpesvirus 8	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 118	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 118	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 118	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 118	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 29	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 29	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 29	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 29	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 77	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 77	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 77	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Human papillomavirus 77	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers

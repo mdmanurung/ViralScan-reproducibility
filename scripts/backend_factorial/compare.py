@@ -8,7 +8,8 @@ Purpose:
 
     Arms: A1 kb, no host filter (headline = hybrid default rerun; "A1_hostcons" = the run's own
     X, host-conservative), A2 kb with host filter, A3/A4/A5 STARsolo GeneFull (two-pass raw,
-    two-pass host-filtered, one-pass raw), A6 ViralScan 2.2.0.
+    two-pass host-filtered, one-pass raw; first index), A3x/A4x/A5x the same on the exon-fixed
+    index, A6 ViralScan 2.2.0.
 
 Run:
     python compare.py --id SRR12682296 [--out DIR] [--factorial-root DIR] [--b1-root DIR]
@@ -58,8 +59,17 @@ SIBLINGS = {
     "SRR12682296": ("Epstein-Barr virus", "Human gammaherpesvirus 4 type 2"),
     "SRR20710641": ("Human herpesvirus 6b", "Human herpesvirus 6A"),
 }
-ARMS = ["A1", "A1_hostcons", "A2", "A3", "A4", "A5", "A6"]
-STAR_DIRS = {"A3": "A3_star2p_raw", "A4": "A4_star2p_hostfilter", "A5": "A5_star1p_raw"}
+ARMS = ["A1", "A1_hostcons", "A2", "A3", "A4", "A5", "A3x", "A4x", "A5x", "A6"]
+# A3-A5 used the first STAR index, which dropped CDS-only viral genes (STAR-CDS-AUDIT-01);
+# A3x-A5x are the same arms on the exon-fixed index (package PR #277). Report both.
+STAR_DIRS = {
+    "A3": "A3_star2p_raw",
+    "A4": "A4_star2p_hostfilter",
+    "A5": "A5_star1p_raw",
+    "A3x": "A3_star2p_raw_exonfix",
+    "A4x": "A4_star2p_hostfilter_exonfix",
+    "A5x": "A5_star1p_raw_exonfix",
+}
 COLORS = {
     "A1": "#4C72B0",
     "A1_hostcons": "#8DA0CB",
@@ -67,6 +77,9 @@ COLORS = {
     "A3": "#DD8452",
     "A4": "#C44E52",
     "A5": "#937860",
+    "A3x": "#F0B27A",
+    "A4x": "#E8888B",
+    "A5x": "#C4A484",
     "A6": "#8172B3",
 }
 TOP_VIRUSES = 8  # viruses shown in fig_per_virus (ranked by A1 headline molecules)
