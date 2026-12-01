@@ -1,7 +1,7 @@
 # CMP-STAR2P-01: viral quantification across kb and STARsolo arms (explore)
 
 Status: explore only, descriptive. No arm is called right, and no default changes from this note.
-A6 (ViralScan 2.2.0) is included for EBV and HHV-6B; the KSHV 2.2.0 job (26182786) was still running, so KSHV shows A6 as `missing` and gets an addendum.
+A6 (ViralScan 2.2.0) is included for all three libraries.
 
 ## Question
 
@@ -50,6 +50,8 @@ moves EBV-2 molecules onto EBV-1, so a low share here is not evidence of accurac
 
 **ViralScan 2.2.0 counts more molecules and more cells than the current kb arms.** EBV: 1,157,973
 molecules in 2,387 cells (A1: 677,850 in 2,253). HHV-6B: 1,791 molecules in 34 cells (A1: 545 in 24).
+KSHV: 83,808 molecules in 2,747 cells (A1: 55,789 in 2,483), with a per-gene Spearman of 0.98 against A1
+(`GSM5725695_fig_per_virus.png`).
 On the HHV-6B library, 2.2.0 also reports HIV-1 in 104 infected cells, which no other arm reports
 (`SRR20710641_fig_per_virus.png`). This note does not say whether those calls are real; the 2.2.0
 arm has no host-virus ambiguity handling that the current runs apply.
@@ -70,6 +72,6 @@ read the filter removes would not map uniquely to a viral gene anyway.
 
 - One library per virus, one run each, no truth. Descriptive only.
 - STAR Uniform, Rescue and PropUnique multimapper modes were not run; EM was added on request (A3em, two-pass, raw reads only).
-- A6 for KSHV is missing until job 26182786 finishes. The A6 count layer (`counts_original` + `counts_corrected`) is the comparer's earlier choice and has not been checked against 2.2.0 documentation.
+- The A6 count layer (`counts_original` + `counts_corrected`) is the comparer's earlier choice and has not been checked against 2.2.0 documentation.
 - These runs are development exposure on context-only libraries and must be inventoried before G3
   is signed (PFR row with DEV-047, see repro PR #45).

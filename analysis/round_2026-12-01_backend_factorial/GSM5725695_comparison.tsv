@@ -338,36 +338,37 @@ GSM5725695	A3em	Human papillomavirus 77	molecules	0.0	ok
 GSM5725695	A3em	Human papillomavirus 77	infected_cells	0.0	ok	
 GSM5725695	A3em	Human papillomavirus 77	spearman_vs_A1		ok	
 GSM5725695	A3em	Human papillomavirus 77	n_genes_spearman	2.0	ok	
-GSM5725695	A6	ALL	barcode_match_rate		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cercopithecine herpesvirus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cercopithecine herpesvirus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cercopithecine herpesvirus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cercopithecine herpesvirus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cowpox virus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cowpox virus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cowpox virus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Cowpox virus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Encephalomyocarditis virus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Encephalomyocarditis virus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Encephalomyocarditis virus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Encephalomyocarditis virus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 1	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 1	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 1	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 1	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 8	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 8	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 8	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human herpesvirus 8	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 118	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 118	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 118	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 118	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 29	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 29	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 29	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 29	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 77	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 77	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 77	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
-GSM5725695	A6	Human papillomavirus 77	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A6	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A6	Cercopithecine herpesvirus	molecules	15.011306955914375	ok	
+GSM5725695	A6	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+GSM5725695	A6	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A6	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A6	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A6	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A6	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A6	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A6	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A6	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A6	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A6	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
+GSM5725695	A6	Human herpesvirus 1	molecules	2.0	ok	
+GSM5725695	A6	Human herpesvirus 1	infected_cells	1.0	ok	
+GSM5725695	A6	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A6	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A6	Human herpesvirus 8	molecules	83808.0	ok	
+GSM5725695	A6	Human herpesvirus 8	infected_cells	2747.0	ok	
+GSM5725695	A6	Human herpesvirus 8	spearman_vs_A1	0.9847888843122373	ok	
+GSM5725695	A6	Human herpesvirus 8	n_genes_spearman	78.0	ok	
+GSM5725695	A6	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A6	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A6	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A6	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A6	Human papillomavirus 29	molecules	1.0	ok	
+GSM5725695	A6	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A6	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A6	Human papillomavirus 29	n_genes_spearman	2.0	ok	
+GSM5725695	A6	Human papillomavirus 77	molecules	2.0978811129951085	ok	
+GSM5725695	A6	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A6	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A6	Human papillomavirus 77	n_genes_spearman	2.0	ok	
