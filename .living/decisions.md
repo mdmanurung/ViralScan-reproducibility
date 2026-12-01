@@ -2058,6 +2058,7 @@ This deliberately departs from the "prefer native viralscan commands" habit.
 
 - Decision: the on-list default sits in `align_host_unmapped` (`resolve_whitelist`), not `align_cmd`, so `align_cmd` stays pure and gz lists are gunzipped where a work dir exists. viralscan strand maps 1:1 to `--soloStrand` (STAR help: Forward = read strand same as the RNA; the aligned read is the cDNA R2; 5' kits whose R2 is antisense are `reverse`). The 139 fallback moved to `viralscan/star_run.py`; `anello_align._run_star` takes `cb_len` (review fix: it was a hardcoded 12-base wrapper, wrong for 16-base chemistries).
 - Summary rules: unit = QNAME (single-end BAM), per VIRUS| contig; `star_molecules` counts Solo-assigned (CB, UB) over reads with any record on the contig (UB is `-` for intergenic/wrong-strand/multimapping reads, so it is not read support; `star_reads_any` is); primary = the read's flag-0x100-clear record. Pruned BAM drops HOST| partners (competition categories cannot be rebuilt from it).
+- 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun (scope: `star_molecules` is zero for any gene STAR does not know, so it undercounts viruses whose genes lack `exon` rows; `star_reads_any` and `star_reads_primary` are unaffected). Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - Tags: star, scope
 
 ### [2026-10-21] STAR-03: star-index layout and manifest

@@ -6,6 +6,23 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `STAR-CDS-AUDIT-01` (2026-12-01, `codex/star-label-audit`): audit of every recorded claim that rests on STAR gene-level counts
+  after package `STAR-CDS-EXON-01` (PR #277: viral genes without `exon` rows were missing from STAR `GeneFull`). The old cat42d
+  host+virus index lacked 2,461 genes (STAR `geneInfo.tab` 42,260 vs 44,721 lines) on 164 viruses, among them EBV-1 80/96, HHV-6B
+  `AF157706.1` 97/97, HHV-6A 88/88, HSV-1 61/79. Of 22 claim rows: 8 affected, 12 not affected, 2 unclear. Affected: STAR-ACCEPT-01
+  `star_molecules`, P22.6/P22.10 EBV STARsolo, June 2x2 EBV and HSV-1 STARsolo rows (already flagged F-006), covid STARsolo
+  cross-check. Not affected: every spike-in STAR threshold (alignment records on truth contigs), F-028, STAR-GATE-01, flank audits,
+  F-027, Track A anellovirus STAR search, host filters and host cell calling, the HHV-6B 1.9x row. No detection call changed
+  (STAR stays labels only). No claim in `claims/registry.json` cites STAR counts; no hashed file was edited, so nothing was re-pinned.
+  Table and evidence: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+- [ ] `STAR-CDS-RERUN-01` (2026-12-01): rerun on an index or reference built after `STAR-CDS-EXON-01`.
+  The rebuild `data/references/starsolo/cat42d_hostvirus_2.7.11b_exonfix` held temporary files and no `Genome`/`SA` when read; check its manifest first.
+  - [ ] STAR-ACCEPT-01 EBV GSM4796271 `star_confirm` (molecule columns only; Slurm 25860995 rerun on the rebuilt index).
+  - [ ] P22.6 / P22.10 EBV STARsolo (SRR12682296, GSM4796271) on a GRCh38 + EBV GTF with exon rows; replaces `results/matched_barcode_comparison.tsv` `tier_star` rows and `BENCHMARK_COMPARISON.md` P22.6.
+  - [ ] June 2x2 STARsolo rows for EBV and HSV-1 (combined and two_step) on a fixed combined GTF, after `CMP-00`; fold into `CMP-02`. HHV-6B rows need no rerun.
+  - [ ] `CMP-02` and protocol W3/W4: build the STARsolo references from the fixed GTF before any run.
+  - [ ] Any new `--star-confirm` or `build_star_evidence` (DISC-13 route i) run uses the rebuilt index.
+  - Optional: covid x213 STARsolo combined cross-check (job 25140486), low value because read-level checks supersede it; spike-in grid on the rebuilt index only to confirm the sjdb change moves no alignment. Neither is required for any claim.
 - [x] `REPIN-B1-01` (2026-11-26, `codex/repin-b1`): pin moves to package 3.0.0b1 (`3728a969`, PR #256).
   PACKAGE_BASE_SHA, README, environment.yml follow. Eight inventory rows and three claims re-hashed at the new commit
   (faq, output_reference, README, build_reference.py, environment.yml, three test files). Repro tests updated for the
@@ -95,10 +112,12 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   chemistry (no on-list, `--soloCBwhitelist None`, zero reads mapped) crash STAR in Solo; `star_run.run_star` retried with a
   12-nt dummy whitelist, logged the fallback, left `star139_fallback.txt` and the pruned BAM, and wrote the header-only
   per-virus table (`analysis/star_confirm_acceptance/fallback139.py`).
+  - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun (scope: the `star_molecules` figures 941,111 and 724,380 only; the primary-read counts, the 2,343-contig record parity, the R01 zero-viral path and the 139 fallback are alignment-level and stand). Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - [x] STAR-GATE-01 (decided 2026-10-23, user Q21a): **STAR stays labels only** — `star_*` columns never change `detected` or
   tiers. Evidence: STAR detects at <=3 spiked UMIs in both backgrounds (F-028), but host competition was not measurable
   (fates read from the pruned VIRUS|-only BAM). Revisit only after a rerun that extracts STAR fates before pruning
   (follow-up `STAR-FATE-01`).
+  - 2026-12-01: audit `analysis/audits/2026-12-01_star_cds_exon_impact.md` finds this gate not affected by the STAR CDS-only exon gap: the STAR detection threshold counts alignment records on truth contigs, not gene-level counts.
 - [ ] `STAR-FATE-01`: extract per-spike STAR fates before `prune_to_viral` (or keep the full BAM in the spike-in runner) so
   `fate_host` measures host competition; prerequisite for any future STAR tiering/gating.
   - 2026-10-23: SPIKE-01 is done (F-028): STAR arm threshold <=3 spiked UMIs in both backgrounds, 0-8 non-spike STAR reads in nulls. The decision is now the user's. `fate_host` is not a measure of host competition (pruned BAM); see F-028.
@@ -3771,6 +3790,7 @@ about 8 cluster hours per full GRCh38 build.
     duplicated `NC_002076.2`; the malformed astrovirus feature column; and the
     2,520/2,692 gene IDs (93.6 %) with no `exon` record, which STARsolo
     comparators cannot count at all.
+    - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. This row already named the mechanism for the June references; the 2026-12-01 audit extends it to every `viralscan star-index` host+virus index built before the package fix (164 viruses, 2,461 genes in cat42d).
 
 `G4` passes when panel contents reproduce byte-for-byte, manifests validate,
 duplicates are absent, GRCh38 competition is operational, and holdout host-
@@ -5684,6 +5704,7 @@ virus recovery is contextual evidence, not ground truth.
 - [ ] `CMP-01` — ViralScan combined and exact-fragment STAR two-step; keep
   kallisto two-step excluded unless exact fragment lineage becomes available.
 - [ ] `CMP-02` — STARsolo combined and STAR host-filter/two-step.
+  - 2026-12-01 (STAR-CDS-RERUN-01): build every STARsolo and STAR host+virus reference for this row from a GTF with an `exon` row for each CDS-only gene (package STAR-CDS-EXON-01); the 2x2 STARsolo rows for EBV and HSV-1 and the P22 EBV STARsolo run are superseded pending that rerun.
 - [ ] `CMP-03` — traditional host-genome subtraction followed by viral alignment,
   with and without CB/UMI retention.
 - [ ] `CMP-04` — Venus in an isolated version/digest-pinned environment with no
