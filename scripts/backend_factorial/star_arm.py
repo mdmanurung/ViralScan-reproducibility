@@ -30,8 +30,8 @@ ROUND = DATA / "runs/round_2026-12-01_backend_factorial"
 KB_RUN = DATA / "runs/round_2026-11-26_b1_functional_r2"
 BIN = Path("/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin")
 PACKAGE_SHA = "af8cb98"
-# Strand is the plan's choice (kb runs auto-inferred forward/reverse/forward, see PLAN note).
-STRAND = "unstranded"
+# Strand inherited from each kb run's inferred strand (run_manifest strand_inference; plan: "strand inherited from the kb runs").
+STRAND = {"SRR12682296": "forward", "SRR20710641": "reverse", "GSM5725695": "forward"}
 
 REF = DATA / "inputs/benchmark_inputs/reference_strategy"
 LIBS = {
@@ -85,14 +85,14 @@ def main() -> None:
 
     cmd = align_cmd(
         str(BIN / "STAR"), args.index, r1, r2, tech, str(out) + "/", args.threads,
-        whitelist, strand=STRAND,
+        whitelist, strand=STRAND[args.lib],
     )  # fmt: skip
     cmd += EXTRA_ARGS + (["--twopassMode", "Basic"] if mode == "basic" else [])
 
     star_version = subprocess.run([cmd[0], "--version"], capture_output=True, text=True, check=True).stdout.strip()
     provenance = {
         "lib": args.lib, "arm": args.arm, "star_version": star_version, "package_sha": PACKAGE_SHA,
-        "technology": tech, "cb_umi_len": cb_umi_geometry(tech), "strand": STRAND,
+        "technology": tech, "cb_umi_len": cb_umi_geometry(tech), "strand": STRAND[args.lib],
         "twopass_mode": mode, "solo_multimappers": "Unique", "whitelist": str(whitelist),
         "index": args.index, "r1": str(r1), "r2": str(r2), "slurm_job_id": args.job_id,
         "command": cmd,
