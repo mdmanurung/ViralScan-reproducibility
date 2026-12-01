@@ -25,6 +25,12 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   figure; until then `unsupported: no inspected figure`.
   2026-11-27: user said "Go" on slice 1 (grid and inherited --knee list confirmed). Submitted af_sweep 26153219 and vs_sweep
   26153220 on EBV SRR12682296 (no seed used). Smoke simulation waits for a user seed; decisions 3-5 still open.
+  2026-12-01 driver fix: job 26153220 logged `python: command not found` for every method yet Slurm said COMPLETED (no `-e`, bare
+  `python`). Its sweep output is VOID and must be rerun. All `scripts/param_consensus/*.sh` now use `set -euo pipefail`, `"$PY" -m viralscan`
+  (PY default the viralscan_test_full env, PATH prepended), and require `PIN` for PYTHONPATH. Sweeps record a failed method in `failed.txt`
+  and exit 1 at the end. Default METHODS now include `host-conservative-em-cell-af` (package default since 2026-12-01). Tests in
+  `tests/test_param_consensus.py`. Rerun needs `PIN` in the sbatch environment. af_sweep 26153219 not affected by the python bug, but its
+  selfcheck step no longer swallows errors.
   2026-11-27 grill round 1 (user answers): Q1 M1 dependence-aware is primary, M0 and C0 baselines. Q2 EBV-2 held-out: find
   Kaymaz 2020 (PMID 32581102) genomes first. Q3 HPV16 held-out: A3 HQ644236 + D3 AF402678 (Burk 2013 Table 1). Q4 4 replicates
   per scenario (protocol.yaml:676 floor). Q5 root seed 123, stage seeds by the protocol hash scheme. Q6 2000 cells, prevalence

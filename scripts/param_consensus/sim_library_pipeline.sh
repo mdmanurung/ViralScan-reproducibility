@@ -9,12 +9,16 @@
 #   env: MOCK_PREFIX (default GSM10139029 mock path prefix), INDEX2 (optional spliced-only index dir)
 # (copy this file before submitting; submit_all.sh does)
 set -euo pipefail
+# pinned interpreter: no bare `python`, PIN (the pinned viralscan src) must be set
+PY=${PY:-/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python}
+: "${PIN:?PIN (path to the pinned viralscan src) required}"
+[ -x "$PY" ] || { echo "PY not executable: $PY" >&2; exit 2; }
+export PY PIN PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$PIN${PYTHONPATH:+:$PYTHONPATH}"
 SC=$1; OUT=$2; VIRUS=$3
 case "$OUT" in *round_2026-11-26_*|*round_2026-11-27_bc1_chemfix*) echo "refusing a finished run root: $OUT" >&2; exit 2;; esac
 [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ] && { echo "run dir exists: $OUT" >&2; exit 2; }
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility
 HERE=${JOBDIR:-$(dirname "$(readlink -f "$0")")}   # Slurm runs a spool copy; submit_all.sh passes JOBDIR
-PY=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build
 HOSTREF=/exports/archive/hg-funcgenom-research/evonk/old/intern/human_reference/refdata-gex-GRCh38-2024-A
 SF=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/simpleaf/bin
@@ -23,9 +27,9 @@ MOCK=${MOCK_PREFIX:-$REPRO/data/inputs/round_2026-11-26_new/GSE351695/GSM1013902
 MOCKRUN=$REPRO/data/runs/round_2026-11-26_new_datasets/GSM10139029
 GRID=$REPRO/data/runs/round_2026-11-27_param_grid
 CORES=${SLURM_CPUS_PER_TASK:-16}
-VS="python -m viralscan"
+VS="$PY -m viralscan"
 mkdir -p "$OUT"
-step() { local n=$1; shift; local t0=$SECONDS; echo "=== $n: $*" >> "$OUT/commands.log"; "$@" > "$OUT/$n.log" 2>&1; local rc=$?; printf '%s\t%s\t%s\n' "$n" "$rc" "$((SECONDS - t0))" >> "$OUT/steps.tsv"; return $rc; }
+step() { local n=$1; shift; local t0=$SECONDS; echo "=== $n: $*" >> "$OUT/commands.log"; local rc=0; "$@" > "$OUT/$n.log" 2>&1 || rc=$?; printf '%s\t%s\t%s\n' "$n" "$rc" "$((SECONDS - t0))" >> "$OUT/steps.tsv"; return $rc; }
 printf 'step\texit\tseconds\n' > "$OUT/steps.tsv"
 step simulate $PY "$HERE/sim_spike_10x.py" --scenario "$SC" --r1 "${MOCK}_R1.fastq.gz" --r2 "${MOCK}_R2.fastq.gz" \
   --barcodes <(tail -n +2 "$MOCKRUN/run/GSM10139029/results/called_cells.tsv") --offsets-tsv "$GRID/sim_smoke_s${SEED:?}/offsets_ebv/offsets.tsv" \

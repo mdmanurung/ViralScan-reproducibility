@@ -1,5 +1,7 @@
 """PARAM-CONSENSUS-01 tests: joiner and consensus EM on tiny synthetic inputs."""
 
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -324,3 +326,47 @@ def test_figures_render(tmp_path):
     for name, frame in tables.items():
         fg.FIGS[name](frame, tmp_path)
     assert len(list(tmp_path.glob("fig_*.png"))) == len(tables)
+
+
+# Slurm drivers: a failing interpreter or a missing PIN must fail the job, not look COMPLETED.
+DRIVERS = Path(__file__).resolve().parents[1] / "scripts" / "param_consensus"
+
+
+def _run_sweep(tmp_path, fake_py_body, pin):
+    fake = tmp_path / "fakepy"
+    fake.write_text(f"#!/usr/bin/env bash\n{fake_py_body}\n")
+    fake.chmod(0o755)
+    env = {"PATH": "/usr/bin:/bin", "PY": str(fake), "HOME": str(tmp_path)}
+    if pin:
+        env["PIN"] = str(tmp_path)
+    return subprocess.run(
+        ["bash", str(DRIVERS / "vs_multimap_sweep.sh"), str(tmp_path / "run"), str(tmp_path / "out"), "equal"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_vs_sweep_exits_nonzero_when_the_interpreter_fails(tmp_path):
+    r = _run_sweep(tmp_path, "exit 1", pin=True)
+    assert r.returncode != 0
+    assert "FAILED equal" in (tmp_path / "out" / "failed.txt").read_text()
+
+
+def test_vs_sweep_exits_zero_when_every_method_passes(tmp_path):
+    r = _run_sweep(tmp_path, "exit 0", pin=True)
+    assert r.returncode == 0, r.stderr
+
+
+def test_vs_sweep_fails_fast_without_pin(tmp_path):
+    r = _run_sweep(tmp_path, "exit 0", pin=False)
+    assert r.returncode != 0
+    assert "PIN" in r.stderr
+    assert not (tmp_path / "out").exists()
+
+
+def test_no_driver_uses_bare_python():
+    for sh in DRIVERS.glob("*.sh"):
+        for line in sh.read_text().splitlines():
+            code = line.split("#", 1)[0]
+            assert not re.search(r"(^|[\s\"'=(])python3?\s", code), (sh.name, line)
