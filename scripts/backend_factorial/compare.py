@@ -308,9 +308,8 @@ def main() -> None:
 
     # fig_per_virus ----------------------------------------------------------------------------
     present = [a for a in ARMS if a in gene_mats]
-    top = (
-        virus_mats["A1"].sum().sort_values(ascending=False).index[:TOP_VIRUSES].tolist()
-    )
+    top_all = virus_mats["A1"].sum().sort_values(ascending=False)
+    top = top_all[top_all > 0].index[:TOP_VIRUSES].tolist()
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
     ypos = np.arange(len(top))
     h = 0.8 / len(present)
@@ -417,7 +416,7 @@ def main() -> None:
     axes[0, 0].set_xlim(0, lim)
     axes[0, 0].set_ylim(0, lim)
     fig.supxlabel("A1 headline molecules per gene, log1p", fontsize=8)
-    fig.supylabel("arm molecules per gene, log1p", fontsize=8)
+    axes[0, 0].set_ylabel("arm molecules per gene, log1p", fontsize=8)
     fig.suptitle(f"{main_virus}: {len(genes)} genes, {len(cells)} cells", fontsize=9)
     fig.tight_layout()
     fig.savefig(
