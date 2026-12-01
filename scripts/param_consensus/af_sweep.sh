@@ -10,6 +10,11 @@
 #   T2G3COL       the index's ref/t2g_3col.tsv
 # Gene-level resolutions (parsimony-gene*) may give no usable molecule dump: they are scored on counts only.
 set -euo pipefail
+# pinned interpreter: no bare `python`, PIN (the pinned viralscan src) must be set
+PY=${PY:-/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python}
+: "${PIN:?PIN (path to the pinned viralscan src) required}"
+[ -x "$PY" ] || { echo "PY not executable: $PY" >&2; exit 2; }
+export PY PIN PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$PIN${PYTHONPATH:+:$PYTHONPATH}"
 IN=$1; OUT=$2; T2G=$3
 case "$OUT" in *round_2026-11-26_*|*round_2026-11-27_bc1_chemfix*) echo "refusing a finished run root: $OUT" >&2; exit 2;; esac
 [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ] && { echo "run dir exists: $OUT" >&2; exit 2; }
@@ -32,10 +37,11 @@ for RES in cr-like cr-like-em parsimony parsimony-em parsimony-gene parsimony-ge
   done
 done
 # self-check against the finished parsimony-em run (small-thresh 100 = the alevin-fry default it used)
-python3 - "$IN" "$OUT" <<'PY' > "$OUT/selfcheck.txt" 2>&1 || true
+"$PY" - "$IN" "$OUT" <<'PY' > "$OUT/selfcheck.txt" 2>&1
 import json, sys
 a = json.load(open(f"{sys.argv[1]}/quant.json")); b = json.load(open(f"{sys.argv[2]}/quant/parsimony-em_st100/quant.json"))
 for k in ("num_quantified_cells", "num_genes"):
     print(k, a.get(k), b.get(k), "OK" if a.get(k) == b.get(k) else "DIFF")
 PY
+[ ! -s "$OUT/failed.txt" ] || { echo "some alevin-fry runs failed: see $OUT/failed.txt" >&2; exit 1; }
 echo done

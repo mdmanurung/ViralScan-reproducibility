@@ -6,10 +6,14 @@
 # Usage: SEED=<seed> sbatch -p short -c 4 --mem=16G -t 00:30:00 --export=ALL sim_smoke.sh
 # (copy this file before submitting)
 set -euo pipefail
+# pinned interpreter: no bare `python`, PIN (the pinned viralscan src) must be set
+PY=${PY:-/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python}
+: "${PIN:?PIN (path to the pinned viralscan src) required}"
+[ -x "$PY" ] || { echo "PY not executable: $PY" >&2; exit 2; }
+export PY PIN PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$PIN${PYTHONPATH:+:$PYTHONPATH}"
 : "${SEED:?SEED required}"
 REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility
 HERE=${JOBDIR:-$(dirname "$(readlink -f "$0")")}   # Slurm runs a spool copy, so submit_all.sh passes JOBDIR (the copied job dir with the helpers)
-PY=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/bin/python
 SAMTOOLS=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/biomni_e1/bin/samtools
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build
 GRID=$REPRO/data/runs/round_2026-11-27_param_grid/sim_smoke_s$SEED
