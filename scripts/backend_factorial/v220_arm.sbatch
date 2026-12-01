@@ -3,8 +3,9 @@
 #SBATCH --partition=highmem
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=256G
+#SBATCH --mem=384G
 #SBATCH --time=48:00:00
+# 384G matches the legacy highmem tier: v2__SRR6825024 (job 25694919) peaked at 210 GiB in the 2.2.0 multimap step.
 # Arm A6 of CMP-STAR2P-01 (and CMP-06): evonk's ViralScan 2.2.0, unmodified, on the cat42d index.
 # Run (one job per library, see PLAN CMP-STAR2P-01):
 #   sbatch --export=ALL,ARM_ID=SRR12682296,TECH=10xv2,R1=<fq1>,R2=<fq2> \
