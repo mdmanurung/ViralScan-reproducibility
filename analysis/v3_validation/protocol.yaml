@@ -47,7 +47,7 @@ supported_scope:
       R2 antisense under -x 10xv2); it is added with DEF-02 strand handling, and
       no 5-prime accuracy claim may be made before it exists.
   primary_workflow: combined-host-plus-virus
-  primary_allocation: host-conservative
+  primary_allocation: host-conservative-em-cell-af
   cross_tool_primary_layer: counts_unique
   excluded_assays:
     - nonhuman-host
@@ -61,8 +61,8 @@ harmonization:
   status: frozen
   resolution_task: SCI-02
   frozen_at: "2026-07-22T20:11:16Z"
-  contract_sha256: a44536dfaf67a2a32686280313fc143ce0b359762dfabc186f40c212c002f8fb
-  dependent_fields_sha256: 9b2944105d348f5df93e6bbe14ea7e684cfa4f02254776fcaed7c7ec8a8e15e4
+  contract_sha256: 5f5597e3df5436da7fc794d19fd4ce9c8e83719123f06ee6239f410288173e4e
+  dependent_fields_sha256: ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3
   normative_precedence: harmonization-controls-cell-feature-layer-and-denominator-semantics
   decision_timing: before-any-viral-outcome-is-inspected
   outcome_blinding:
@@ -193,7 +193,7 @@ harmonization:
     product_primary:
       id: viralscan-selected-total
       viralscan_source: X
-      allocation_method: host-conservative
+      allocation_method: host-conservative-em-cell-af
       unit: molecule-estimate
       composition: counts_unique-plus-counts_ambiguous_allocated
     cross_tool_primary:
@@ -213,7 +213,7 @@ harmonization:
     evidence_tier_input:
       id: viralscan-product-evidence
       molecule_source: X
-      allocation_method: host-conservative
+      allocation_method: host-conservative-em-cell-af
       read_qc_source: exact-read-evidence
       cell_score_requirement: deferred-no-continuous-score-id-at-G3
       calibration_scope: training-only
@@ -289,14 +289,14 @@ harmonization:
       numerator: true-positive cells at each frozen evidence tier
       denominator: all called-positive cells at that tier within the frozen shared anchor, except that on a real background (twin_sample_id set) a cell called only for an unscored virus, or called for the same virus by the unplanted twin, is not in it and is reported separately as unknown origin or background signal (derived_metric_rules.unknown_origin)
       population: shared-called-cell-anchor
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D5_infected_cell_recall
       class: primary
       numerator: true-positive cells at each frozen evidence tier
       denominator: all exact truth-infected cells within the frozen shared anchor
       population: shared-called-cell-anchor
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D6_infected_cell_auprc
       class: primary
@@ -310,42 +310,42 @@ harmonization:
       numerator: candidate-probable-and-strong false-positive cells reported separately
       denominator: every barcode in each exact-negative frozen shared called-cell anchor
       population: exact synthetic host-only and planted host-homology negatives only
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D8_exact_negative_sample_false_calls
       class: primary
       numerator: exact-negative biological samples with any probable or strong call reported separately
       denominator: every exact-negative biological sample in the frozen partition
       population: exact synthetic host-only and planted host-homology negative samples
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D9_exact_negative_molecule_false_calls
       class: primary
       numerator: false target molecule estimates supporting each evidence tier
       denominator: all selected-method host-plus-virus molecules on the same frozen cells and common total-expression genes
       population: exact synthetic host-only and planted host-homology negatives only
-      count_layer: viralscan-product-evidence-X-host-conservative
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af
       missing_output: not-estimable-and-row-failed
     - id: D10_presumed_negative_unexpected_calls
       class: secondary
       numerator: cells with candidate-probable-and-strong evidence reported separately
       denominator: every barcode in each presumed-negative frozen shared called-cell anchor
       population: observational or reagent presumed-negative controls
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D11_empty_droplet_false_calls
       class: secondary
       numerator: candidate-probable-and-strong false-positive empty droplets
       denominator: every prespecified frozen empty-droplet barcode
       population: exact synthetic empty-droplet evaluation universe
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D12_positive_cell_rate
       class: secondary
       numerator: positive cells at each frozen evidence tier
       denominator: every barcode in the frozen shared called-cell anchor
       population: shared-called-cell-anchor
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D13_sibling_molecule_confusion
       class: primary
@@ -380,7 +380,7 @@ harmonization:
       numerator: biological replicate-virus rows detected at the frozen tier
       denominator: every planned valid biological replicate-virus row at each abundance level for that virus within a chemistry
       population: frozen synthetic LOD grid per virus within chemistry, with homology recorded per row and reported alongside the fit rather than as a separate fit, and technical failures retained separately
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D18_tier_specificity
       class: primary
@@ -391,14 +391,14 @@ harmonization:
       # proportion. One exclusion set across tiers keeps H6's tier ordering on a
       # shared denominator.
       population: exact synthetic truth-labelled shared cell anchors. Where the sample has an unplanted twin (twin_sample_id set, real PBMC background), a truth-negative cell carries no planted molecule of the target virus, and any anchor cell that the twin calls for that virus at any tier is excluded from every tier's numerator and denominator and reported separately as background signal. Synthetic GRCh38 backgrounds have no twin and use the exact truth directly
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D19_tier_ppv
       class: primary
       numerator: true-positive anchor cells at each frozen evidence tier, per target virus
       denominator: all tier-positive exact truth-labelled anchor cells for the target virus equal to true positives plus false positives
       population: exact synthetic truth-labelled shared cell anchors, with the same twin exclusion set as D18_tier_specificity (DEV-025)
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     - id: D20_cross_tool_absolute_unique
       class: primary
@@ -433,7 +433,7 @@ harmonization:
       numerator: truth-labelled anchor cells classified at each tier as target sibling ambiguous or no-call
       denominator: every truth-labelled anchor cell for the prespecified virus pair
       population: exact synthetic sibling-virus strata on the frozen shared cell anchor
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
     # DEF-00 B4: the consumer of sibling_virus_similarity level one_member_only.
     # Without it that level is generated and scored by nothing.
@@ -442,7 +442,7 @@ harmonization:
       numerator: anchor cells with a probable or strong call for the unplanted member of the prespecified virus pair, reported per tier, excluding cells called for that member in the sample's unplanted twin, which are reported separately as background signal
       denominator: every barcode in the frozen shared called-cell anchor of each one_member_only sample
       population: planted one_member_only samples, one per stratum, with the dropped member a seeded draw per pair
-      count_layer: viralscan-product-evidence-X-host-conservative-plus-read-qc
+      count_layer: viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc
       missing_output: not-estimable-and-row-failed
   endpoint_denominator_map:
     E1_count_invariants: [D1_count_invariant_runs]
@@ -845,7 +845,7 @@ calibration:
     M, f, s* the grid values. m is per cell. F and S are per sample s and virus v and are
     broadcast to every cell of that sample. F and S are computed over all called cells of
     the sample, not only the cells that pass M. (a) m, molecules per cell: the summed
-    host-conservative X (molecule_source X, harmonization.count_layers) over the index genes
+    host-conservative-em-cell-af X (molecule_source X, harmonization.count_layers) over the index genes
     of v in that cell, fractional weights kept and never rounded; no denominator; a called
     cell with no viral molecule has m = 0. (b) F, features per sample: the number of index
     genes of v whose summed X over the sample's called cells is at least 1 molecule; the
@@ -1056,7 +1056,7 @@ calibration:
       is realised inside every unit and resampling libraries within chemistry leaves each
       abundance cell with exactly its frozen sample count. A dataset with a single chemistry has
       one stratum.
-  contract_sha256: 0290550b1e2b3351b35bcfc5da2ee4a708c2d4c11577219e8c963cba75344e5a
+  contract_sha256: 983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8
 
 # DEF-00 A1/A3/A4 (R2.1, R2.3, R2.5, R2.7, R3.1, R3.2). The preregistration of
 # pipeline-default tuning. Evidence-tier thresholds are not here: they are
@@ -1142,7 +1142,7 @@ defaults_selection:
     - id: multimap_allocation
       objective: weighted allocation L1 error per index kind
       conservative_direction: host-conservative
-      grid: [host-conservative, unique-weighted, em-global, em-cell, em-cell-af]
+      grid: [host-conservative, unique-weighted, em-global, em-cell, em-cell-af, host-conservative-em-cell-af]
       note: >-
         DEV-021: equal is left out of the grid and reported as context only.
         The EM modes run at the shipped max-iter (100) and tolerance (1e-6).
@@ -2927,9 +2927,10 @@ frozen_inputs:
     - DEV-041
     - DEV-042
     - DEV-043
+    - DEV-044
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
-  schema_sha256: 7ea52498bb3955bc430d2a4f1c9f0fb154d483fef9a37067524c2dedcc44ba13
+  schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
   threat_model: >-
     This scheme is tamper-evident against accidental and partial edits: a digest
     left stale, a ledger record edited without re-chaining, a blocker deleted in
@@ -2961,7 +2962,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 80c83417afdca0869301b4a1aef28fca07e82e67448e18ee7f834b57f21f85f2
+  contract_sha256: a37f6857f3cb80aa41b882ffd802814d6ca3a742f048308de82b911651dbaa08
 
 exclusions:
   - id: X1_invalid_input
