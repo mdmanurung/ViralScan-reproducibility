@@ -25,6 +25,10 @@ SRR12682296	A1	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A1	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A1	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A1	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A1	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A1	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A1	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A1	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A1	Human gammaherpesvirus 4 type 2	sibling_share	0.04194816343547221	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A1_hostcons	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A1_hostcons	ALL	n_common_cells	2647.0	ok	
@@ -52,6 +56,10 @@ SRR12682296	A1_hostcons	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A1_hostcons	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A1_hostcons	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A1_hostcons	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A1_hostcons	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A1_hostcons	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A1_hostcons	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A1_hostcons	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A1_hostcons	Human gammaherpesvirus 4 type 2	sibling_share	0.15965778331458938	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A2	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A2	ALL	n_common_cells	2647.0	ok	
@@ -79,6 +87,10 @@ SRR12682296	A2	Human papillomavirus 29	molecules	5.0	ok
 SRR12682296	A2	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A2	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A2	Human papillomavirus 29	n_genes_spearman	2.0	ok	
+SRR12682296	A2	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A2	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A2	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A2	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A2	Human gammaherpesvirus 4 type 2	sibling_share	0.03975954563416505	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A3	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A3	ALL	n_common_cells	2647.0	ok	
@@ -106,6 +118,10 @@ SRR12682296	A3	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A3	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A3	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A3	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A3	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A3	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A3	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A3	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A3	Human gammaherpesvirus 4 type 2	sibling_share	0.8001443081534106	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A4	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A4	ALL	n_common_cells	2647.0	ok	
@@ -133,6 +149,10 @@ SRR12682296	A4	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A4	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A4	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A4	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A4	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A4	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A4	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A4	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A4	Human gammaherpesvirus 4 type 2	sibling_share	0.80014652665231	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A5	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A5	ALL	n_common_cells	2647.0	ok	
@@ -160,6 +180,10 @@ SRR12682296	A5	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A5	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A5	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A5	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A5	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A5	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A5	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A5	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A5	Human gammaherpesvirus 4 type 2	sibling_share	0.8022854820818645	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A3x	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A3x	ALL	n_common_cells	2647.0	ok	
@@ -187,6 +211,10 @@ SRR12682296	A3x	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A3x	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A3x	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A3x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A3x	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A3x	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A3x	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A3x	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A3x	Human gammaherpesvirus 4 type 2	sibling_share	0.0026318292798934583	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A4x	ALL	barcode_match_rate	0.9996222138269739	ok	
 SRR12682296	A4x	ALL	n_common_cells	2647.0	ok	
@@ -214,6 +242,10 @@ SRR12682296	A4x	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A4x	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A4x	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A4x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A4x	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A4x	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A4x	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A4x	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A4x	Human gammaherpesvirus 4 type 2	sibling_share	0.0026318292798934583	ok	weaker sibling / (Epstein-Barr virus + weaker)
 SRR12682296	A5x	ALL	barcode_match_rate	1.0	ok	
 SRR12682296	A5x	ALL	n_common_cells	2647.0	ok	
@@ -241,29 +273,70 @@ SRR12682296	A5x	Human papillomavirus 29	molecules	0.0	ok
 SRR12682296	A5x	Human papillomavirus 29	infected_cells	0.0	ok	
 SRR12682296	A5x	Human papillomavirus 29	spearman_vs_A1		ok	
 SRR12682296	A5x	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A5x	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A5x	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A5x	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A5x	Yaba-like disease virus	n_genes_spearman	0.0	ok	
 SRR12682296	A5x	Human gammaherpesvirus 4 type 2	sibling_share	0.0022783308885490467	ok	weaker sibling / (Epstein-Barr virus + weaker)
-SRR12682296	A6	ALL	barcode_match_rate		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Cercopithecine herpesvirus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Cercopithecine herpesvirus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Cercopithecine herpesvirus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Cercopithecine herpesvirus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Epstein-Barr virus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Epstein-Barr virus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Epstein-Barr virus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Epstein-Barr virus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Gammatorquevirus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Gammatorquevirus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Gammatorquevirus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Gammatorquevirus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human gammaherpesvirus 4 type 2	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human gammaherpesvirus 4 type 2	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human gammaherpesvirus 4 type 2	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human gammaherpesvirus 4 type 2	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 118	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 118	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 118	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 118	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 29	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 29	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 29	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
-SRR12682296	A6	Human papillomavirus 29	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/SRR12682296/A6_v220: no h5ad with counts_original and counts_corrected layers
+SRR12682296	A3em	ALL	barcode_match_rate	1.0	ok	
+SRR12682296	A3em	ALL	n_common_cells	2647.0	ok	
+SRR12682296	A3em	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR12682296	A3em	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR12682296	A3em	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR12682296	A3em	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+SRR12682296	A3em	Epstein-Barr virus	molecules	739420.51121622	ok	
+SRR12682296	A3em	Epstein-Barr virus	infected_cells	2309.0	ok	
+SRR12682296	A3em	Epstein-Barr virus	spearman_vs_A1	0.45815817458046226	ok	
+SRR12682296	A3em	Epstein-Barr virus	n_genes_spearman	95.0	ok	
+SRR12682296	A3em	Gammatorquevirus	molecules	0.0	ok	
+SRR12682296	A3em	Gammatorquevirus	infected_cells	0.0	ok	
+SRR12682296	A3em	Gammatorquevirus	spearman_vs_A1		ok	
+SRR12682296	A3em	Gammatorquevirus	n_genes_spearman	0.0	ok	
+SRR12682296	A3em	Human gammaherpesvirus 4 type 2	molecules	14394.42606561	ok	
+SRR12682296	A3em	Human gammaherpesvirus 4 type 2	infected_cells	525.0	ok	
+SRR12682296	A3em	Human gammaherpesvirus 4 type 2	spearman_vs_A1	0.36065566433293117	ok	
+SRR12682296	A3em	Human gammaherpesvirus 4 type 2	n_genes_spearman	76.0	ok	
+SRR12682296	A3em	Human papillomavirus 118	molecules	0.0	ok	
+SRR12682296	A3em	Human papillomavirus 118	infected_cells	0.0	ok	
+SRR12682296	A3em	Human papillomavirus 118	spearman_vs_A1		ok	
+SRR12682296	A3em	Human papillomavirus 118	n_genes_spearman	1.0	ok	
+SRR12682296	A3em	Human papillomavirus 29	molecules	0.0	ok	
+SRR12682296	A3em	Human papillomavirus 29	infected_cells	0.0	ok	
+SRR12682296	A3em	Human papillomavirus 29	spearman_vs_A1		ok	
+SRR12682296	A3em	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+SRR12682296	A3em	Yaba-like disease virus	molecules	0.0	ok	
+SRR12682296	A3em	Yaba-like disease virus	infected_cells	0.0	ok	
+SRR12682296	A3em	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A3em	Yaba-like disease virus	n_genes_spearman	0.0	ok	
+SRR12682296	A3em	Human gammaherpesvirus 4 type 2	sibling_share	0.01909543755860642	ok	weaker sibling / (Epstein-Barr virus + weaker)
+SRR12682296	A6	ALL	barcode_match_rate	1.0	ok	
+SRR12682296	A6	ALL	n_common_cells	2647.0	ok	
+SRR12682296	A6	Cercopithecine herpesvirus	molecules	2.0	ok	
+SRR12682296	A6	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR12682296	A6	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR12682296	A6	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+SRR12682296	A6	Epstein-Barr virus	molecules	1157973.3071428568	ok	
+SRR12682296	A6	Epstein-Barr virus	infected_cells	2387.0	ok	
+SRR12682296	A6	Epstein-Barr virus	spearman_vs_A1	0.9096514880973897	ok	
+SRR12682296	A6	Epstein-Barr virus	n_genes_spearman	94.0	ok	
+SRR12682296	A6	Gammatorquevirus	molecules	0.0	ok	
+SRR12682296	A6	Gammatorquevirus	infected_cells	0.0	ok	
+SRR12682296	A6	Gammatorquevirus	spearman_vs_A1		ok	
+SRR12682296	A6	Gammatorquevirus	n_genes_spearman	0.0	ok	
+SRR12682296	A6	Human gammaherpesvirus 4 type 2	molecules	228440.69285714283	ok	
+SRR12682296	A6	Human gammaherpesvirus 4 type 2	infected_cells	1416.0	ok	
+SRR12682296	A6	Human gammaherpesvirus 4 type 2	spearman_vs_A1	0.9007961402506988	ok	
+SRR12682296	A6	Human gammaherpesvirus 4 type 2	n_genes_spearman	78.0	ok	
+SRR12682296	A6	Human papillomavirus 118	molecules	2.0	ok	
+SRR12682296	A6	Human papillomavirus 118	infected_cells	1.0	ok	
+SRR12682296	A6	Human papillomavirus 118	spearman_vs_A1		ok	
+SRR12682296	A6	Human papillomavirus 118	n_genes_spearman	1.0	ok	
+SRR12682296	A6	Human papillomavirus 29	molecules	1.0	ok	
+SRR12682296	A6	Human papillomavirus 29	infected_cells	0.0	ok	
+SRR12682296	A6	Human papillomavirus 29	spearman_vs_A1		ok	
+SRR12682296	A6	Human papillomavirus 29	n_genes_spearman	2.0	ok	
+SRR12682296	A6	Yaba-like disease virus	molecules	2.0	ok	
+SRR12682296	A6	Yaba-like disease virus	infected_cells	1.0	ok	
+SRR12682296	A6	Yaba-like disease virus	spearman_vs_A1		ok	
+SRR12682296	A6	Yaba-like disease virus	n_genes_spearman	1.0	ok	
+SRR12682296	A6	Human gammaherpesvirus 4 type 2	sibling_share	0.16477090743251505	ok	weaker sibling / (Epstein-Barr virus + weaker)

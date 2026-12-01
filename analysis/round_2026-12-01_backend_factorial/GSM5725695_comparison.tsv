@@ -5,6 +5,14 @@ GSM5725695	A1	Cercopithecine herpesvirus	molecules	14.0	ok	no hybrid rerun: head
 GSM5725695	A1	Cercopithecine herpesvirus	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
 GSM5725695	A1	Cercopithecine herpesvirus	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
 GSM5725695	A1	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cowpox virus	molecules	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cowpox virus	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cowpox virus	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Cowpox virus	n_genes_spearman	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Encephalomyocarditis virus	molecules	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Encephalomyocarditis virus	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Encephalomyocarditis virus	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
+GSM5725695	A1	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	no hybrid rerun: headline is the host-conservative X
 GSM5725695	A1	Human herpesvirus 1	molecules	1.0	ok	no hybrid rerun: headline is the host-conservative X
 GSM5725695	A1	Human herpesvirus 1	infected_cells	0.0	ok	no hybrid rerun: headline is the host-conservative X
 GSM5725695	A1	Human herpesvirus 1	spearman_vs_A1		ok	no hybrid rerun: headline is the host-conservative X
@@ -30,6 +38,14 @@ GSM5725695	A1_hostcons	Cercopithecine herpesvirus	molecules		missing	arm directo
 GSM5725695	A1_hostcons	Cercopithecine herpesvirus	infected_cells		missing	arm directory not found
 GSM5725695	A1_hostcons	Cercopithecine herpesvirus	spearman_vs_A1		missing	arm directory not found
 GSM5725695	A1_hostcons	Cercopithecine herpesvirus	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Cowpox virus	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Cowpox virus	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Cowpox virus	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Cowpox virus	n_genes_spearman		missing	arm directory not found
+GSM5725695	A1_hostcons	Encephalomyocarditis virus	molecules		missing	arm directory not found
+GSM5725695	A1_hostcons	Encephalomyocarditis virus	infected_cells		missing	arm directory not found
+GSM5725695	A1_hostcons	Encephalomyocarditis virus	spearman_vs_A1		missing	arm directory not found
+GSM5725695	A1_hostcons	Encephalomyocarditis virus	n_genes_spearman		missing	arm directory not found
 GSM5725695	A1_hostcons	Human herpesvirus 1	molecules		missing	arm directory not found
 GSM5725695	A1_hostcons	Human herpesvirus 1	infected_cells		missing	arm directory not found
 GSM5725695	A1_hostcons	Human herpesvirus 1	spearman_vs_A1		missing	arm directory not found
@@ -56,6 +72,14 @@ GSM5725695	A2	Cercopithecine herpesvirus	molecules	8.0	ok
 GSM5725695	A2	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A2	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A2	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A2	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A2	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A2	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A2	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A2	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A2	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A2	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A2	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A2	Human herpesvirus 1	molecules	1.0	ok	
 GSM5725695	A2	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A2	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -82,6 +106,14 @@ GSM5725695	A3	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A3	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A3	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A3	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A3	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A3	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A3	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A3	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A3	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A3	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A3	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A3	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A3	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A3	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -108,6 +140,14 @@ GSM5725695	A4	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A4	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A4	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A4	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A4	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A4	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A4	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A4	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A4	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A4	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A4	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A4	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A4	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A4	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -134,6 +174,14 @@ GSM5725695	A5	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A5	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A5	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A5	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A5	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A5	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A5	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A5	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A5	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A5	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A5	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A5	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A5	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A5	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -160,6 +208,14 @@ GSM5725695	A3x	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A3x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A3x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A3x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A3x	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A3x	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A3x	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A3x	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A3x	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A3x	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A3x	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A3x	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A3x	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A3x	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A3x	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -186,6 +242,14 @@ GSM5725695	A4x	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A4x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A4x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A4x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A4x	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A4x	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A4x	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A4x	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A4x	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A4x	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A4x	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A4x	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A4x	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A4x	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A4x	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -212,6 +276,14 @@ GSM5725695	A5x	Cercopithecine herpesvirus	molecules	0.0	ok
 GSM5725695	A5x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
 GSM5725695	A5x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
 GSM5725695	A5x	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A5x	Cowpox virus	molecules	0.0	ok	
+GSM5725695	A5x	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A5x	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A5x	Cowpox virus	n_genes_spearman	0.0	ok	
+GSM5725695	A5x	Encephalomyocarditis virus	molecules	0.0	ok	
+GSM5725695	A5x	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A5x	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A5x	Encephalomyocarditis virus	n_genes_spearman	0.0	ok	
 GSM5725695	A5x	Human herpesvirus 1	molecules	0.0	ok	
 GSM5725695	A5x	Human herpesvirus 1	infected_cells	0.0	ok	
 GSM5725695	A5x	Human herpesvirus 1	spearman_vs_A1		ok	
@@ -232,11 +304,53 @@ GSM5725695	A5x	Human papillomavirus 77	molecules	0.0	ok
 GSM5725695	A5x	Human papillomavirus 77	infected_cells	0.0	ok	
 GSM5725695	A5x	Human papillomavirus 77	spearman_vs_A1		ok	
 GSM5725695	A5x	Human papillomavirus 77	n_genes_spearman	2.0	ok	
+GSM5725695	A3em	ALL	barcode_match_rate	1.0	ok	
+GSM5725695	A3em	ALL	n_common_cells	5690.0	ok	
+GSM5725695	A3em	Cercopithecine herpesvirus	molecules	13.0	ok	
+GSM5725695	A3em	Cercopithecine herpesvirus	infected_cells	1.0	ok	
+GSM5725695	A3em	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+GSM5725695	A3em	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+GSM5725695	A3em	Cowpox virus	molecules	0.666666	ok	
+GSM5725695	A3em	Cowpox virus	infected_cells	0.0	ok	
+GSM5725695	A3em	Cowpox virus	spearman_vs_A1		ok	
+GSM5725695	A3em	Cowpox virus	n_genes_spearman	2.0	ok	
+GSM5725695	A3em	Encephalomyocarditis virus	molecules	3.0	ok	
+GSM5725695	A3em	Encephalomyocarditis virus	infected_cells	0.0	ok	
+GSM5725695	A3em	Encephalomyocarditis virus	spearman_vs_A1		ok	
+GSM5725695	A3em	Encephalomyocarditis virus	n_genes_spearman	2.0	ok	
+GSM5725695	A3em	Human herpesvirus 1	molecules	0.0	ok	
+GSM5725695	A3em	Human herpesvirus 1	infected_cells	0.0	ok	
+GSM5725695	A3em	Human herpesvirus 1	spearman_vs_A1		ok	
+GSM5725695	A3em	Human herpesvirus 1	n_genes_spearman	1.0	ok	
+GSM5725695	A3em	Human herpesvirus 8	molecules	59519.999306800004	ok	
+GSM5725695	A3em	Human herpesvirus 8	infected_cells	2501.0	ok	
+GSM5725695	A3em	Human herpesvirus 8	spearman_vs_A1	0.9662712739203935	ok	
+GSM5725695	A3em	Human herpesvirus 8	n_genes_spearman	83.0	ok	
+GSM5725695	A3em	Human papillomavirus 118	molecules	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 118	infected_cells	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 118	spearman_vs_A1		ok	
+GSM5725695	A3em	Human papillomavirus 118	n_genes_spearman	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 29	molecules	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 29	infected_cells	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 29	spearman_vs_A1		ok	
+GSM5725695	A3em	Human papillomavirus 29	n_genes_spearman	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 77	molecules	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 77	infected_cells	0.0	ok	
+GSM5725695	A3em	Human papillomavirus 77	spearman_vs_A1		ok	
+GSM5725695	A3em	Human papillomavirus 77	n_genes_spearman	2.0	ok	
 GSM5725695	A6	ALL	barcode_match_rate		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Cercopithecine herpesvirus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Cercopithecine herpesvirus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Cercopithecine herpesvirus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Cercopithecine herpesvirus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cowpox virus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cowpox virus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cowpox virus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Cowpox virus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Encephalomyocarditis virus	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Encephalomyocarditis virus	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Encephalomyocarditis virus	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
+GSM5725695	A6	Encephalomyocarditis virus	n_genes_spearman		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Human herpesvirus 1	molecules		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Human herpesvirus 1	infected_cells		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
 GSM5725695	A6	Human herpesvirus 1	spearman_vs_A1		missing	/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/round_2026-12-01_backend_factorial/GSM5725695/A6_v220: no h5ad with counts_original and counts_corrected layers
