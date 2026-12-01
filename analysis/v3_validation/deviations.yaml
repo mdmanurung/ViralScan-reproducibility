@@ -1924,3 +1924,75 @@ deviations:
     git_sha: 3a4444a6
     review_reference: PR 41 review findings; DEV-042
     record_sha256: ed600ad8a3ac97cdcaa44c6b310ad2e37340edbaf49be6f17cfc79d68a155eae
+  - deviation_id: DEV-044
+    date: '2026-12-01'
+    affected_workflow_row_ids: []
+    protocol_section: supported_scope, harmonization, endpoints, calibration, defaults_selection, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Written as a new record on top of DEV-034 to DEV-043; it edits none of them.
+      The primary allocation method changes from host-conservative to host-conservative-em-cell-af (alias conservative-em),
+      the new ViralScan package default (package PR 273, branch codex/multimap-default-hybrid, PLAN MULTIMAP-DEFAULT-01). Host-virus
+      ambiguous classes still go to host genes only, as under host-conservative. Every other ambiguous class is allocated by the
+      em-cell-af per-cell EM, fitted per cell on those classes only, with unique molecules as fixed mass. Fields changed:
+      supported_scope.primary_allocation; harmonization.count_layers.product_primary.allocation_method;
+      harmonization.count_layers.evidence_tier_input.allocation_method; every endpoint count_layer label that embeds
+      host-conservative (viralscan-product-evidence-X-host-conservative and its -plus-read-qc form, now ...-X-host-conservative-em-cell-af
+      and ...-X-host-conservative-em-cell-af-plus-read-qc), which scripts/validate_v3_protocol.py also lists as expected values;
+      the host-conservative X wording in the tier-cutoff measure of the endpoint text (molecule_source X, harmonization.count_layers)
+      follows the label; defaults_selection multimap_allocation grid, which becomes [host-conservative, unique-weighted, em-global,
+      em-cell, em-cell-af, host-conservative-em-cell-af] so that the primary method is itself a level the G5 grid scores.
+      The package schema constants primary_allocation and both allocation_method follow (package commit 86d3a20e); the copy
+      schemas/v3/validation_protocol.schema.json here carries the same three constants and the new harmonization digest constants.
+      Unchanged: the multimap_allocation objective (weighted allocation L1 error per index kind), conservative_direction
+      host-conservative, the tie_breaker, hard_constraint R2.3, seeds, the bootstrap, partitions.sibling_virus_pairs,
+      the hypothesis and endpoint wording of H5 and E6 (host-virus mixed molecules still create no viral mass, because the hybrid keeps
+      the host-conservative rule for exactly those classes), the schema constants other than the four named, status draft,
+      holdout_execution_allowed false and holdout_evaluations_allowed 1. The grid is not widened after any outcome. The record declares
+      itself in frozen_inputs.recorded_deviations, which re-digests that section.
+      Seen-data label: the change was motivated by one seen library, EBV SRR12682296 (dataset ebv_srr12682296, analysis_role context-only).
+      There the EBV-2 share of EBV molecules is 16.1 % under host-conservative, against a 396:1 unique-molecule ratio between the two
+      EBV genomes; it is 4.1 % under em-cell-af and 2.6 % under simpleaf parsimony-em. Source: package decision log and
+      analysis/round_2026-11-26_cmp_simpleaf.md on branch codex/cmp-simpleaf. Status of these numbers: unsupported: no inspected figure.
+      The EBV-2 truth of that library is unknown, so the numbers motivate the default and support no claim that it is more accurate.
+      No value in this record was set by looking at a result on a scored dataset. G5 still compares allocation methods on planted truth
+      (the multimap_allocation grid); this record does not decide that comparison.
+      Effect on G3: the change is pre-sign-off, so one sign-off covers it and no post-freeze amendment or rerun of G5 to G8 is
+      needed. Digests moved: harmonization.dependent_fields_sha256 9b294410 to ab6f98df and harmonization.contract_sha256 a44536df to
+      5f5597e3 (the schema constants follow); calibration.contract_sha256 0290550b to 983de63c (pending section, its label text changed);
+      frozen_inputs.schema_sha256 7ea52498 to 9f33e690; frozen_inputs.contract_sha256 80c83417 to a37f6857; workflow_matrix is unchanged.
+      Effect on G5: host-conservative-em-cell-af is a sixth level scored by the same objective as the other five; no per-stratum endpoint is
+      registered for it (DEV-043 withdrew the endpoints DEV-042 had named).
+      Preconditions, not yet met at drafting: (1) package PR 273 merges; (2) the package schema copy is refreshed after PR 35 and PR 41 merge,
+      because its harmonization digest constants today carry main-based values, not the ones here; (3) docs/v3_counting_contract.md covers
+      em-cell-af and the hybrid (protocol A3, R2.5), which the em-cell-af package branch and PR 273 must show before sign-off.
+    reason: >-
+      The user decided on 2026-12-01 ("amend protocol") to make host-conservative-em-cell-af the package default and to bring the protocol
+      in line. The protocol and its schema pin primary_allocation and both allocation_method constants, and those fields sit under frozen
+      digests, so the change needs this record before G3 sign-off. This supersedes the 2026-11-26 decision "no default change before G5".
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule (Q86, 2026-10-13). The decision was prompted partly by a
+      seen outcome (EBV-2 share by method on SRR12682296), but that dataset is context-only and no scored dataset or planted truth was
+      opened, so the flag stays false and the exposure is disclosed here. The 2026-11-26 and later runs on seen libraries are not in
+      pre_freeze_runs.inventory; the owner decides whether a PFR row is appended by a later record. No workflow row has executed.
+    user_decisions_recorded:
+      - 'User (2026-12-01, "amend protocol"): the ViralScan default multimap method is host-conservative-em-cell-af; the repro protocol is amended to match through a deviation entry before G3 sign-off. This supersedes the 2026-11-26 decision "no default change before G5". G5 still compares allocation methods on planted truth.'
+    user_decision_needed:
+      - 'Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user.'
+      - 'Confirm that host-conservative-em-cell-af is a sixth level of the multimap_allocation grid. The decision named the default, not the grid; the level was added so the primary method is scored.'
+      - 'Choose any per-stratum endpoint for the hybrid. None is requested or registered.'
+      - 'Send the amended protocol for external review (round 14): a grant of yours.'
+      - 'Append a pre_freeze_runs row for the seen-library runs behind the numbers above.'
+    protocol_sha256_before: 80c83417afdca0869301b4a1aef28fca07e82e67448e18ee7f834b57f21f85f2
+    protocol_sha256_after: a37f6857f3cb80aa41b882ffd802814d6ca3a742f048308de82b911651dbaa08
+    digest_scope: frozen_inputs.contract_sha256
+    additional_digest_changes:
+      harmonization.contract_sha256:
+        before: a44536dfaf67a2a32686280313fc143ce0b359762dfabc186f40c212c002f8fb
+        after: 5f5597e3df5436da7fc794d19fd4ce9c8e83719123f06ee6239f410288173e4e
+      calibration.contract_sha256:
+        before: 0290550b1e2b3351b35bcfc5da2ee4a708c2d4c11577219e8c963cba75344e5a
+        after: 983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8
+    git_sha: 6284eeb5
+    review_reference: PLAN.md DEV-044 row; package PLAN.md MULTIMAP-DEFAULT-01 (git_sha is the base commit the revision was written against)
+    record_sha256: 2ae916372bd0ae0c9b65b7d75f8156792730e9290dbbcd0ca40f5d1aff59924b
