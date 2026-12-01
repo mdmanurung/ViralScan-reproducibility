@@ -1996,3 +1996,58 @@ deviations:
     git_sha: 6284eeb5
     review_reference: PLAN.md DEV-044 row; package PLAN.md MULTIMAP-DEFAULT-01 (git_sha is the base commit the revision was written against)
     record_sha256: 2ae916372bd0ae0c9b65b7d75f8156792730e9290dbbcd0ca40f5d1aff59924b
+  - deviation_id: DEV-045
+    date: '2026-12-01'
+    affected_workflow_row_ids: []
+    protocol_section: frozen_inputs
+    description: >-
+      Detection rule: a detected infected cell requires at least 2 viral molecules. This is the per-cell rule that decides
+      whether a called cell counts as infected for the target virus; the package setting is infected_min_molecules and its
+      value moves from 1 to 2. The user decided this on 2026-11-09, after a descriptive measurement on development data.
+      Written as a new record; it edits none of DEV-034 to DEV-044. The only protocol edit is DEV-042 added to
+      frozen_inputs.recorded_deviations, which moves the frozen_inputs digest; no other protocol text changes, and the
+      packaged schema constants do not change. The package default itself is changed in the package repository, not here.
+      The protocol does not encode this setting. D4 and D5 score the cell-level call at the probable tier, which is m(c,v) >= M with M
+      searched on the grid {1, 2, 3, 5, 10} (calibration.threshold_search), computed from the summed X layer by the tier-cutoff
+      measures; the package setting infected_min_molecules feeds the run-level infected-cell summary (detection, enrichment and UMAP
+      outputs), not that call. Agent decision (autonomous mode, 2026-12-01): no D4, D5, grid or tier text is edited, and the
+      record only declares the user's decision and its provenance. The counts below were taken on finished runs under the
+      allocation each run used; the hybrid primary allocation of DEV-044 can change fractional molecule totals, so they describe
+      those runs and are not a prediction for the primary arm at G5.
+      Measurement (development data, descriptive; no accuracy, sensitivity, specificity, precision, recall or PPV claim):
+      infected called cells of the target virus at a threshold of 1 versus 2 molecules, from each run's per_cell_viral.tsv,
+      primary arm per dataset. Called cells that fall below the new threshold: GSE190558 induced KSHV GSM5725696 7,941 to
+      7,936 (0.06%), GSM5725697 6,836 to 6,832 (0.06%), GSM5725698 9,159 to 9,157 (0.02%); GSE190558 uninduced KSHV
+      GSM5725695 3,086 to 2,483 (19.5%); EBV SRR12682296 2,400 to 2,248 (6.3%); HSV-1 SRR8315713 737 to 416 (43.6%); HPV16
+      raft SRR19537341 1,950 to 1,140 (41.5%); HHV-6B SRR20710641 8 to 6 (25.0%); HPV16 parental SRR19537339 0 to 0 (no
+      cell at either threshold). The drop is the share of infected called cells that carry exactly one molecule. The same
+      table holds an all-barcode scope, which is not the scope of the rule and is not used here. Figure:
+      analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png (opened and inspected 2026-11-09; the bar labels
+      match the table); table: analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv; script:
+      analysis/round_2026-11-09_infected_min2/measure.py. The measurement counts cells at each threshold. It does not show
+      which of the removed single-molecule cells are infected, so it does not show that the rule is more accurate. Two
+      items are open. (1) The HPV16 arm provenance is unchecked against DSR-03. (2) For HHV-6B the denominator is
+      unresolved: the table lists 482 called barcodes while another count gives 11, so the 8 and 6 above rest on an
+      unresolved denominator.
+    reason: >-
+      The user chose to require two molecules for a detected infected cell, after seeing how many called cells carry a
+      single viral molecule on development data. The choice is the user's and changes which cells count as infected.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The user states that the measurement
+      used development data only; no scored or protected dataset was read, and no workflow row has executed. This
+      justification rests on that statement and on the dataset list in the description; the dataset roles were not
+      re-checked against the protocol when the record was written.
+    user_decisions_recorded:
+      - 'Infected-cell rule (user decision, 2026-11-09): a detected infected cell requires at least 2 viral molecules; infected_min_molecules moves from 1 to 2. Basis: descriptive measurement on development data, with no accuracy claim.'
+    user_decision_needed:
+      - 'HPV16 arm provenance versus DSR-03: confirm which run the HPV16 raft and parental rows came from.'
+      - 'HHV-6B denominator: 482 called barcodes in the table versus 11 in another count; resolve before the HHV-6B counts are quoted.'
+      - 'Confirm the agent decision (autonomous mode) that the D4 and D5 text stays unedited because the scored call is the tier call, not infected_min_molecules.'
+      - 'The G3 freeze, sign-off and date stay with the user, after the round-14 external review.'
+    protocol_sha256_before: a37f6857f3cb80aa41b882ffd802814d6ca3a742f048308de82b911651dbaa08
+    protocol_sha256_after: bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: d6ec92a2
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 7fb42631d4ad51e1be176181eafcae59f7aa1d2b7411d17840825fab360fb728

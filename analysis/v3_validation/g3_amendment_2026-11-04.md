@@ -120,6 +120,10 @@ User decision 2026-12-01 ("amend protocol"): the package default multimap method
 
 Seen-library numbers (EBV SRR12682296, context-only; unsupported: no inspected figure): EBV-2 share 16.1 % host-conservative, 4.1 % em-cell-af, 2.6 % simpleaf parsimony-em. They motivate the default and support no accuracy claim.
 
+## Addendum 2026-12-01: infected-cell rule (DEV-045, DRAFT)
+
+User decision of 2026-11-09, recorded now: a detected infected cell requires at least 2 viral molecules (`infected_min_molecules` 1 to 2 in the package). The protocol does not encode this setting: D4 and D5 score the probable-tier call (`m(c,v) >= M`, `M` on the grid {1, 2, 3, 5, 10}), not the run-level infected-cell summary. Only `frozen_inputs.recorded_deviations` gains `DEV-045`; `frozen_inputs.contract_sha256` moves a37f6857 to bd578350. No other digest moves. Measurement: `analysis/round_2026-11-09_infected_min2/` (descriptive, development data, no accuracy claim). Agent decision (autonomous mode): no D4 or D5 text change; the user confirms.
+
 ## Merge order
 
 The schema constants changed (twice: `DEV-037`, then `DEV-040`), so the packaged copy `src/viralscan/schemas/v3/validation_protocol.schema.json` in the package repo
