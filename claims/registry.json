@@ -263,17 +263,17 @@
         {
           "artifact_id": "validation-protocol",
           "path": "analysis/v3_validation/protocol.yaml",
-          "sha256": "794772f6d6e5692293196419ba1fc34c9b98088be0956e5b6c0fd5d65860213b"
+          "sha256": "78a4a0d1ebc43b02b3d7767f08eadff303daa2cbbb15e03bbb4d7fe363b824cb"
         },
         {
           "artifact_id": "validation-protocol-schema",
           "path": "schemas/v3/validation_protocol.schema.json",
-          "sha256": "5e9a58ebd4bd3119b33cfac0b3002628e335bd570aba2b3e104de969e0e437af"
+          "sha256": "7332788c5115eb6195bf666944f06f38492c5cbe44c1b3a3331248d8b2e7835d"
         },
         {
           "artifact_id": "validation-protocol-command",
           "path": "scripts/validate_v3_protocol.py",
-          "sha256": "2db9a77ae692d236460c241601f31ff0f4fc4689aa689e6c849fe2d0b399b192"
+          "sha256": "0388615614b5395f638c80f04499e0c0df538550edc3ba28f1493cdd9f8a7096"
         },
         {
           "artifact_id": "validation-protocol-tests",
@@ -281,17 +281,17 @@
           "sha256": "1fc0e3d9200354bd12ac5145d31fa684d21dd4b57c1e520f6a69acaa21ca17ca"
         }
       ],
-      "git_sha": "105da5a68cd4a2b68549ef377d75ec2ae6be2bf8",
+      "git_sha": "7554d78f0bbac09875fe4c63b71486fc9f563372",
       "input_hashes": [
         {
           "id": "validation-protocol",
-          "sha256": "794772f6d6e5692293196419ba1fc34c9b98088be0956e5b6c0fd5d65860213b"
+          "sha256": "78a4a0d1ebc43b02b3d7767f08eadff303daa2cbbb15e03bbb4d7fe363b824cb"
         }
       ],
       "reference_hashes": [
         {
           "id": "validation-protocol-schema",
-          "sha256": "5e9a58ebd4bd3119b33cfac0b3002628e335bd570aba2b3e104de969e0e437af"
+          "sha256": "7332788c5115eb6195bf666944f06f38492c5cbe44c1b3a3331248d8b2e7835d"
         }
       ],
       "schema": "schemas/v3/validation_protocol.schema.json",
