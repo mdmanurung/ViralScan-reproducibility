@@ -6,6 +6,13 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `G5-EXPLORE-ALLOC-01` (2026-12-02, `codex/g5-explore-allocation`, EXPLORE / development, feeds no G5 choice): eight multimap
+  allocation arms (six methods plus em-cell-af and the hybrid with `--multimap-af-resolution parsimony`) re-ran on the planted EBV
+  SRR12682296 run and its twin (package `6b6ede32`, Slurm 26183595 and 26183651-26183665, MaxRSS 4.6-6.6 GB), scored on planted
+  truth by `scripts/g5_explore/score_allocation.py`. Note and figures: `analysis/round_2026-12-02_g5explore_allocation.md`; ledger
+  rows in `analysis/round_2026-12-02_g5explore_allocation/explore_ledger.tsv`. Host-homology false positives (b) not answerable on
+  this EBV-positive library. The PFR inventory row is a draft only (`PFR_ROW_DRAFT.md`, proposed id PFR-16) for the G3 checklist;
+  protocol.yaml and deviations.yaml untouched.
 - [x] `REPIN-B1-01` (2026-11-26, `codex/repin-b1`): pin moves to package 3.0.0b1 (`3728a969`, PR #256).
   PACKAGE_BASE_SHA, README, environment.yml follow. Eight inventory rows and three claims re-hashed at the new commit
   (faq, output_reference, README, build_reference.py, environment.yml, three test files). Repro tests updated for the
