@@ -1152,10 +1152,16 @@ defaults_selection:
         per-cell EM that mirrors alevin-fry. It is an explore-motivated arm: the
         seen EBV library SRR12682296 showed a spread of EBV-2 share across methods,
         which motivates the arm and is not evidence for it (R2.2). It is scored
-        only on the training planted strata, never on a seen library. The default
-        stays host-conservative until G5 (Q75), and the objective, tie-breaker,
-        seeds and holdout_evaluations_allowed are unchanged. The method is
-        deterministic and needs no seed.
+        only on the training planted strata, never on a seen library. DEV-042 left
+        the default host-conservative. DEV-044 then made host-conservative-em-cell-af
+        the primary allocation (supported_scope.primary_allocation) and added it as
+        the sixth grid level, so the primary method is itself scored. The objective,
+        tie-breaker, seeds and holdout_evaluations_allowed are unchanged. The method
+        is deterministic and needs no seed. The G5 defaults_selection winner for
+        multimap_allocation replaces supported_scope.primary_allocation (and the
+        endpoint count_layer labels) through a ledgered amendment before
+        DEF-FREEZE-01; ties follow the existing tie_breaker unchanged
+        (conservative_direction host-conservative) (DEV-046).
         A3 (R2.5, F-017): the within-sibling-group variant (unique support or
         group EM) is a D3 candidate here. It may enter the grid only after
         docs/v3_counting_contract.md and its registered molecule-conservation
@@ -2562,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: 8a5f724ff5f51fab5b16ea8c8c14f444ac75d1596a1c05727395bd94ea23fd88
+  inventory_sha256: 42cb82560f4da3e2d52db0187163cb6601d7cc4910504b2f7a89b151277918b5
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2856,6 +2862,45 @@ pre_freeze_runs:
         - location: repo
           path: scripts/slurm_dsr_chem_array.sh
           sha256: 54f3472f1d5e1a8da5c4e6ca30ede4bdc38a9aa0cab84e5215ba89c9b45f45c8
+    - id: PFR-17
+      kind: outcome-generating
+      period: "2026-11-09 to 2026-12-01"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558]
+      other_datasets:
+        - HPV16 GSE189670 raft SRR19537341 and parental SRR19537339 (unregistered in datasets, so not covered by the context-only exemption)
+      summary: >-
+        Development exposure behind DEV-042, DEV-044 and DEV-045, appended by DEV-046 (round 16 finding M3). (1) 2026-11-09:
+        per-cell infected-label read at infected_min_molecules 1 versus 2 (analysis/round_2026-11-09_infected_min2) on KSHV
+        GSE190558 (GSM5725695 to GSM5725698), EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641 and the HPV16 GSE189670
+        raft and parental libraries; its counts informed DEV-045. (2) 2026-11-26: the 3.0.0b1 functional runs and the
+        simpleaf comparison (CMP-SIMPLEAF-01, round_2026-11-26_cmp_simpleaf) on EBV SRR12682296, HHV-6B SRR20710641 and KSHV
+        GSM5725695, whose EBV-2 share by allocation method motivated DEV-042 and DEV-044 (DEV-042/DEV-044 text; unsupported: no
+        inspected figure). (3) 2026-12-01: the backend factorial CMP-STAR2P-01 (data/runs/round_2026-12-01_backend_factorial,
+        explore only) on the same three libraries, and HPV16 GSE189670 raft and parental quantification runs. Every named
+        protocol dataset is context-only. HPV16 GSE189670 is not a protocol dataset: its result informed a protocol decision
+        (DEV-045), so the run is outcome-generating under outcome_generating_run, and the context-only exemption does not cover
+        it. No scored, pending or protected dataset was read. The tonsil, HNSCC and COVID libraries are not part of this entry.
+        The evidence lists the tracked 2026-11-09 table and script, the tracked 2026-11-26 driver and untracked scripts that name
+        the runs; run outputs are not re-hashed. The HPV16 quant.sbatch hash is its 2026-12-01 revision; PFR-05 hashes an earlier one. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv
+          sha256: 5820a13ef65a214abd838a40be1e193511957ee931c1559481ab481e28d88208
+        - location: repo
+          path: analysis/round_2026-11-09_infected_min2/measure.py
+          sha256: 0e44a3eff42f57676b4ab8631d367acc83a2a9878577bdd72441853d843e02fb
+        - location: repo
+          path: scripts/functional_check_b1.sh
+          sha256: c682f1e30defd9915f0f5e3a7632022f44254b2190e4db92660314755fa6833f
+        - location: work-tree
+          path: data/runs/round_2026-11-26_cmp_simpleaf/quant.sh
+          sha256: 150e358ae8b9f5f31272722deec3caac01acf89db66aaa7334cf44f31a5d284f
+        - location: work-tree
+          path: data/runs/round_2026-12-01_backend_factorial/scripts_snapshot/star_arm.sbatch
+          sha256: cec04287c259b764dbc41b0e45c5e0465d74f2d22240397894ca40f4fd597362
+        - location: work-tree
+          path: data/runs/work/hpv16_gse189670/quant.sbatch
+          sha256: c05ea0421d8cad63f17ef982e8bdbc554d4cb05ad1d2ab06d48d545a2ce30d2f
 
 frozen_inputs:
   status: frozen
@@ -2929,6 +2974,7 @@ frozen_inputs:
     - DEV-043
     - DEV-044
     - DEV-045
+    - DEV-046
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -2963,7 +3009,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50
+  contract_sha256: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
 
 exclusions:
   - id: X1_invalid_input

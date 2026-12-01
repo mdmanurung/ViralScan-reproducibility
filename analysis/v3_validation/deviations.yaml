@@ -2051,3 +2051,113 @@ deviations:
     git_sha: d6ec92a2
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: 7fb42631d4ad51e1be176181eafcae59f7aa1d2b7411d17840825fab360fb728
+  - deviation_id: DEV-046
+    date: '2026-12-01'
+    affected_workflow_row_ids: []
+    protocol_section: defaults_selection, pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Fixes the findings of independent review round 16 (verdict PASS with
+      conditions, at e1e71109) on the G3 chain (findings M1 to M3, m1, m2, m4). Written as a new record; it
+      edits none of DEV-034 to DEV-045, and the corrections of DEV-045 are in field_corrections. Protocol edits,
+      all outside harmonization, calibration and the schema: (M1) the defaults_selection multimap_allocation
+      note said the default stays host-conservative until G5; DEV-044 had made host-conservative-em-cell-af the
+      primary allocation and the sixth grid level, so the note now says that. (M2) The same note gains one
+      sentence: the G5 defaults_selection winner for multimap_allocation replaces
+      supported_scope.primary_allocation (and the endpoint count_layer labels) through a ledgered amendment
+      before DEF-FREEZE-01, and ties follow the existing tie_breaker unchanged (conservative_direction
+      host-conservative). This is an agent decision under the user's 2026-12-01 autonomous-release directive. It
+      keeps the already-frozen tie rule and picks no new value; the user may reverse it at sign-off. (M3)
+      pre_freeze_runs.inventory gains PFR-17, the development exposure of 2026-11-09 to 2026-12-01: the per-cell
+      infected-label read behind DEV-045, the 2026-11-26 EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695
+      comparison and functional runs named in DEV-042 and DEV-044, the 2026-12-01 backend factorial
+      (CMP-STAR2P-01, explore only) and the HPV16 GSE189670 raft and parental runs. The four named protocol
+      datasets are context-only. HPV16 GSE189670 is not registered in datasets, so the context-only exemption
+      does not cover it, and PFR-17 is outcome-generating because its result informed DEV-045
+      (outcome_generating_run). (m1, m2) field_corrections fix two DEV-045 statements. Its description named
+      DEV-042 where it meant DEV-045. It said infected_min_molecules moves from 1 to 2, but the pinned package
+      3728a969 already holds 2.0 (defaults.py:45), so the change predates the record. Its
+      outcome_triggered_justification now states that the dataset roles were checked. (m4) Not a protocol
+      change: G3_SIGNOFF_CHECKLIST.md notes that the pin 3728a969 lacks host-conservative-em-cell-af:
+      PACKAGE_BASE_SHA must move to a package main commit that has it (6b6ede32 or later; package PR 275 carries
+      the matching schema) with or before the signing commit, and the sidecar must record it. The same edit
+      fixes the addendum of g3_amendment_2026-11-04.md, which still listed the withdrawn D25, D13, D24, D3 and
+      D5 endpoints and the default host-conservative until G5. Digests moved: pre_freeze_runs.inventory_sha256
+      8a5f724f to 42cb8256 and frozen_inputs.contract_sha256 bd578350 to e147ce81. harmonization.contract_sha256,
+      harmonization.dependent_fields_sha256, calibration.contract_sha256, frozen_inputs.schema_sha256 and
+      workflow_matrix are unchanged, so the schema copy needs no re-sync (package PR 275 keeps its two digest
+      lines at 5f5597e3 and ab6f98df).
+    reason: >-
+      Round 16 of the independent review found stale protocol text, an unrecorded replacement rule for the G5
+      winner and a missing exposure inventory row. The ledger is append-only, so the fix is a new record with
+      field_corrections.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds an
+      inventory row and text. It was prompted by a review finding, not by an outcome. No workflow row has
+      executed, and no scored or pending dataset was read. The exposure it inventories is on context-only
+      libraries, plus the unregistered HPV16 GSE189670 libraries, and is disclosed in PFR-17.
+    field_corrections:
+      - deviation_id: DEV-045
+        field: description
+        corrected_value: >-
+          Detection rule: a detected infected cell requires at least 2 viral molecules. This is the per-cell
+          rule that decides whether a called cell counts as infected for the target virus; the package
+          setting is infected_min_molecules and its value is 2 in the pinned package (3728a969,
+          defaults.py:45). That package change predates this record; the record declares the user decision
+          of 2026-11-09 and its provenance, and does not change the package. The user decided this on
+          2026-11-09, after a descriptive measurement on development data. Written as a new record; it edits
+          none of DEV-034 to DEV-044. The only protocol edit is DEV-045 added to
+          frozen_inputs.recorded_deviations, which moves the frozen_inputs digest; no other protocol text
+          changes, and the packaged schema constants do not change. The package default itself is changed in
+          the package repository, not here. The protocol does not encode this setting. D4 and D5 score the
+          cell-level call at the probable tier, which is m(c,v) >= M with M searched on the grid {1, 2, 3,
+          5, 10} (calibration.threshold_search), computed from the summed X layer by the tier-cutoff
+          measures; the package setting infected_min_molecules feeds the run-level infected-cell summary
+          (detection, enrichment and UMAP outputs), not that call. Agent decision (autonomous mode,
+          2026-12-01): no D4, D5, grid or tier text is edited, and the record only declares the user's
+          decision and its provenance. The counts below were taken on finished runs under the allocation
+          each run used; the hybrid primary allocation of DEV-044 can change fractional molecule totals, so
+          they describe those runs and are not a prediction for the primary arm at G5. Measurement
+          (development data, descriptive; no accuracy, sensitivity, specificity, precision, recall or PPV
+          claim): infected called cells of the target virus at a threshold of 1 versus 2 molecules, from
+          each run's per_cell_viral.tsv, primary arm per dataset. Called cells that fall below the new
+          threshold: GSE190558 induced KSHV GSM5725696 7,941 to 7,936 (0.06%), GSM5725697 6,836 to 6,832
+          (0.06%), GSM5725698 9,159 to 9,157 (0.02%); GSE190558 uninduced KSHV GSM5725695 3,086 to 2,483
+          (19.5%); EBV SRR12682296 2,400 to 2,248 (6.3%); HSV-1 SRR8315713 737 to 416 (43.6%); HPV16 raft
+          SRR19537341 1,950 to 1,140 (41.5%); HHV-6B SRR20710641 8 to 6 (25.0%); HPV16 parental SRR19537339
+          0 to 0 (no cell at either threshold). The drop is the share of infected called cells that carry
+          exactly one molecule. The same table holds an all-barcode scope, which is not the scope of the
+          rule and is not used here. Figure:
+          analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png (opened and inspected
+          2026-11-09; the bar labels match the table); table:
+          analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv; script:
+          analysis/round_2026-11-09_infected_min2/measure.py. The measurement counts cells at each
+          threshold. It does not show which of the removed single-molecule cells are infected, so it does
+          not show that the rule is more accurate. Two items are open. (1) The HPV16 arm provenance is
+          unchecked against DSR-03. (2) For HHV-6B the denominator is unresolved: the table lists 482 called
+          barcodes while another count gives 11, so the 8 and 6 above rest on an unresolved denominator.
+        reason: "DEV-045 named DEV-042 where it meant DEV-045, and said the setting moves from 1 to 2 although the pinned package already holds 2.0 (see DEV-046 description)."
+      - deviation_id: DEV-045
+        field: outcome_triggered_justification
+        corrected_value: >-
+          Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The user states
+          that the measurement used development data only; no scored or protected dataset was read, and no
+          workflow row has executed. This justification rests on that statement and on the dataset list in
+          the description; the dataset roles were checked against the protocol on 2026-12-01 (DEV-046): KSHV
+          GSE190558 (kshv_gse190558), EBV SRR12682296 (ebv_srr12682296), HSV-1 SRR8315713 (hsv1_srr8315713)
+          and HHV-6B SRR20710641 (hhv6b_srr20710641) are context-only; HPV16 GSE189670 is not a protocol
+          dataset, so the context-only exemption does not cover it, and its counts informed this record
+          (inventoried as outcome-generating in PFR-17). No registered scored or pending dataset was read,
+          so the flag stays false.
+        reason: "States that the dataset roles were checked, with the roles (see DEV-046 description)."
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Agent decision (autonomous mode, under the user's 2026-12-01 directive, M2): the G5 defaults_selection winner for multimap_allocation replaces supported_scope.primary_allocation and the endpoint count_layer labels through a ledgered amendment before DEF-FREEZE-01; ties follow the existing tie_breaker (conservative_direction host-conservative). Keeps the already-frozen tie rule; the user may reverse it at sign-off."
+      - "Confirm that PFR-17 (outcome-generating, includes the unregistered HPV16 GSE189670 libraries) is the inventory row you want, or decline it."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50
+    protocol_sha256_after: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: e1e71109
+    review_reference: independent review round 16 (PASS with conditions, findings M1 to M3, m1 to m4); PLAN.md G3 chain row
+    record_sha256: 7606637640a53c0ba2b2243346b8f3d018746c6f29444ea0bd163abde8ce0730

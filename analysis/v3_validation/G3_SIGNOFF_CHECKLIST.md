@@ -1,4 +1,4 @@
-# G3 sign-off checklist (draft, prepared 2026-12-01)
+# G3 sign-off checklist (draft, prepared 2026-12-01, updated for DEV-046)
 
 Nothing here is signed, frozen or merged. An agent prepared this file in autonomous mode. The user signs G3.
 `freeze.holdout_execution_allowed` stays `false` and no agent sets it.
@@ -7,8 +7,8 @@ Nothing here is signed, frozen or merged. An agent prepared this file in autonom
 
 Two gates sit before the signature, and neither is done.
 
-1. Round 14 external review. `PLAN.md` ("G3 signing procedure", step 1) needs a clean round on the reviewed commit `R`: agent PASS and no open Major from Biomni. Round 14 has not run on DEV-042 to DEV-045. Sending the packet is the user's grant (`mycelium-extra:plan-review` sends nothing without `send packet <digest>`).
-2. The four open user questions under "Decisions for you" below.
+1. External review. `PLAN.md` ("G3 signing procedure", step 1) needs a clean round on the reviewed commit `R`: agent PASS and no open Major from Biomni. Round 16 agent review returned PASS with conditions at `e1e71109` (findings M1 to M3, m1, m2, m4); `DEV-046` fixes them. The Biomni round is still owed. Sending the packet is the user's grant (`mycelium-extra:plan-review` sends nothing without `send packet <digest>`).
+2. The open user questions under "Decisions for you" below.
 
 If both are settled, signing is one commit (see "The signature").
 
@@ -16,9 +16,9 @@ If both are settled, signing is one commit (see "The signature").
 
 Read in this order. About 40 minutes.
 
-1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045), Merge order.
-2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-045. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
-3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs`.
+1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045, DEV-046), Merge order.
+2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-046. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
+3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs` (new row `PFR-17`).
 4. `analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png` (opened and inspected 2026-12-01; the bar labels match the `.tsv` and the DEV-045 text).
 
 ## What each record changes
@@ -36,7 +36,8 @@ Read in this order. About 40 minutes.
 | DEV-042 | #41 | `em-cell-af` joins the `multimap_allocation` grid (five levels) |
 | DEV-043 | #41 | Corrects DEV-042 scoring endpoints and an unsourced EBV-2 figure (by `field_corrections`) |
 | DEV-044 | #42 | Primary allocation becomes `host-conservative-em-cell-af`; evidence-X labels follow; grid gets a sixth level |
-| DEV-045 | new | Records your 2026-11-09 decision: a detected infected cell needs at least 2 viral molecules |
+| DEV-045 | #45 | Records your 2026-11-09 decision: a detected infected cell needs at least 2 viral molecules |
+| DEV-046 | #45 | Round 16 fixes: grid note text, the G5-winner replacement sentence, `PFR-17` exposure row, two DEV-045 corrections by `field_corrections` |
 
 ## Digests at the chain tip
 
@@ -48,10 +49,11 @@ Computed with the repo's own functions; `scripts/validate_v3_protocol.py` accept
 | `harmonization.dependent_fields_sha256` | `ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3` |
 | `calibration.contract_sha256` | `983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8` |
 | `frozen_inputs.schema_sha256` | `9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9` |
-| `frozen_inputs.contract_sha256` | `bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50` |
+| `frozen_inputs.contract_sha256` | `e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e` |
+| `pre_freeze_runs.inventory_sha256` | `42cb82560f4da3e2d52db0187163cb6601d7cc4910504b2f7a89b151277918b5` |
 | `workflow_matrix.contract_sha256` | `66b2d0c5a0128db9e222c5208ed9100ba6a954bb047420ffa215dbd6ec5ef26c` |
 
-DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). The schema and harmonization digests are the same with or without it.
+DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045 and DEV-046, so package #275 needs no new schema line.
 
 ## Validation output
 
@@ -71,7 +73,7 @@ Run on each branch tip against the pinned package `3728a969` (3.0.0b1), exported
 3. Merge PR #42. Retarget the DEV-045 PR to `main`.
 4. Merge the DEV-045 PR.
 5. Package repo: make `src/viralscan/schemas/v3/validation_protocol.schema.json` a byte copy of the repro `schemas/v3/validation_protocol.schema.json` (PR #195), regenerate `docs/workflow_comparison.md`, then merge. Package #275 then adds nothing new to the schema. If you keep #275, it must carry the two digest lines below.
-6. Repro: move `provenance/PACKAGE_BASE_SHA` to the package commit from step 5 and re-pin.
+6. Repro: move `provenance/PACKAGE_BASE_SHA` to the package commit from step 5 and re-pin. The pin `3728a969` (3.0.0b1) lacks `host-conservative-em-cell-af`, so `PACKAGE_BASE_SHA` must move to a package `main` commit that has it (package `main` `6b6ede32` or later; package PR #275 carries the matching schema), with or before the signing commit, and the sidecar must record that commit.
 
 Squash-merging a stacked PR rewrites its SHAs. The re-pin commits name content commits, so re-run the re-pin after the last merge if you squash.
 
@@ -95,7 +97,8 @@ The user signs by making the signing commit; agents never do. The procedure is `
 ## Decisions for you
 
 - Confirm `host-conservative-em-cell-af` is a sixth level of the `multimap_allocation` grid. Your 2026-12-01 decision named the default, not the grid.
-- Append a `pre_freeze_runs` row for the seen-library runs of 2026-11-26 and later (EBV SRR12682296 numbers behind DEV-042 and DEV-044), or decline. Both records set `outcome_triggered: false` because that library is context-only.
+- Confirm or reverse the M2 decision (DEV-046): the G5 `defaults_selection` winner for `multimap_allocation` replaces `supported_scope.primary_allocation` (and the endpoint `count_layer` labels) through a ledgered amendment before DEF-FREEZE-01. Ties follow the existing tie-breaker unchanged (`conservative_direction` `host-conservative`). I decided it under your 2026-12-01 autonomous-release directive; it keeps the frozen tie rule.
+- `PFR-17` (DEV-046) now inventories the seen-library runs of 2026-11-09 to 2026-12-01, outcome-generating, with HPV16 GSE189670 named as unregistered. Keep it or decline it. DEV-042 and DEV-044 keep `outcome_triggered: false` because those libraries are context-only.
 - DEV-045: resolve the HPV16 arm provenance against `DSR-03` and the HHV-6B denominator (482 called barcodes in the table, 11 in another count) before quoting those counts.
 - Open design items stay open: `sibling-weighted`, EBV-1/EBV-2 in `sibling_virus_pairs`, an abundance-ratio factor, objective weights (plan rows T4, T5, T8).
 
@@ -105,6 +108,7 @@ The user signs by making the signing commit; agents never do. The procedure is `
 2. **Number and order.** #41 keeps DEV-042. The infected-cell record is DEV-045 and sits after DEV-044, because the ledger is append-only and DEV-043/044 exist. Its date is 2026-12-01 (record date); the decision date 2026-11-09 is in the text.
 3. **Counts are descriptive.** The DEV-045 counts come from finished runs under the allocation each run used. The hybrid primary arm of DEV-044 can change fractional molecule totals, so the counts are no prediction for G5. The record says so.
 4. **Re-pin.** I dropped the old chore re-pin commits during the rebase (they conflicted with main's re-pin to 3.0.0b1) and re-pinned the protocol-related rows once per branch with a text-level script. The hashes at #35 equal the original author's.
+5. **Round 16 fixes (DEV-046).** M1 to M3, m1, m2 and m4 are fixed in one new record. The M2 sentence is my decision, flagged above. HPV16 GSE189670 is unregistered, so I marked `PFR-17` outcome-generating, as `outcome_generating_run` says for an unregistered dataset whose result informed a decision (DEV-045).
 
 ## After the signature
 

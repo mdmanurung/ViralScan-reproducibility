@@ -97,9 +97,9 @@ User decision 2026-11-26: `em-cell-af` joins the G5 `multimap_allocation` grid t
 | Item | Change | Record |
 |---|---|---|
 | Grid | `multimap_allocation` becomes `[host-conservative, unique-weighted, em-global, em-cell, em-cell-af]` | DEV-042 |
-| Scoring | Training planted strata only: D25 on `one_member_only`; D13 and D24 on `co_infected`; D3 and D5 as the recall guard; E1 count invariants and `docs/v3_counting_contract.md` | DEV-042 |
+| Scoring | Training planted strata only, by the registered `multimap_allocation` objective (weighted allocation L1 error per index kind); no per-stratum endpoint is registered. The D25, D13, D24, D3 and D5 endpoints named in the original DEV-042 text are withdrawn (DEV-043); E1 count invariants and `docs/v3_counting_contract.md` still apply | DEV-042, DEV-043 |
 | Determinism | EM is deterministic; no seed | DEV-042 |
-| Unchanged | Default `host-conservative` until G5 (Q75); objective; tie-breaker; seeds; hard constraint R2.3; `holdout_evaluations_allowed: 1`; schema constants | DEV-042 |
+| Unchanged | Objective; tie-breaker; seeds; hard constraint R2.3; `holdout_evaluations_allowed: 1`; schema constants. DEV-042 left the default `host-conservative`; DEV-044 changed it (next addendum) | DEV-042, DEV-044 |
 | Label | Motivated by seen library EBV SRR12682296 (explore, seen data, not evidence; R2.2) | DEV-042 |
 | Digests | `frozen_inputs.contract_sha256` 2d2dc15f to 0016e18d | DEV-042 |
 
@@ -123,6 +123,18 @@ Seen-library numbers (EBV SRR12682296, context-only; unsupported: no inspected f
 ## Addendum 2026-12-01: infected-cell rule (DEV-045, DRAFT)
 
 User decision of 2026-11-09, recorded now: a detected infected cell requires at least 2 viral molecules (`infected_min_molecules` 1 to 2 in the package). The protocol does not encode this setting: D4 and D5 score the probable-tier call (`m(c,v) >= M`, `M` on the grid {1, 2, 3, 5, 10}), not the run-level infected-cell summary. Only `frozen_inputs.recorded_deviations` gains `DEV-045`; `frozen_inputs.contract_sha256` moves a37f6857 to bd578350. No other digest moves. Measurement: `analysis/round_2026-11-09_infected_min2/` (descriptive, development data, no accuracy claim). Agent decision (autonomous mode): no D4 or D5 text change; the user confirms.
+
+## Addendum 2026-12-01: round 16 review fixes (DEV-046, DRAFT)
+
+Independent review round 16 (PASS with conditions, at `e1e71109`) found stale text and two gaps. Nothing is signed or frozen.
+
+| Item | Change | Record |
+|---|---|---|
+| Grid note | The `multimap_allocation` note now says DEV-044 made `host-conservative-em-cell-af` the primary allocation and sixth grid level (it said the default stays `host-conservative` until G5) | DEV-046 (M1) |
+| G5 winner | One sentence: the G5 `defaults_selection` winner for `multimap_allocation` replaces `supported_scope.primary_allocation` (and the endpoint `count_layer` labels) through a ledgered amendment before DEF-FREEZE-01; ties follow the existing tie-breaker (`conservative_direction` `host-conservative`). Agent decision under the 2026-12-01 autonomous-release directive; you may reverse it at sign-off | DEV-046 (M2) |
+| Exposure | `pre_freeze_runs.inventory` gains `PFR-17` (2026-11-09 to 2026-12-01): the infected-label read behind DEV-045, the 2026-11-26 comparison and functional runs, the 2026-12-01 backend factorial (explore only) and the HPV16 GSE189670 libraries. HPV16 GSE189670 is unregistered, so the context-only exemption does not cover it; the row is outcome-generating | DEV-046 (M3) |
+| DEV-045 text | By `field_corrections`: the description named DEV-042 for DEV-045; `infected_min_molecules` is already 2.0 in the pin `3728a969` (`defaults.py:45`), so the change predates the record; the justification now states the dataset roles that were checked | DEV-046 (m1, m2) |
+| Digests | `pre_freeze_runs.inventory_sha256` 8a5f724f to 42cb8256; `frozen_inputs.contract_sha256` bd578350 to e147ce81. Harmonization, calibration, schema and workflow_matrix digests do not move | DEV-046 |
 
 ## Merge order
 
