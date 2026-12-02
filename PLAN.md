@@ -6,6 +6,31 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `G5-EXPLORE-ALLOC-01` (2026-12-02, `codex/g5-explore-allocation`, EXPLORE / development, feeds no G5 choice): eight multimap
+  allocation arms (six methods plus em-cell-af and the hybrid with `--multimap-af-resolution parsimony`) re-ran on the planted EBV
+  SRR12682296 run and its twin (package `6b6ede32`, Slurm 26183595 and 26183651-26183665, MaxRSS 4.6-6.6 GB), scored on planted
+  truth by `scripts/g5_explore/score_allocation.py`. Note and figures: `analysis/round_2026-12-02_g5explore_allocation.md`; ledger
+  rows in `analysis/round_2026-12-02_g5explore_allocation/explore_ledger.tsv`. Host-homology false positives (b) not answerable on
+  this EBV-positive library. The PFR inventory row is a draft only (`PFR_ROW_DRAFT.md`, proposed id PFR-16) for the G3 checklist;
+  protocol.yaml and deviations.yaml untouched.
+- [x] `STAR-CDS-AUDIT-01` (2026-12-01, `codex/star-label-audit`): audit of every recorded claim that rests on STAR gene-level counts
+  after package `STAR-CDS-EXON-01` (PR #277: viral genes without `exon` rows were missing from STAR `GeneFull`). The old cat42d
+  host+virus index lacked 2,461 genes (STAR `geneInfo.tab` 42,260 vs 44,721 lines) on 164 viruses, among them EBV-1 80/96, HHV-6B
+  `AF157706.1` 97/97, HHV-6A 88/88, HSV-1 61/79. Of 22 claim rows: 8 affected, 12 not affected, 2 unclear. Affected: STAR-ACCEPT-01
+  `star_molecules`, P22.6/P22.10 EBV STARsolo, June 2x2 EBV and HSV-1 STARsolo rows (already flagged F-006), covid STARsolo
+  cross-check. Not affected: every spike-in STAR threshold (alignment records on truth contigs), F-028, STAR-GATE-01, flank audits,
+  F-027, Track A anellovirus STAR search, host filters and host cell calling, the HHV-6B 1.9x row. No detection call changed
+  (STAR stays labels only). No claim in `claims/registry.json` cites STAR counts; no hashed file was edited, so nothing was re-pinned.
+  Table and evidence: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+- [ ] `STAR-CDS-RERUN-01` (2026-12-01): rerun on an index or reference built after `STAR-CDS-EXON-01`.
+  The rebuild `data/references/starsolo/cat42d_hostvirus_2.7.11b_exonfix` held temporary files and no `Genome`/`SA` when read; check its manifest first.
+  - Note (2026-12-02): the exon-fixed STAR arms A3x-A5x and A3em of CMP-STAR2P-01 (`analysis/round_2026-12-01_backend_factorial.md`, EBV SRR12682296, HHV-6B, KSHV) already ran on the exon-fixed index; they cover SRR12682296 STARsolo counts but not GSM4796271 or the 2x2 rows below.
+  - [ ] STAR-ACCEPT-01 EBV GSM4796271 `star_confirm` (molecule columns only; Slurm 25860995 rerun on the rebuilt index).
+  - [ ] P22.6 / P22.10 EBV STARsolo (SRR12682296, GSM4796271) on a GRCh38 + EBV GTF with exon rows; replaces `results/matched_barcode_comparison.tsv` `tier_star` rows and `BENCHMARK_COMPARISON.md` P22.6.
+  - [ ] June 2x2 STARsolo rows for EBV and HSV-1 (combined and two_step) on a fixed combined GTF, after `CMP-00`; fold into `CMP-02`. HHV-6B rows need no rerun.
+  - [ ] `CMP-02` and protocol W3/W4: build the STARsolo references from the fixed GTF before any run.
+  - [ ] Any new `--star-confirm` or `build_star_evidence` (DISC-13 route i) run uses the rebuilt index.
+  - Optional: covid x213 STARsolo combined cross-check (job 25140486), low value because read-level checks supersede it; spike-in grid on the rebuilt index only to confirm the sjdb change moves no alignment. Neither is required for any claim.
 - [x] `REPIN-B1-01` (2026-11-26, `codex/repin-b1`): pin moves to package 3.0.0b1 (`3728a969`, PR #256).
   PACKAGE_BASE_SHA, README, environment.yml follow. Eight inventory rows and three claims re-hashed at the new commit
   (faq, output_reference, README, build_reference.py, environment.yml, three test files). Repro tests updated for the
@@ -111,10 +136,12 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   chemistry (no on-list, `--soloCBwhitelist None`, zero reads mapped) crash STAR in Solo; `star_run.run_star` retried with a
   12-nt dummy whitelist, logged the fallback, left `star139_fallback.txt` and the pruned BAM, and wrote the header-only
   per-virus table (`analysis/star_confirm_acceptance/fallback139.py`).
+  - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun (scope: the `star_molecules` figures 941,111 and 724,380 only; the primary-read counts, the 2,343-contig record parity, the R01 zero-viral path and the 139 fallback are alignment-level and stand). Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - [x] STAR-GATE-01 (decided 2026-10-23, user Q21a): **STAR stays labels only** — `star_*` columns never change `detected` or
   tiers. Evidence: STAR detects at <=3 spiked UMIs in both backgrounds (F-028), but host competition was not measurable
   (fates read from the pruned VIRUS|-only BAM). Revisit only after a rerun that extracts STAR fates before pruning
   (follow-up `STAR-FATE-01`).
+  - 2026-12-01: audit `analysis/audits/2026-12-01_star_cds_exon_impact.md` finds this gate not affected by the STAR CDS-only exon gap: the STAR detection threshold counts alignment records on truth contigs, not gene-level counts.
 - [ ] `STAR-FATE-01`: extract per-spike STAR fates before `prune_to_viral` (or keep the full BAM in the spike-in runner) so
   `fate_host` measures host competition; prerequisite for any future STAR tiering/gating.
   - 2026-10-23: SPIKE-01 is done (F-028): STAR arm threshold <=3 spiked UMIs in both backgrounds, 0-8 non-spike STAR reads in nulls. The decision is now the user's. `fate_host` is not a measure of host competition (pruned BAM); see F-028.
@@ -2823,6 +2850,10 @@ Implementation rows:
     lock is `environment.explicit.txt` (see REL-03). `tests/test_snakefile_dag.py`
     passes 13/13 (incl. the 9 integration-marked dry-runs) with that env's
     snakemake 9.23.1. The CI-runner result of `snakemake9-dryrun` stays the user's.
+- [x] `CMP-STAR2P-01` (2026-12-01, `codex/backend-factorial`, explore; user request and grill answers Q1a-Q5a 2026-12-01): factorial comparison of viral quantification on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695. Arms: A1 kb without host filter (existing b1 runs; headline = hybrid default rerun `posthoc_rerun_multimap_hybrid_ec7c2c6`, host-conservative kept as a layer row), A2 kb with `--host-filter starsolo`, A3 STARsolo two-pass (`--twopassMode Basic`) on raw reads, A4 STARsolo two-pass on A2's host-filtered reads, A5 STARsolo one-pass on raw reads, A6 evonk's ViralScan 2.2.0 (runs `CMP-06` on these libraries). STARsolo: host+virus index from GRCh38-2024-A + cat42d viral, GeneFull, `--soloMultiMappers Unique`, strand inherited from the kb runs (inferred: SRR12682296 forward, SRR20710641 reverse, GSM5725695 forward; fixed 2026-12-01 before the STAR arms started, the first submission said unstranded). Measures on the A1 called cells: per-virus molecules, infected cells, EBV-2 / HHV-6A sibling share, per-gene Spearman. Descriptive only, no arm called right; STAR stays labels-only in the package (STAR-GATE-01). Package pin af8cb98 (`data/pinned_snapshots/vs_pinned/af8cb98`). Outputs `data/runs/round_2026-12-01_backend_factorial/`, note `analysis/round_2026-12-01_backend_factorial.md`. Parked: package `--quantifier starsolo` (Q1b), STAR `EM` mode (Q3b). A6 (2026-12-01, `scripts/backend_factorial/v220_arm.sbatch`, 2.2.0 unmodified, viral-only `viral_panel.gtf`, highmem 384G/48h): jobs SRR12682296 26182001, SRR20710641 26182002, GSM5725695 26182003; outputs `<ID>/A6_v220/`; 8-column `panel.t2g` accepted as is (no adapter); needs a `conda` binary on PATH for `snakemake --use-conda` (linked from the cite-r env, recorded in provenance.json). Partial result 2026-12-01 (A1-A5x, A6 pending): note `analysis/round_2026-12-01_backend_factorial.md`, figures and tables beside it. Exon-fixed STAR arms A3x-A5x (jobs 26183486-94) replace A3-A5. STAR Unique counts 9-53 % of kb's viral molecules (it drops multimapping reads) but similar infected cells; EBV-2 share 0.2-0.3 % (STAR Unique) against 4.2 % (kb hybrid) and 16.0 % (kb host-conservative); host filter and two-pass change little. All arms done (KSHV A6: 83,808 molecules, 2,747 cells). Results 2026-12-01 with A3em and A6: STAR EM recovers kb-scale counts (EBV 739,420 molecules, 2,309 cells; EBV-2 share 1.9 %), so most of the STAR/kb gap was `Unique`; 2.2.0 EBV-2 share 16.5 %. A3em (2026-12-01, user request "can we also add starsolo em?", previously parked as Q3b): A3x plus `--soloMultiMappers Unique EM` on the exon-fixed index; the comparer reads `UniqueAndMult-EM.mtx`. STAR has no parsimony UMI resolution; UMI collapsing stays the 1MM_All default. Jobs 26184122-4, frozen scripts in `scripts_snapshot_a3em/`.
+  - STARsolo arms submitted 2026-12-01 (`scripts/backend_factorial/star_arm.py`): smoke 26181908 passed (`--twopassMode Basic` works with `CB_UMI_Simple`); index 26181901; A3 26181921/24/27, A4 26181923/26/29, A5 26181922/25/28 (SRR12682296/SRR20710641/GSM5725695). Strand run as `unstranded`, but the kb runs auto-inferred forward/reverse/forward (`run_manifest.json` strand_inference): the row text "unset" is wrong; strand needs a user decision.
+  2026-12-01 finding (user decision same day: rebuild): viral_panel.gtf gives EBV-1 NC_007605.1 exon lines for only 16 of 96 genes (rest CDS-only); STAR builds genes from exons, so STARsolo GeneFull has 16 EBV-1 features vs 82 in kb and reports EBV-2 at 80 % of EBV molecules on SRR12682296 (A3 80.0 %, A5 80.2 %; kb A1 4.2 %, A2 4.0 %; fig `data/runs/round_2026-12-01_backend_factorial/SRR12682296/compare_partial/fig_sibling_split.png`). Current STAR arms are kept as "raw GTF" rows; A3-A5 rerun on an index rebuilt from a CDS->exon GTF (package PLAN STAR-CDS-EXON-01).
+  2026-12-01 disk incident: /exports/archive/hg-funcgenom-research reached 100 % (71T, 0 free). Failed for no-space: STAR index 26181901, A2 EBV 26181879, 2.2.0 A6 26182001-26182003 (all resubmitted fresh: index 26182773, A2 26182774, A6 26182784-26182786). Group-1 cleanup (user-approved) deleted 399 raw output.bus / output.unfiltered.bus files that had output.resolved.sorted.bus beside them (not Track A, not arm P, not references) plus the failed run dirs: 1198 GB, every path in data/runs/CLEANUP_2026-12-01_group1.log. Nothing deleted is needed by rerun-multimap (reads the resolved BUS) or evidence (replays FASTQ); no completed run needs a rerun.
 - [ ] `CMP-06` (WP6B) — same-input comparison with evonk's original
   ViralScan 2.2.0 on the **same latest reference** as v3, so only the
   implementation differs (user request 2026-09-30).
@@ -3809,6 +3840,7 @@ about 8 cluster hours per full GRCh38 build.
     duplicated `NC_002076.2`; the malformed astrovirus feature column; and the
     2,520/2,692 gene IDs (93.6 %) with no `exon` record, which STARsolo
     comparators cannot count at all.
+    - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. This row already named the mechanism for the June references; the 2026-12-01 audit extends it to every `viralscan star-index` host+virus index built before the package fix (164 viruses, 2,461 genes in cat42d).
 
 `G4` passes when panel contents reproduce byte-for-byte, manifests validate,
 duplicates are absent, GRCh38 competition is operational, and holdout host-
@@ -5722,6 +5754,7 @@ virus recovery is contextual evidence, not ground truth.
 - [ ] `CMP-01` — ViralScan combined and exact-fragment STAR two-step; keep
   kallisto two-step excluded unless exact fragment lineage becomes available.
 - [ ] `CMP-02` — STARsolo combined and STAR host-filter/two-step.
+  - 2026-12-01 (STAR-CDS-RERUN-01): build every STARsolo and STAR host+virus reference for this row from a GTF with an `exon` row for each CDS-only gene (package STAR-CDS-EXON-01); the 2x2 STARsolo rows for EBV and HSV-1 and the P22 EBV STARsolo run are superseded pending that rerun.
 - [ ] `CMP-03` — traditional host-genome subtraction followed by viral alignment,
   with and without CB/UMI retention.
 - [ ] `CMP-04` — Venus in an isolated version/digest-pinned environment with no

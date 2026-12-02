@@ -451,6 +451,8 @@ a benchmark's headline magnitudes before harmonizing count-layer + denominator +
 
 **Tags**: reference-strategy, benchmark, starsolo, viralscan, gtf-artifact, regex, harmonization, verify-by-artifact, gotcha
 
+- 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun: the STARsolo EBV and HSV-1 numbers here were low because STAR `GeneFull` drops genes without `exon` rows, the mechanism this entry already names. The HHV-6B row is not affected. Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+
 ## [2026-07-15] Coverage breadth is the decisive per-run quality gate — not optional post-hoc
 
 **Category**: convention

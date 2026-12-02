@@ -159,6 +159,8 @@ anellovirus gene records in `viral_genome.gtf` have gene+CDS but **no `exon`** r
 for them (EBV counted fine in P22.6 because its GTF has exons). What STARsolo DID validate:
 cell-calling agrees (STARsolo 19,920 ⊂ CellRanger 28,922 ≈ emptyDrops 30,849), 90.2% valid
 barcodes + 79.7% genome mapping (confirms the whitelist fix; explains kb's 6.4% as cDNA-only).
+
+> 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. Scope: the STARsolo viral UMI = 0 (already a GTF artifact), the STARsolo half of "SARS-CoV-2 = 0 confirmed in both kb and STARsolo" (the Serratus GTF has no `NC_045512`; its SARS contig `NC_004718.3` is 13/13 CDS-only), and the sentence "EBV counted fine in P22.6 because its GTF has exons" (only 16 of 96 EBV genes have exons). Cell-calling and barcode results are host-level and stand. Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 Open question (decisive test = align a read subsample to a viral-only STAR index vs GRCh38):
 do the anello reads map uniquely to viral contigs (→ real, ViralScan right) or also to GRCh38
 (→ host homology, kb cDNA-only over-call)? Do not cite the ~90% number until resolved.
