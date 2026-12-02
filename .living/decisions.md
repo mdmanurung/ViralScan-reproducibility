@@ -2058,6 +2058,7 @@ This deliberately departs from the "prefer native viralscan commands" habit.
 
 - Decision: the on-list default sits in `align_host_unmapped` (`resolve_whitelist`), not `align_cmd`, so `align_cmd` stays pure and gz lists are gunzipped where a work dir exists. viralscan strand maps 1:1 to `--soloStrand` (STAR help: Forward = read strand same as the RNA; the aligned read is the cDNA R2; 5' kits whose R2 is antisense are `reverse`). The 139 fallback moved to `viralscan/star_run.py`; `anello_align._run_star` takes `cb_len` (review fix: it was a hardcoded 12-base wrapper, wrong for 16-base chemistries).
 - Summary rules: unit = QNAME (single-end BAM), per VIRUS| contig; `star_molecules` counts Solo-assigned (CB, UB) over reads with any record on the contig (UB is `-` for intergenic/wrong-strand/multimapping reads, so it is not read support; `star_reads_any` is); primary = the read's flag-0x100-clear record. Pruned BAM drops HOST| partners (competition categories cannot be rebuilt from it).
+- 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun (scope: `star_molecules` is zero for any gene STAR does not know, so it undercounts viruses whose genes lack `exon` rows; `star_reads_any` and `star_reads_primary` are unaffected). Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - Tags: star, scope
 
 ### [2026-10-21] STAR-03: star-index layout and manifest
@@ -2117,3 +2118,9 @@ accession). `scripts/star_confirm.read_summary` now only reads the TSV. Without 
 **Decision**: aggregate subtracts the null replicate with the same bg_rep (same spike barcodes, truth accessions; floor 0) before the >= 3 call; raw count and baseline kept in kb_total_raw / kb_total_in_baseline; report flags baseline >= 3. Done in aggregate because null conditions run last in the array. Old arm not reached anywhere gives verdict undetermined, not keep.
 **Alternatives considered**: pass --baseline-bundle in finish() (null may not exist yet); per-barcode subtraction (total subtraction is enough since the null has the identical background reads).
 **Consequences**: check() requires null kb tables. Tags: spikein, SPIKE-02
+
+## 2026-12-01 Backend factorial: kb vs STARsolo two-pass, with and without host filter (CMP-STAR2P-01)
+**Context**: User asked whether STARsolo two-pass works as an alternative viral quantifier, compared with kb and with evonk's 2.2.0.
+**Decision (user, grill Q1a-Q5a)**: explore comparison only, no package backend (STAR-GATE-01 stands); six arms A1-A6 per library (adds a one-pass STARsolo arm to isolate two-pass); STARsolo `--soloMultiMappers Unique` (STAR 2.7.11b default); common cell set = A1 called cells; descriptive, no arm called right.
+**Alternatives considered**: package `--quantifier starsolo` (parked until results); STAR EM mode next to Unique (parked); each arm's own cell calling (rejected: cell calling would move the comparison).
+**Consequences**: results are explore, not G5 evidence. Tags: CMP-STAR2P-01, CMP-06

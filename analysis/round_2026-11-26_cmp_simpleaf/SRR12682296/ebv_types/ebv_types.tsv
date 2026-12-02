@@ -1,0 +1,20 @@
+n_shared_cells	tool	method	Epstein-Barr virus	Human gammaherpesvirus 4 type 2	ebv2_fraction
+2130	ViralScan	X (headline)	508588.16190476186	97551.83809523811	0.1609394497892205
+2130	ViralScan	counts_ambiguous_allocated	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_host_viral_ambiguous	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_equal	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_host_conservative	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_unique_weighted	0.0	0.0	
+2130	ViralScan	counts_multimap_equal	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_multimap_host_conservative	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_multimap_sibling_weighted	421303.54028299334	72906.45971700668	0.14752121510492844
+2130	ViralScan	counts_multimap_unique_weighted	421303.5402829934	72906.45971700667	0.14752121510492838
+2130	ViralScan	counts_unique	111207.0	723.0	0.0064593942642723135
+2130	ViralScan	counts_unique_viral	111207.0	723.0	0.0064593942642723135
+2130	ViralScan	counts_viral_ambiguous_upper	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	EM rerun X	542976.9089088496	63163.09109115041	0.10420544938652854
+2130	simpleaf	parsimony-em (main)	628587.3895619971	16458.762015230004	0.025515634772777192
+2130	simpleaf	parsimony	122120.0	1118.0	0.009071877180739707
+2130	simpleaf	cr-like	118256.0	862.0	0.007236521768330563
+2130	simpleaf	parsimony-gene-em	628587.3399184122	16458.811698763006	0.025515711794419096

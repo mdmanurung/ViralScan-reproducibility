@@ -1,0 +1,6 @@
+virus_name	simpleaf_molecules_knee_cells	viralscan_molecules_called_cells	simpleaf_molecules_shared_cells	viralscan_molecules_shared_cells	simpleaf_infected_cells	viralscan_infected_cells	infected_both	infected_shared_simpleaf	infected_shared_viralscan
+Human herpesvirus 8	57182.977634426	55186.0	57083.977634356	54943.0	2460	2483	2430	2447	2430
+Cercopithecine herpesvirus	8.872109427999998	0.0	8.872109428	0.0	0	0	0	0	0
+Human herpesvirus 1	1.0	0.0	1.0	0.0	0	0	0	0	0
+Human papillomavirus 29	1.0	0.0	1.0	0.0	0	0	0	0	0
+Human papillomavirus 77	2.0	0.0	2.0	0.0	0	0	0	0	0
