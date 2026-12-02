@@ -106,6 +106,20 @@ User decision 2026-11-26: `em-cell-af` joins the G5 `multimap_allocation` grid t
 Open for the user: sign DEV-042; the package `codex/em-cell-af` contract amendment must merge first (protocol A3); alevin-fry citation unchecked `[AUTHOR CHECK]`;
 `sibling-weighted`, the EBV-1/EBV-2 pair, an abundance-ratio factor and the objective weights stay undecided; the 2026-11-26 runs on seen libraries are not in `pre_freeze_runs.inventory`.
 
+## Addendum 2026-12-01: primary allocation host-conservative-em-cell-af (DEV-044, DRAFT)
+
+User decision 2026-12-01 ("amend protocol"): the package default multimap method is `host-conservative-em-cell-af`; the protocol follows through a deviation row before G3 sign-off. Nothing is signed or frozen.
+
+| Item | Change | Record |
+|---|---|---|
+| Primary allocation | `supported_scope.primary_allocation` and both `allocation_method` fields: `host-conservative` to `host-conservative-em-cell-af` | DEV-044 |
+| Labels | `viralscan-product-evidence-X-host-conservative*` count_layer labels gain `-em-cell-af` | DEV-044 |
+| Grid | `multimap_allocation` adds `host-conservative-em-cell-af` as a sixth level (user to confirm) | DEV-044 |
+| Unchanged | Objective, tie-breaker, seeds, H5 and E6 wording, `holdout_execution_allowed: false` | DEV-044 |
+| Digests | `harmonization.contract_sha256` a44536df to 5f5597e3; `dependent_fields_sha256` 9b294410 to ab6f98df; `frozen_inputs.contract_sha256` 80c83417 to a37f6857; schema constants and `schema_sha256` follow | DEV-044 |
+
+Seen-library numbers (EBV SRR12682296, context-only; unsupported: no inspected figure): EBV-2 share 16.1 % host-conservative, 4.1 % em-cell-af, 2.6 % simpleaf parsimony-em. They motivate the default and support no accuracy claim.
+
 ## Merge order
 
 The schema constants changed (twice: `DEV-037`, then `DEV-040`), so the packaged copy `src/viralscan/schemas/v3/validation_protocol.schema.json` in the package repo
