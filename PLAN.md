@@ -6,6 +6,13 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `G5-EXPLORE-ALLOC-01` (2026-12-02, `codex/g5-explore-allocation`, EXPLORE / development, feeds no G5 choice): eight multimap
+  allocation arms (six methods plus em-cell-af and the hybrid with `--multimap-af-resolution parsimony`) re-ran on the planted EBV
+  SRR12682296 run and its twin (package `6b6ede32`, Slurm 26183595 and 26183651-26183665, MaxRSS 4.6-6.6 GB), scored on planted
+  truth by `scripts/g5_explore/score_allocation.py`. Note and figures: `analysis/round_2026-12-02_g5explore_allocation.md`; ledger
+  rows in `analysis/round_2026-12-02_g5explore_allocation/explore_ledger.tsv`. Host-homology false positives (b) not answerable on
+  this EBV-positive library. The PFR inventory row is a draft only (`PFR_ROW_DRAFT.md`, proposed id PFR-16) for the G3 checklist;
+  protocol.yaml and deviations.yaml untouched.
 - [x] `STAR-CDS-AUDIT-01` (2026-12-01, `codex/star-label-audit`): audit of every recorded claim that rests on STAR gene-level counts
   after package `STAR-CDS-EXON-01` (PR #277: viral genes without `exon` rows were missing from STAR `GeneFull`). The old cat42d
   host+virus index lacked 2,461 genes (STAR `geneInfo.tab` 42,260 vs 44,721 lines) on 164 viruses, among them EBV-1 80/96, HHV-6B
@@ -17,6 +24,7 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   Table and evidence: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - [ ] `STAR-CDS-RERUN-01` (2026-12-01): rerun on an index or reference built after `STAR-CDS-EXON-01`.
   The rebuild `data/references/starsolo/cat42d_hostvirus_2.7.11b_exonfix` held temporary files and no `Genome`/`SA` when read; check its manifest first.
+  - Note (2026-12-02): the exon-fixed STAR arms A3x-A5x and A3em of CMP-STAR2P-01 (`analysis/round_2026-12-01_backend_factorial.md`, EBV SRR12682296, HHV-6B, KSHV) already ran on the exon-fixed index; they cover SRR12682296 STARsolo counts but not GSM4796271 or the 2x2 rows below.
   - [ ] STAR-ACCEPT-01 EBV GSM4796271 `star_confirm` (molecule columns only; Slurm 25860995 rerun on the rebuilt index).
   - [ ] P22.6 / P22.10 EBV STARsolo (SRR12682296, GSM4796271) on a GRCh38 + EBV GTF with exon rows; replaces `results/matched_barcode_comparison.tsv` `tier_star` rows and `BENCHMARK_COMPARISON.md` P22.6.
   - [ ] June 2x2 STARsolo rows for EBV and HSV-1 (combined and two_step) on a fixed combined GTF, after `CMP-00`; fold into `CMP-02`. HHV-6B rows need no rerun.
