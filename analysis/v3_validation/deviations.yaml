@@ -1996,3 +1996,401 @@ deviations:
     git_sha: 6284eeb5
     review_reference: PLAN.md DEV-044 row; package PLAN.md MULTIMAP-DEFAULT-01 (git_sha is the base commit the revision was written against)
     record_sha256: 2ae916372bd0ae0c9b65b7d75f8156792730e9290dbbcd0ca40f5d1aff59924b
+  - deviation_id: DEV-045
+    date: '2026-12-01'
+    affected_workflow_row_ids: []
+    protocol_section: frozen_inputs
+    description: >-
+      Detection rule: a detected infected cell requires at least 2 viral molecules. This is the per-cell rule that decides
+      whether a called cell counts as infected for the target virus; the package setting is infected_min_molecules and its
+      value moves from 1 to 2. The user decided this on 2026-11-09, after a descriptive measurement on development data.
+      Written as a new record; it edits none of DEV-034 to DEV-044. The only protocol edit is DEV-042 added to
+      frozen_inputs.recorded_deviations, which moves the frozen_inputs digest; no other protocol text changes, and the
+      packaged schema constants do not change. The package default itself is changed in the package repository, not here.
+      The protocol does not encode this setting. D4 and D5 score the cell-level call at the probable tier, which is m(c,v) >= M with M
+      searched on the grid {1, 2, 3, 5, 10} (calibration.threshold_search), computed from the summed X layer by the tier-cutoff
+      measures; the package setting infected_min_molecules feeds the run-level infected-cell summary (detection, enrichment and UMAP
+      outputs), not that call. Agent decision (autonomous mode, 2026-12-01): no D4, D5, grid or tier text is edited, and the
+      record only declares the user's decision and its provenance. The counts below were taken on finished runs under the
+      allocation each run used; the hybrid primary allocation of DEV-044 can change fractional molecule totals, so they describe
+      those runs and are not a prediction for the primary arm at G5.
+      Measurement (development data, descriptive; no accuracy, sensitivity, specificity, precision, recall or PPV claim):
+      infected called cells of the target virus at a threshold of 1 versus 2 molecules, from each run's per_cell_viral.tsv,
+      primary arm per dataset. Called cells that fall below the new threshold: GSE190558 induced KSHV GSM5725696 7,941 to
+      7,936 (0.06%), GSM5725697 6,836 to 6,832 (0.06%), GSM5725698 9,159 to 9,157 (0.02%); GSE190558 uninduced KSHV
+      GSM5725695 3,086 to 2,483 (19.5%); EBV SRR12682296 2,400 to 2,248 (6.3%); HSV-1 SRR8315713 737 to 416 (43.6%); HPV16
+      raft SRR19537341 1,950 to 1,140 (41.5%); HHV-6B SRR20710641 8 to 6 (25.0%); HPV16 parental SRR19537339 0 to 0 (no
+      cell at either threshold). The drop is the share of infected called cells that carry exactly one molecule. The same
+      table holds an all-barcode scope, which is not the scope of the rule and is not used here. Figure:
+      analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png (opened and inspected 2026-11-09; the bar labels
+      match the table); table: analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv; script:
+      analysis/round_2026-11-09_infected_min2/measure.py. The measurement counts cells at each threshold. It does not show
+      which of the removed single-molecule cells are infected, so it does not show that the rule is more accurate. Two
+      items are open. (1) The HPV16 arm provenance is unchecked against DSR-03. (2) For HHV-6B the denominator is
+      unresolved: the table lists 482 called barcodes while another count gives 11, so the 8 and 6 above rest on an
+      unresolved denominator.
+    reason: >-
+      The user chose to require two molecules for a detected infected cell, after seeing how many called cells carry a
+      single viral molecule on development data. The choice is the user's and changes which cells count as infected.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The user states that the measurement
+      used development data only; no scored or protected dataset was read, and no workflow row has executed. This
+      justification rests on that statement and on the dataset list in the description; the dataset roles were not
+      re-checked against the protocol when the record was written.
+    user_decisions_recorded:
+      - 'Infected-cell rule (user decision, 2026-11-09): a detected infected cell requires at least 2 viral molecules; infected_min_molecules moves from 1 to 2. Basis: descriptive measurement on development data, with no accuracy claim.'
+    user_decision_needed:
+      - 'HPV16 arm provenance versus DSR-03: confirm which run the HPV16 raft and parental rows came from.'
+      - 'HHV-6B denominator: 482 called barcodes in the table versus 11 in another count; resolve before the HHV-6B counts are quoted.'
+      - 'Confirm the agent decision (autonomous mode) that the D4 and D5 text stays unedited because the scored call is the tier call, not infected_min_molecules.'
+      - 'The G3 freeze, sign-off and date stay with the user, after the round-14 external review.'
+    protocol_sha256_before: a37f6857f3cb80aa41b882ffd802814d6ca3a742f048308de82b911651dbaa08
+    protocol_sha256_after: bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: d6ec92a2
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 7fb42631d4ad51e1be176181eafcae59f7aa1d2b7411d17840825fab360fb728
+  - deviation_id: DEV-046
+    date: '2026-12-01'
+    affected_workflow_row_ids: []
+    protocol_section: defaults_selection, pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Fixes the findings of independent review round 16 (verdict PASS with
+      conditions, at e1e71109) on the G3 chain (findings M1 to M3, m1, m2, m4). Written as a new record; it
+      edits none of DEV-034 to DEV-045, and the corrections of DEV-045 are in field_corrections. Protocol edits,
+      all outside harmonization, calibration and the schema: (M1) the defaults_selection multimap_allocation
+      note said the default stays host-conservative until G5; DEV-044 had made host-conservative-em-cell-af the
+      primary allocation and the sixth grid level, so the note now says that. (M2) The same note gains one
+      sentence: the G5 defaults_selection winner for multimap_allocation replaces
+      supported_scope.primary_allocation (and the endpoint count_layer labels) through a ledgered amendment
+      before DEF-FREEZE-01, and ties follow the existing tie_breaker unchanged (conservative_direction
+      host-conservative). This is an agent decision under the user's 2026-12-01 autonomous-release directive. It
+      keeps the already-frozen tie rule and picks no new value; the user may reverse it at sign-off. (M3)
+      pre_freeze_runs.inventory gains PFR-17, the development exposure of 2026-11-09 to 2026-12-01: the per-cell
+      infected-label read behind DEV-045, the 2026-11-26 EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695
+      comparison and functional runs named in DEV-042 and DEV-044, the 2026-12-01 backend factorial
+      (CMP-STAR2P-01, explore only) and the HPV16 GSE189670 raft and parental runs. The four named protocol
+      datasets are context-only. HPV16 GSE189670 is not registered in datasets, so the context-only exemption
+      does not cover it, and PFR-17 is outcome-generating because its result informed DEV-045
+      (outcome_generating_run). (m1, m2) field_corrections fix two DEV-045 statements. Its description named
+      DEV-042 where it meant DEV-045. It said infected_min_molecules moves from 1 to 2, but the pinned package
+      3728a969 already holds 2.0 (defaults.py:45), so the change predates the record. Its
+      outcome_triggered_justification now states that the dataset roles were checked. (m4) Not a protocol
+      change: G3_SIGNOFF_CHECKLIST.md notes that the pin 3728a969 lacks host-conservative-em-cell-af:
+      PACKAGE_BASE_SHA must move to a package main commit that has it (6b6ede32 or later; package PR 275 carries
+      the matching schema) with or before the signing commit, and the sidecar must record it. The same edit
+      fixes the addendum of g3_amendment_2026-11-04.md, which still listed the withdrawn D25, D13, D24, D3 and
+      D5 endpoints and the default host-conservative until G5. Digests moved: pre_freeze_runs.inventory_sha256
+      8a5f724f to 42cb8256 and frozen_inputs.contract_sha256 bd578350 to e147ce81. harmonization.contract_sha256,
+      harmonization.dependent_fields_sha256, calibration.contract_sha256, frozen_inputs.schema_sha256 and
+      workflow_matrix are unchanged, so the schema copy needs no re-sync (package PR 275 keeps its two digest
+      lines at 5f5597e3 and ab6f98df).
+    reason: >-
+      Round 16 of the independent review found stale protocol text, an unrecorded replacement rule for the G5
+      winner and a missing exposure inventory row. The ledger is append-only, so the fix is a new record with
+      field_corrections.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds an
+      inventory row and text. It was prompted by a review finding, not by an outcome. No workflow row has
+      executed, and no scored or pending dataset was read. The exposure it inventories is on context-only
+      libraries, plus the unregistered HPV16 GSE189670 libraries, and is disclosed in PFR-17.
+    field_corrections:
+      - deviation_id: DEV-045
+        field: description
+        corrected_value: >-
+          Detection rule: a detected infected cell requires at least 2 viral molecules. This is the per-cell
+          rule that decides whether a called cell counts as infected for the target virus; the package
+          setting is infected_min_molecules and its value is 2 in the pinned package (3728a969,
+          defaults.py:45). That package change predates this record; the record declares the user decision
+          of 2026-11-09 and its provenance, and does not change the package. The user decided this on
+          2026-11-09, after a descriptive measurement on development data. Written as a new record; it edits
+          none of DEV-034 to DEV-044. The only protocol edit is DEV-045 added to
+          frozen_inputs.recorded_deviations, which moves the frozen_inputs digest; no other protocol text
+          changes, and the packaged schema constants do not change. The package default itself is changed in
+          the package repository, not here. The protocol does not encode this setting. D4 and D5 score the
+          cell-level call at the probable tier, which is m(c,v) >= M with M searched on the grid {1, 2, 3,
+          5, 10} (calibration.threshold_search), computed from the summed X layer by the tier-cutoff
+          measures; the package setting infected_min_molecules feeds the run-level infected-cell summary
+          (detection, enrichment and UMAP outputs), not that call. Agent decision (autonomous mode,
+          2026-12-01): no D4, D5, grid or tier text is edited, and the record only declares the user's
+          decision and its provenance. The counts below were taken on finished runs under the allocation
+          each run used; the hybrid primary allocation of DEV-044 can change fractional molecule totals, so
+          they describe those runs and are not a prediction for the primary arm at G5. Measurement
+          (development data, descriptive; no accuracy, sensitivity, specificity, precision, recall or PPV
+          claim): infected called cells of the target virus at a threshold of 1 versus 2 molecules, from
+          each run's per_cell_viral.tsv, primary arm per dataset. Called cells that fall below the new
+          threshold: GSE190558 induced KSHV GSM5725696 7,941 to 7,936 (0.06%), GSM5725697 6,836 to 6,832
+          (0.06%), GSM5725698 9,159 to 9,157 (0.02%); GSE190558 uninduced KSHV GSM5725695 3,086 to 2,483
+          (19.5%); EBV SRR12682296 2,400 to 2,248 (6.3%); HSV-1 SRR8315713 737 to 416 (43.6%); HPV16 raft
+          SRR19537341 1,950 to 1,140 (41.5%); HHV-6B SRR20710641 8 to 6 (25.0%); HPV16 parental SRR19537339
+          0 to 0 (no cell at either threshold). The drop is the share of infected called cells that carry
+          exactly one molecule. The same table holds an all-barcode scope, which is not the scope of the
+          rule and is not used here. Figure:
+          analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png (opened and inspected
+          2026-11-09; the bar labels match the table); table:
+          analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv; script:
+          analysis/round_2026-11-09_infected_min2/measure.py. The measurement counts cells at each
+          threshold. It does not show which of the removed single-molecule cells are infected, so it does
+          not show that the rule is more accurate. Two items are open. (1) The HPV16 arm provenance is
+          unchecked against DSR-03. (2) For HHV-6B the denominator is unresolved: the table lists 482 called
+          barcodes while another count gives 11, so the 8 and 6 above rest on an unresolved denominator.
+        reason: "DEV-045 named DEV-042 where it meant DEV-045, and said the setting moves from 1 to 2 although the pinned package already holds 2.0 (see DEV-046 description)."
+      - deviation_id: DEV-045
+        field: outcome_triggered_justification
+        corrected_value: >-
+          Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The user states
+          that the measurement used development data only; no scored or protected dataset was read, and no
+          workflow row has executed. This justification rests on that statement and on the dataset list in
+          the description; the dataset roles were checked against the protocol on 2026-12-01 (DEV-046): KSHV
+          GSE190558 (kshv_gse190558), EBV SRR12682296 (ebv_srr12682296), HSV-1 SRR8315713 (hsv1_srr8315713)
+          and HHV-6B SRR20710641 (hhv6b_srr20710641) are context-only; HPV16 GSE189670 is not a protocol
+          dataset, so the context-only exemption does not cover it, and its counts informed this record
+          (inventoried as outcome-generating in PFR-17). No registered scored or pending dataset was read,
+          so the flag stays false.
+        reason: "States that the dataset roles were checked, with the roles (see DEV-046 description)."
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Agent decision (autonomous mode, under the user's 2026-12-01 directive, M2): the G5 defaults_selection winner for multimap_allocation replaces supported_scope.primary_allocation and the endpoint count_layer labels through a ledgered amendment before DEF-FREEZE-01; ties follow the existing tie_breaker (conservative_direction host-conservative). Keeps the already-frozen tie rule; the user may reverse it at sign-off."
+      - "Confirm that PFR-17 (outcome-generating, includes the unregistered HPV16 GSE189670 libraries) is the inventory row you want, or decline it."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: bd57835085e85ccc30a9bdca60f693a60fb8e07eb427cd0f4d4a64614ac9ef50
+    protocol_sha256_after: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: e1e71109
+    review_reference: independent review round 16 (PASS with conditions, findings M1 to M3, m1 to m4); PLAN.md G3 chain row
+    record_sha256: 7606637640a53c0ba2b2243346b8f3d018746c6f29444ea0bd163abde8ce0730
+  - deviation_id: DEV-047
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs row PFR-18 and nothing else. PFR-18 inventories three
+      development runs of 2026-12-01 to 2026-12-02, all on context-only libraries, none feeding a G5 choice. (a)
+      G5-EXPLORE-ALLOC-01, the planted-EBV allocation comparison (repro PR 46; 16 explore-ledger rows; note
+      analysis/round_2026-12-02_g5explore_allocation.md) on ebv_srr12682296 and its unplanted twin. (b) CMP-STAR2P-01, the
+      backend factorial (repro PR 47; note analysis/round_2026-12-01_backend_factorial.md) on ebv_srr12682296, hhv6b_srr20710641
+      and KSHV GSM5725695 (kshv_gse190558), arms A1, A1_hostcons, A2, A3 to A5, A3x to A5x, A3em and A6 (ViralScan 2.2.0). PFR-17
+      already names this factorial in one clause; PFR-18 adds the finished runs. (c) fetch-sra real-data checks on
+      ebv_srr12682296 and hhv6b_srr20710641 (data/runs/round_2026-12-02_fetch_sra): 1,000,000-spot subsets and full ENA downloads,
+      with the chemistry and strand advice step. Part (c) alone is a design measurement (acquisition and read structure); the row
+      is outcome-generating because (a) and (b) are. The id is PFR-18 because PFR-16 (DEV-039, Set 3 chemistry check) and PFR-17
+      (DEV-046) are taken; an earlier draft proposed PFR-16. Roles checked against the protocol on 2026-12-02: ebv_srr12682296,
+      hhv6b_srr20710641 and kshv_gse190558 are context-only and none carries no_workflow_rows_reason, so the scored_dataset_rule
+      holds and every dataset sits in protocol_datasets; other_datasets is empty. Evidence for the two notes is recorded as
+      location repo (tracked files; repro PR 46 and PR 47 merged to main, sha256 re-hashed 2026-12-02 and unchanged; the two fetch
+      manifests stay work-tree). The branch tips at draft time were codex/g5-explore-allocation bdd37cc1 and codex/backend-factorial
+      38224cb4. Written as a new record; it edits none of DEV-034 to DEV-046. Digests moved:
+      pre_freeze_runs.inventory_sha256 42cb8256 to be667b3d and frozen_inputs.contract_sha256 e147ce81 to 1bb4d467 (DEV-047 is added
+      to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. Three runs of
+      2026-12-01 to 2026-12-02 were not yet listed; the ledger is append-only, so a new record adds the row.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds an inventory row and
+      no protocol rule, endpoint, threshold or grid level. It was prompted by the need to inventory the runs, not by an
+      outcome. The libraries are context-only (checked 2026-12-02), so exposure on them is disclosed here and in PFR-18
+      without setting the flag (user decision Q86, 2026-10-13). No workflow row has executed, and no scored or pending
+      dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-18 (outcome-generating, three context-only development runs) is the inventory row you want, or decline it."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
+    protocol_sha256_after: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 4304ca74
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: a0f354b4295589a01835c6bdeab15992648852685ab0890afc9be34a47768b3b
+  - deviation_id: DEV-048
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs rows PFR-19 and PFR-20 and nothing else. PFR-19 inventories the
+      2026-11-02 to 2026-11-04 KSHV runs on GSE190558 (GSM5725695 to GSM5725698) and GSE154900 (GSM4682311) on package de55424 and
+      5b419d4: three arms, the _r2 reruns, the programmes, the DSR-02 _r2 evidence rows, the mixed-cell diagnosis, the veto fit and
+      the veto training gate (analysis/round_2026-11-02/, scripts/kshv_*). Both datasets are context-only (kshv_gse190558,
+      kshv_ebv_gse154900). The pre-registration prog_mixed_veto_prereg.md (committed 2026-11-03 16:53, 30d86ec4) and
+      gate_scoring_addendum.md (2026-11-04 13:06, 6d6ac903) predate any GSE184257 run. Its evidence sits on
+      origin/codex/lane-r2-veto-strand (tip 6d6ac903) and repro PR 25, not on main, so it is recorded as work-tree with the sha256
+      of each file at the branch tip; re-hash when it merges. PFR-20 inventories the 2026-11-26 to 2026-11-27 FUNC-NEW-01
+      functional runs (repro commits 31c42136 and 5fa44a77 on origin/codex/cmp-simpleaf, package bce1abb): fetch plus run on
+      GSE351695 (GSM10139029, GSM10139031, GSM10139033, GSM10139035; SARS-CoV-2 and influenza PR8 with mocks), GSE230239
+      (GSM7208744, GSM7208745; LCL, EBV with HHV-6A or HHV-6B) and GSE154900 (GSM4682311, GSM4682312). GSE351695 and GSE230239 are
+      not protocol datasets and are listed under other_datasets; no result from them informs a protocol decision. GSE154900
+      GSM4682311 is a context-only protocol dataset. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not
+      checked against these accessions by the agent; the user must confirm before signing. No dataset analysis_role was edited.
+      The ids are PFR-19 and PFR-20 because PFR-18 is the last taken. Written as a new record; it edits none of DEV-034 to
+      DEV-047. Digests moved: pre_freeze_runs.inventory_sha256 be667b3d to 55d4528b and frozen_inputs.contract_sha256 1bb4d467 to
+      4d26b43f (DEV-048 is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256,
+      harmonization.dependent_fields_sha256, calibration.contract_sha256, frozen_inputs.schema_sha256 and
+      workflow_matrix.contract_sha256 are unchanged, so the schema copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The 2026-11-02 KSHV
+      round and the 2026-11-26 FUNC-NEW-01 runs were not yet listed; the ledger is append-only, so a new record adds the rows.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds two inventory rows and no
+      protocol rule, endpoint, threshold or grid level. It was prompted by the need to inventory the runs, not by an outcome. The
+      protocol libraries are context-only (checked 2026-12-02), so exposure on them is disclosed here and in PFR-19 and PFR-20
+      without setting the flag (user decision Q86, 2026-10-13). No workflow row has executed, and no scored or pending dataset was
+      read. The holdout-registry check for the PFR-20 accessions is still owed by the owner.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-19 and PFR-20 (outcome-generating, context-only development runs) are the inventory rows you want, or decline them."
+      - "OWNER OPEN: check the owner-only holdout registry (EVID-06, GSE336913, Set 3) against GSE351695, GSE230239 and GSE154900 before signing; the agent did not."
+      - "Re-hash the PFR-19 and PFR-20 work-tree entries after the lane-r2-veto-strand, PR 25 and cmp-simpleaf work merges, and move them to location repo."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
+    protocol_sha256_after: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: b65e481c
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: f05ded7a36f3a8f06eb23991620b03bc74c0a198d221023ad3ead6fffbf4be0e
+  - deviation_id: DEV-049
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Moves the six PFR-19 evidence entries from location work-tree to location repo and
+      changes nothing else. Repro PR 25 (KSHV round 2026-11-02) squash-merged to main on 2026-12-02 (7e4341fc) and carried the
+      codex/lane-r2-veto-strand commits, so the files are now tracked on main: prog_mixed_veto_prereg.md, gate_scoring_addendum.md,
+      kshv_gse190558.md, kshv_gse154900.md, kshv_summary_5b419d4.tsv and scripts/kshv_veto_training_gate.py. The sha256 values are
+      re-hashed from the files on origin/main at 7e4341fc. Five equal the DEV-048 values taken at the lane-r2-veto-strand tip.
+      kshv_gse190558.md differs: DEV-048 recorded the veto-tip version (4f755fee) and main holds the PR 25 version (543aa8d3), so
+      that one entry changes its hash as well as its location. The PFR-19 summary text is updated to say so. The held-out scripts
+      that arrived with the veto branch (slurm_gse184257_set3_chem.sh, slurm_gse184257_set3_download.sh,
+      slurm_gse184257_set3_run.sh, prog_mixed_veto_heldout_gate.py) are files on main only; none was submitted or run, no
+      GSE184257, EVID-06, GSE336913 or Set 3 data was fetched or read, and no execution flag was set. PFR-20 is not touched (its
+      work-tree entry stays until cmp-simpleaf merges). Written as a new record; it edits none of DEV-034 to DEV-048. Digests
+      moved: pre_freeze_runs.inventory_sha256 55d4528b to 281768b6 and frozen_inputs.contract_sha256 4d26b43f to 4bd4fe21 (DEV-049
+      is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      DEV-048 asked that the PFR-19 work-tree entries be re-hashed and moved to location repo after PR 25 merged. The ledger is
+      append-only, so a new record makes the change.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment changes where six already
+      inventoried evidence files are recorded and one hash. It adds no run, protocol rule, endpoint, threshold or grid level and
+      was prompted by a merge, not by an outcome. The PFR-19 datasets are context-only (checked 2026-12-02). No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm the PFR-19 evidence move to location repo, including the changed kshv_gse190558.md hash (PR 25 version)."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
+    protocol_sha256_after: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 07f3f12b
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 7e37ece46403fe0d324aaae5af41730ff0a5b221b03a03978241c8bdff4ad7df
+  - deviation_id: DEV-050
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs rows PFR-21 and PFR-22, moves the single PFR-20 evidence entry
+      to location repo, and changes nothing else. PFR-21 inventories the 2026-11-02 to 2026-11-04 development runs on the
+      context-only libraries ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558 and kshv_ebv_gse154900 (roles
+      checked 2026-12-02; none carries no_workflow_rows_reason and none is pending): the round 2026-11-02 standard arms
+      (combined_off, combined_artefact, twostep; package de55424, cat42d), the 2026-11-03 splice realignment, the DSR-02 backfill
+      (Slurm 25953813) and TARGET-VERDICT-01 (viralscan evidence --splice, package 13ea776, jobs 25957773 to 25957775, GSM5725696 on
+      a 20,000-molecule subset, seed 20261104). The seed is OWNER OPEN: the owner must confirm it. PFR-21 also lists, under
+      other_datasets and not as protocol datasets, HPV16 GSE189670 (SRR19537341, SRR19537339), HNSCC GSE164690 (SRR13419165,
+      SRR13418973) and tonsil ERR13027027. PFR-22 inventories PARAM-CONSENSUS-01 (explore, 2026-11-27, no default chosen): the
+      alevin-fry sweep 26153219, the multimap sweep 26153220 (void) on EBV SRR12682296, and the smoke simulation (seed 123, jobs
+      26153284, 26153287, 26153670) that plants held-out EBV genomes into the airway mock GSM10139029 of GSE351695 (not a protocol
+      dataset), run directories under data/runs/round_2026-11-27_param_grid. OWNER OPEN: the owner-only holdout registry (EVID-06,
+      GSE336913, Set 3) was not checked against GSE351695 by the agent (the same open item as PFR-20). The PFR-20 evidence entry
+      scripts/fetch_10x_library.sh moves from work-tree to repo after repro PR 50 merged; its sha256 is re-hashed from the file on
+      main and equals the DEV-048 value. Evidence entries for PFR-21 (analysis/round_2026-11-02/ebv_SRR12682296.md,
+      analysis/round_2026-11-02/hhv6b_SRR20710641.md, analysis/round_2026-11-04/target_verdicts.md) and PFR-22
+      (scripts/param_consensus/sim_smoke.sh, scripts/param_consensus/af_sweep.sh) are tracked files on main, recorded as location
+      repo with sha256 from those files. No dataset analysis_role was edited and no execution flag was set. The ids are PFR-21 and
+      PFR-22 because PFR-20 is the last taken. DEV-050 also re-hashes the PFR-17 evidence entry scripts/functional_check_b1.sh (location repo) from c682f1e3
+      to 2b18604c, the file on main: repro PR 50 changed its discover step and the steps.tsv header guard after the DEV-046 hash, and the
+      merge of origin/main made the entry fail verification. The recorded run used the earlier version. Written as a new record; it edits none of DEV-034 to DEV-049. Digests moved:
+      pre_freeze_runs.inventory_sha256 281768b6 to c78d0ebb and frozen_inputs.contract_sha256 4bd4fe21 to a6c7bb91 (DEV-050 is
+      added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The 2026-11-02 round,
+      the TARGET-VERDICT-01 run and the PARAM-CONSENSUS-01 runs were not yet listed, and the work behind PFR-20 merged; the ledger
+      is append-only, so a new record adds the rows and the move.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds two inventory rows, moves
+      one evidence entry and changes no protocol rule, endpoint, threshold or grid level. It was prompted by the need to
+      inventory the runs, not by an outcome. The protocol libraries are context-only (checked 2026-12-02), so exposure on them is
+      disclosed here and in PFR-21 and PFR-22 without setting the flag (user decision Q86, 2026-10-13). No workflow row has
+      executed, and no scored or pending dataset was read. The holdout-registry check for GSE351695 and the confirmation of seed
+      20261104 are still owed by the owner.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-21 and PFR-22 (outcome-generating, context-only development runs) are the inventory rows you want, or decline them."
+      - "OWNER OPEN: confirm seed 20261104 (TARGET-VERDICT-01, PFR-21)."
+      - "OWNER OPEN: check the owner-only holdout registry (EVID-06, GSE336913, Set 3) against GSE351695 (PFR-20 and PFR-22) before signing; the agent did not."
+      - "Confirm the PFR-20 evidence move to location repo and the PFR-17 re-hash of scripts/functional_check_b1.sh to the main version."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
+    protocol_sha256_after: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: a6914656
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 60aa6fbcfdad6ff121cb3bb68ec87a5e54d4be0cd0ee0f1fa7ea402e7a65d7be
+  - deviation_id: DEV-051
+    date: '2026-12-03'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs row PFR-23 and changes nothing else. PFR-23 inventories the
+      G5-EXPLORE-ALLOC-02 allocation-method comparison (explore / development, 2026-12-02 to 2026-12-03; nothing feeds a G5 choice).
+      Eight multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) re-ran on the existing planted
+      HSV-1 and KSHV libraries and their unplanted twins (hsv1 sens07 SRR8315713; kshv_gse190558 sens07 GSM5725695, GSM5725696,
+      GSM5725697, GSM5725698; DSR round 2c; package 6b6ede32, reference cat42d) and were pooled with the G5-EXPLORE-ALLOC-01 EBV
+      result, which PFR-18 already inventories. The protocol datasets are hsv1_srr8315713 and kshv_gse190558 (roles checked
+      2026-12-03: both context-only, neither pending; no EBV run was made in this round, so ebv_srr12682296 is not listed). Reported
+      per-library L1 allocation error against planted counts, sibling shares and paired differences from
+      host-conservative-em-cell-af with a bootstrap over libraries. Planted exact reads, error rate 0. The four KSHV libraries may
+      be one series. Explore-ledger rows 80; run directories data/runs/round_2026-12-03_g5explore_allocation02. Evidence entries
+      are two tracked files on main (repro PR 56), location repo, sha256 from the files on main:
+      analysis/round_2026-12-03_g5explore_allocation02.md and analysis/round_2026-12-03_g5explore_allocation02/explore_ledger.tsv.
+      The draft text in PFR_ROW_DRAFT.md named PFR-16 for the EBV result and left protocol_datasets empty; PFR-23 cites PFR-18 for
+      the EBV result and names the two protocol datasets, because PFR-16 is the Set 3 check-chemistry row. No dataset
+      analysis_role was edited and no execution flag was set. No evidence entry of an earlier row needed a re-hash after merging
+      origin/main (verify_inventory_evidence passes). Written as a new record; it edits none of DEV-034 to DEV-050. Digests moved:
+      pre_freeze_runs.inventory_sha256 c78d0ebb to 541134ab and frozen_inputs.contract_sha256 a6c7bb91 to af8b77a6
+      (DEV-051 is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The
+      G5-EXPLORE-ALLOC-02 runs on the HSV-1 and KSHV libraries were not yet listed; the ledger is append-only, so a new record adds
+      the row.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds one inventory row and
+      changes no protocol rule, endpoint, threshold or grid level. The runs touch only the context-only protocol datasets
+      hsv1_srr8315713 and kshv_gse190558 (checked 2026-12-03), and the result prompted no protocol decision: it is one explore with
+      no pass/fail threshold, and the recommendation is not the G5 choice (defaults_selection.data needs training partitions).
+      Exposure is disclosed here and in PFR-23 without setting the flag (user decision Q86, 2026-10-13). No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-23 (outcome-generating, context-only development runs on hsv1_srr8315713 and kshv_gse190558) is the inventory row you want, or decline it."
+      - "Confirm that the HSV-1 and KSHV round 2c libraries are the context-only protocol datasets hsv1_srr8315713 and kshv_gse190558 under the scored_dataset_rule (checked in protocol.yaml 2026-12-03; the four KSHV libraries are one dataset id)."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
+    protocol_sha256_after: af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 088b8bde
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: da7a003cd5ee5042808e90a91dc766bdcfa1c1fc46f6fcbe9b79a6bdb8ab406f

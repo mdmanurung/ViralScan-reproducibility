@@ -1,0 +1,4 @@
+virus_name	simpleaf_molecules_knee_cells	viralscan_molecules_called_cells	simpleaf_molecules_shared_cells	viralscan_molecules_shared_cells	simpleaf_infected_cells	viralscan_infected_cells	infected_both	infected_shared_simpleaf	infected_shared_viralscan
+Human herpesvirus 6b	371.9999073	528.5	339.99990721999995	522.5	23	24	18	19	23
+Human herpesvirus 6A	1.0	0.0	1.0	0.0	0	0	0	0	0
+Human immunodeficiency virus 1	5.0	0.0	2.0	0.0	0	0	0	0	0

@@ -1152,10 +1152,16 @@ defaults_selection:
         per-cell EM that mirrors alevin-fry. It is an explore-motivated arm: the
         seen EBV library SRR12682296 showed a spread of EBV-2 share across methods,
         which motivates the arm and is not evidence for it (R2.2). It is scored
-        only on the training planted strata, never on a seen library. The default
-        stays host-conservative until G5 (Q75), and the objective, tie-breaker,
-        seeds and holdout_evaluations_allowed are unchanged. The method is
-        deterministic and needs no seed.
+        only on the training planted strata, never on a seen library. DEV-042 left
+        the default host-conservative. DEV-044 then made host-conservative-em-cell-af
+        the primary allocation (supported_scope.primary_allocation) and added it as
+        the sixth grid level, so the primary method is itself scored. The objective,
+        tie-breaker, seeds and holdout_evaluations_allowed are unchanged. The method
+        is deterministic and needs no seed. The G5 defaults_selection winner for
+        multimap_allocation replaces supported_scope.primary_allocation (and the
+        endpoint count_layer labels) through a ledgered amendment before
+        DEF-FREEZE-01; ties follow the existing tie_breaker unchanged
+        (conservative_direction host-conservative) (DEV-046).
         A3 (R2.5, F-017): the within-sibling-group variant (unique support or
         group EM) is a D3 candidate here. It may enter the grid only after
         docs/v3_counting_contract.md and its registered molecule-conservation
@@ -2562,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: 8a5f724ff5f51fab5b16ea8c8c14f444ac75d1596a1c05727395bd94ea23fd88
+  inventory_sha256: 541134ab0f12947795cbf2f1017eef449824a3dbc8fe5951e5db5aeabb43537e
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2856,7 +2862,217 @@ pre_freeze_runs:
         - location: repo
           path: scripts/slurm_dsr_chem_array.sh
           sha256: 54f3472f1d5e1a8da5c4e6ca30ede4bdc38a9aa0cab84e5215ba89c9b45f45c8
-
+    - id: PFR-17
+      kind: outcome-generating
+      period: "2026-11-09 to 2026-12-01"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558]
+      other_datasets:
+        - HPV16 GSE189670 raft SRR19537341 and parental SRR19537339 (unregistered in datasets, so not covered by the context-only exemption)
+      summary: >-
+        Development exposure behind DEV-042, DEV-044 and DEV-045, appended by DEV-046 (round 16 finding M3). (1) 2026-11-09:
+        per-cell infected-label read at infected_min_molecules 1 versus 2 (analysis/round_2026-11-09_infected_min2) on KSHV
+        GSE190558 (GSM5725695 to GSM5725698), EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641 and the HPV16 GSE189670
+        raft and parental libraries; its counts informed DEV-045. (2) 2026-11-26: the 3.0.0b1 functional runs and the
+        simpleaf comparison (CMP-SIMPLEAF-01, round_2026-11-26_cmp_simpleaf) on EBV SRR12682296, HHV-6B SRR20710641 and KSHV
+        GSM5725695, whose EBV-2 share by allocation method motivated DEV-042 and DEV-044 (DEV-042/DEV-044 text; unsupported: no
+        inspected figure). (3) 2026-12-01: the backend factorial CMP-STAR2P-01 (data/runs/round_2026-12-01_backend_factorial,
+        explore only) on the same three libraries, and HPV16 GSE189670 raft and parental quantification runs. Every named
+        protocol dataset is context-only. HPV16 GSE189670 is not a protocol dataset: its result informed a protocol decision
+        (DEV-045), so the run is outcome-generating under outcome_generating_run, and the context-only exemption does not cover
+        it. No scored, pending or protected dataset was read. The tonsil, HNSCC and COVID libraries are not part of this entry.
+        The evidence lists the tracked 2026-11-09 table and script, the tracked 2026-11-26 driver and untracked scripts that name
+        the runs; run outputs are not re-hashed. The HPV16 quant.sbatch hash is its 2026-12-01 revision; PFR-05 hashes an earlier one. DEV-050 re-hashes scripts/functional_check_b1.sh to the version on main (2b18604c; repro PR 50 changed the discover step and the steps.tsv header guard after the DEV-046 hash c682f1e3). The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv
+          sha256: 5820a13ef65a214abd838a40be1e193511957ee931c1559481ab481e28d88208
+        - location: repo
+          path: analysis/round_2026-11-09_infected_min2/measure.py
+          sha256: 0e44a3eff42f57676b4ab8631d367acc83a2a9878577bdd72441853d843e02fb
+        - location: repo
+          path: scripts/functional_check_b1.sh
+          sha256: 2b18604c1a7c91b09861fa0ac8964ea0e5e1ae01b3e65a5f00e1257f7d0d79f8
+        - location: work-tree
+          path: data/runs/round_2026-11-26_cmp_simpleaf/quant.sh
+          sha256: 150e358ae8b9f5f31272722deec3caac01acf89db66aaa7334cf44f31a5d284f
+        - location: work-tree
+          path: data/runs/round_2026-12-01_backend_factorial/scripts_snapshot/star_arm.sbatch
+          sha256: cec04287c259b764dbc41b0e45c5e0465d74f2d22240397894ca40f4fd597362
+        - location: work-tree
+          path: data/runs/work/hpv16_gse189670/quant.sbatch
+          sha256: c05ea0421d8cad63f17ef982e8bdbc554d4cb05ad1d2ab06d48d545a2ce30d2f
+    - id: PFR-18
+      kind: outcome-generating
+      period: "2026-12-01 to 2026-12-02"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, kshv_gse190558]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-047, three runs on context-only libraries only; nothing feeds a G5 choice. (a)
+        G5-EXPLORE-ALLOC-01 (repro PR 46, branch codex/g5-explore-allocation at bdd37cc1): the allocation-method comparison on the
+        existing planted EBV SRR12682296 run and its unplanted twin from DSR round 2c (package 6b6ede32, reference cat42d). Eight
+        multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) reported wrong-sibling share and
+        planted-molecule recovery per arm, level and genome; 16 explore-ledger rows; run directories
+        data/runs/round_2026-12-02_g5explore_allocation. (b) CMP-STAR2P-01 (repro PR 47, branch codex/backend-factorial at
+        38224cb4): the backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (kshv_gse190558), with arms
+        A1, A1_hostcons, A2, A3 to A5, the exon-fixed A3x to A5x, the STAR EM arm A3em and the ViralScan 2.2.0 arm A6; run directories
+        data/runs/round_2026-12-01_backend_factorial. PFR-17 names this factorial in one clause (its item 3) and lists only its
+        STAR arm script; PFR-18 adds the finished runs, arm list and result note. (c) fetch-sra real-data checks on EBV SRR12682296
+        and HHV-6B SRR20710641 (data/runs/round_2026-12-02_fetch_sra, Slurm jobs 26183468 and 26183469): a 1,000,000-spot subset
+        and the full ENA download of each library (14 GB and 15 GB on disk), with the chemistry and strand advice step (tchem and a
+        strand pilot that reports pseudoalignment rates, no viral count). Part (c) alone is an acquisition and read-structure
+        measurement (not_an_outcome); it sits in this row because it ran on the same libraries in the same period as (a) and (b),
+        and the row is outcome-generating because (a) and (b) are. Every named protocol dataset is context-only and none is declared
+        pending. No scored, pending or protected dataset was read; the tonsil, HNSCC and COVID libraries are not part of this entry.
+        The two notes are tracked files (repro PR 46 and PR 47 merged to main) and are recorded as location repo, re-hashed on
+        2026-12-02 against the merged files; the two fetch manifests stay work-tree. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-12-02_g5explore_allocation.md
+          sha256: b2fd5e41f5228336ce742b2f97ff4901a370797f00d6e3fff5b834543d8e2716
+        - location: repo
+          path: analysis/round_2026-12-01_backend_factorial.md
+          sha256: 4de0b832798ca4a76c1601fe113e6a43d2b9674630943108e46d8800b7369669
+        - location: work-tree
+          path: data/runs/round_2026-12-02_fetch_sra/SRR12682296/fetch_manifest.json
+          sha256: b565d2688108265612cdc211753bc789d1810690d34cc76ac716e4755b5ebf8a
+        - location: work-tree
+          path: data/runs/round_2026-12-02_fetch_sra/SRR20710641/fetch_manifest.json
+          sha256: 50afac64daa739795f27fa009cbc5ce0057223f7eface3189765dedd5c455b76
+    - id: PFR-19
+      kind: outcome-generating
+      period: "2026-11-02 to 2026-11-04"
+      protocol_datasets: [kshv_gse190558, kshv_ebv_gse154900]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-048, on context-only libraries only. KSHV GSE190558 (GSM5725695 to GSM5725698) and
+        GSE154900 (GSM4682311) on package de55424 and 5b419d4: three arms, the _r2 reruns, the programmes, the DSR-02 _r2
+        evidence rows, the mixed-cell diagnosis, the veto fit and the veto training gate (analysis/round_2026-11-02/ and
+        scripts/kshv_*). Both datasets are context-only (kshv_gse190558 and kshv_ebv_gse154900, roles checked 2026-12-02) and
+        neither carries no_workflow_rows_reason. No scored, pending or protected dataset was read. The pre-registration
+        prog_mixed_veto_prereg.md (committed 2026-11-03 16:53, 30d86ec4) and gate_scoring_addendum.md (2026-11-04 13:06,
+        6d6ac903) predate any GSE184257 run. The files merged to main with repro PR 25 (squash 7e4341fc, 2026-12-02; it carried
+        the lane-r2-veto-strand commits), so DEV-049 moves the six entries to location repo with sha256 re-hashed from the files on
+        main. Five hashes equal those DEV-048 recorded at the lane-r2-veto-strand tip; kshv_gse190558.md differs, because the
+        main file is the PR 25 version (DEV-048 recorded the veto-tip version 4f755fee). The held-out scripts
+        (slurm_gse184257_set3_*.sh, prog_mixed_veto_heldout_gate.py) are files on main only and were never submitted or run. The
+        inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-11-02/prog_mixed_veto_prereg.md
+          sha256: df235b35d68891c6ea82146c965f230918536ed5c83c5a72542a549b89fcab06
+        - location: repo
+          path: analysis/round_2026-11-04_veto/gate_scoring_addendum.md
+          sha256: db9d80b6997a3db12affe0b10abc63d07cfe2ee9ae15e6d2068b3dfef07b5b27
+        - location: repo
+          path: analysis/round_2026-11-02/kshv_gse190558.md
+          sha256: 543aa8d3b4d53f522fb6aff9f1d5ab95be35efa3540e60f8a899b35df7cf7143
+        - location: repo
+          path: analysis/round_2026-11-02/kshv_gse154900.md
+          sha256: 55741bd5ee694a898d4ce9553687f56b68f0a6e1fdf1400118581914ee0e070d
+        - location: repo
+          path: analysis/round_2026-11-02/kshv_summary_5b419d4.tsv
+          sha256: 398ca9b19d0925e8c2fd911ace90d0cc11a1de2bda62e53f2aa59b23e003cb8d
+        - location: repo
+          path: scripts/kshv_veto_training_gate.py
+          sha256: ac40ce5043256c7e54ad0b466bcb62d2dc8136307aa4e267f7d0eb5b03f55d2e
+    - id: PFR-20
+      kind: outcome-generating
+      period: "2026-11-26 to 2026-11-27"
+      protocol_datasets: [kshv_ebv_gse154900]
+      other_datasets:
+        - GSE351695 airway SARS-CoV-2 WA1 and influenza A PR8 with mocks (GSM10139029, GSM10139031, GSM10139033, GSM10139035; not a protocol dataset)
+        - GSE230239 LCL with EBV and HHV-6A or HHV-6B (GSM7208744, GSM7208745; not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-048. FUNC-NEW-01 functional runs (repro commits 31c42136 and 5fa44a77 on
+        origin/codex/cmp-simpleaf, package bce1abb): fetch plus run on GSE351695 (GSM10139029, GSM10139031, GSM10139033,
+        GSM10139035; SARS-CoV-2 and influenza PR8 with mock arms), GSE230239 (GSM7208744, GSM7208745; LCL, EBV with HHV-6A or
+        HHV-6B) and GSE154900 (GSM4682311, GSM4682312; protocol dataset kshv_ebv_gse154900, context-only; GSM4682312 has no
+        barcode read and is unusable). GSE351695 and GSE230239 are not protocol datasets and are listed under other_datasets; no
+        result from them informs a protocol decision. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was
+        not checked against these accessions by the agent; the user must confirm before signing. No scored, pending or protected
+        protocol dataset was read. The driver script merged to main with the cmp-simpleaf work (repro PR 50), so DEV-050 moves it
+        to location repo with sha256 re-hashed from the file on main (unchanged from the DEV-048 value). Run outputs are under
+        data/runs/round_2026-11-26_new_datasets and are not re-hashed. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: scripts/fetch_10x_library.sh
+          sha256: 804374342c457d1635e413a7335e1c0590e17c0c6f5a9dea97dfdf13f7946f92
+    - id: PFR-21
+      kind: outcome-generating
+      period: "2026-11-02 to 2026-11-04"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558, kshv_ebv_gse154900]
+      other_datasets:
+        - HPV16 GSE189670 (SRR19537341, SRR19537339; not a protocol dataset)
+        - HNSCC GSE164690 (SRR13419165, SRR13418973; not a protocol dataset)
+        - tonsil ERR13027027 (not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-050. Round 2026-11-02 standard arms (combined_off, combined_artefact, twostep; package
+        de55424, reference cat42d) under data/runs/round_2026-11-02 on EBV SRR12682296, HHV-6B SRR20710641, HSV-1 SRR8315713, KSHV
+        GSE190558 and GSE154900 (protocol datasets ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558,
+        kshv_ebv_gse154900), plus the HPV16 libraries GSE189670 (SRR19537341, SRR19537339), the HNSCC libraries GSE164690
+        (SRR13419165, SRR13418973) and tonsil ERR13027027, which are not protocol datasets and are listed under other_datasets. Also
+        in the row: the 2026-11-03 splice realignment, the DSR-02 backfill (Slurm 25953813) and TARGET-VERDICT-01, the read-level
+        `viralscan evidence --splice` verdicts (package 13ea776; jobs 25957773 to 25957775; GSM5725696 on a 20,000-molecule subset;
+        seed 20261104, OWNER OPEN: the owner must confirm this seed). Every named
+        protocol dataset is context-only and none is declared pending (roles checked 2026-12-02). No scored, pending or protected
+        dataset was read. PFR-19 inventories the KSHV runs of the same round in more detail. The notes are tracked files on main (repro PR 26 and PR 38) and are recorded as location repo with
+        sha256 from the files on main. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-11-02/ebv_SRR12682296.md
+          sha256: 3f8287d64b468f1888fbd3496dc20d62a36ffe931571fe656edb73f7f319d36a
+        - location: repo
+          path: analysis/round_2026-11-02/hhv6b_SRR20710641.md
+          sha256: 90cfad286ef11472e164371288712dbad757c31a5c4f45a9a8bf58ba120b612c
+        - location: repo
+          path: analysis/round_2026-11-04/target_verdicts.md
+          sha256: a1ea7ce110e364494c6b8223c3005cc7664dd145be51dea1d73f9d5e6ff9cc4c
+    - id: PFR-22
+      kind: outcome-generating
+      period: "2026-11-27"
+      protocol_datasets: [ebv_srr12682296]
+      other_datasets:
+        - GSE351695 GSM10139029 airway PR8 mock (not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-050. PARAM-CONSENSUS-01 (explore; no default chosen): the alevin-fry sweep (Slurm
+        26153219) and the multimap sweep (Slurm 26153220, void) on EBV SRR12682296 (protocol dataset ebv_srr12682296, context-only),
+        and the smoke simulation (seed 123; Slurm 26153284, 26153287, 26153670) that plants held-out EBV genomes into the airway
+        mock GSM10139029 of GSE351695 (not a protocol dataset). Run directories are under
+        data/runs/round_2026-11-27_param_grid and are not re-hashed. No scored, pending or protected dataset was read. OWNER OPEN:
+        the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against GSE351695 by the agent (same open
+        item as PFR-20); the user must confirm before signing. The two driver scripts are tracked files on main (repro PR 51) and
+        are recorded as location repo with sha256 from the files on main. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: scripts/param_consensus/sim_smoke.sh
+          sha256: be2fbd84c7ba88d4069e489fa4d329cdcc0503df79bd4724f4006995dadfa204
+        - location: repo
+          path: scripts/param_consensus/af_sweep.sh
+          sha256: 85eb272f087f4c711cdad659e80cfcdac520153817429fa5301e2487d5542dfd
+    - id: PFR-23
+      kind: outcome-generating
+      period: "2026-12-02 to 2026-12-03"
+      protocol_datasets: [hsv1_srr8315713, kshv_gse190558]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-051. G5-EXPLORE-ALLOC-02 allocation-method comparison (explore / development, nothing
+        feeds a G5 choice). Eight multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) re-ran on the
+        existing planted HSV-1 and KSHV libraries and their unplanted twins (hsv1 sens07 SRR8315713; kshv_gse190558 sens07
+        GSM5725695, GSM5725696, GSM5725697, GSM5725698; DSR round 2c; package 6b6ede32, reference cat42d). Both protocol datasets are
+        context-only and none is declared pending (roles checked 2026-12-03). The round was pooled with the G5-EXPLORE-ALLOC-01 EBV
+        result, which PFR-18 inventories; no EBV run was made in this round. Reported per-library L1 allocation error against
+        planted counts, sibling shares and paired differences from host-conservative-em-cell-af with a bootstrap over libraries.
+        Planted exact reads, error rate 0. The four KSHV libraries may be one series. Explore-ledger rows: 80. Run directories:
+        data/runs/round_2026-12-03_g5explore_allocation02. No scored, pending or protected dataset was read. The note and its
+        explore ledger are tracked files on main (repro PR 56) and are recorded as location repo with sha256 from the files on main.
+        The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-12-03_g5explore_allocation02.md
+          sha256: 05714fc8b1f021053b13117e0ee2b0310ce3f0a2b55d13329276475c6c7feb4c
+        - location: repo
+          path: analysis/round_2026-12-03_g5explore_allocation02/explore_ledger.tsv
+          sha256: 7c6ccca3d27429f4810f4ec224966eecfdbcca85c60c2db364a65c252d35d19e
 frozen_inputs:
   status: frozen
   resolution_task: SCI-03
@@ -2928,6 +3144,13 @@ frozen_inputs:
     - DEV-042
     - DEV-043
     - DEV-044
+    - DEV-045
+    - DEV-046
+    - DEV-047
+    - DEV-048
+    - DEV-049
+    - DEV-050
+    - DEV-051
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -2962,7 +3185,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: a37f6857f3cb80aa41b882ffd802814d6ca3a742f048308de82b911651dbaa08
+  contract_sha256: af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c
 
 exclusions:
   - id: X1_invalid_input

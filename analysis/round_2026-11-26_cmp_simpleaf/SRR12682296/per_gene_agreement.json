@@ -1,0 +1,14 @@
+{
+  "Epstein-Barr virus": {
+    "n_genes": 94,
+    "spearman": 0.9072080733891897,
+    "pearson_log1p": 0.933572192233522,
+    "ratio_simpleaf_over_viralscan": 1.2359457742937123
+  },
+  "Human gammaherpesvirus 4 type 2": {
+    "n_genes": 77,
+    "spearman": 0.9151965295122914,
+    "pearson_log1p": 0.8901950668540282,
+    "ratio_simpleaf_over_viralscan": 0.1687181127142025
+  }
+}

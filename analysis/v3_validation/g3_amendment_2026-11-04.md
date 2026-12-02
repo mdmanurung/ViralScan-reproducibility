@@ -97,9 +97,9 @@ User decision 2026-11-26: `em-cell-af` joins the G5 `multimap_allocation` grid t
 | Item | Change | Record |
 |---|---|---|
 | Grid | `multimap_allocation` becomes `[host-conservative, unique-weighted, em-global, em-cell, em-cell-af]` | DEV-042 |
-| Scoring | Training planted strata only: D25 on `one_member_only`; D13 and D24 on `co_infected`; D3 and D5 as the recall guard; E1 count invariants and `docs/v3_counting_contract.md` | DEV-042 |
+| Scoring | Training planted strata only, by the registered `multimap_allocation` objective (weighted allocation L1 error per index kind); no per-stratum endpoint is registered. The D25, D13, D24, D3 and D5 endpoints named in the original DEV-042 text are withdrawn (DEV-043); E1 count invariants and `docs/v3_counting_contract.md` still apply | DEV-042, DEV-043 |
 | Determinism | EM is deterministic; no seed | DEV-042 |
-| Unchanged | Default `host-conservative` until G5 (Q75); objective; tie-breaker; seeds; hard constraint R2.3; `holdout_evaluations_allowed: 1`; schema constants | DEV-042 |
+| Unchanged | Objective; tie-breaker; seeds; hard constraint R2.3; `holdout_evaluations_allowed: 1`; schema constants. DEV-042 left the default `host-conservative`; DEV-044 changed it (next addendum) | DEV-042, DEV-044 |
 | Label | Motivated by seen library EBV SRR12682296 (explore, seen data, not evidence; R2.2) | DEV-042 |
 | Digests | `frozen_inputs.contract_sha256` 2d2dc15f to 0016e18d | DEV-042 |
 
@@ -119,6 +119,42 @@ User decision 2026-12-01 ("amend protocol"): the package default multimap method
 | Digests | `harmonization.contract_sha256` a44536df to 5f5597e3; `dependent_fields_sha256` 9b294410 to ab6f98df; `frozen_inputs.contract_sha256` 80c83417 to a37f6857; schema constants and `schema_sha256` follow | DEV-044 |
 
 Seen-library numbers (EBV SRR12682296, context-only; unsupported: no inspected figure): EBV-2 share 16.1 % host-conservative, 4.1 % em-cell-af, 2.6 % simpleaf parsimony-em. They motivate the default and support no accuracy claim.
+
+## Addendum 2026-12-01: infected-cell rule (DEV-045, DRAFT)
+
+User decision of 2026-11-09, recorded now: a detected infected cell requires at least 2 viral molecules (`infected_min_molecules` 1 to 2 in the package). The protocol does not encode this setting: D4 and D5 score the probable-tier call (`m(c,v) >= M`, `M` on the grid {1, 2, 3, 5, 10}), not the run-level infected-cell summary. Only `frozen_inputs.recorded_deviations` gains `DEV-045`; `frozen_inputs.contract_sha256` moves a37f6857 to bd578350. No other digest moves. Measurement: `analysis/round_2026-11-09_infected_min2/` (descriptive, development data, no accuracy claim). Agent decision (autonomous mode): no D4 or D5 text change; the user confirms.
+
+## Addendum 2026-12-01: round 16 review fixes (DEV-046, DRAFT)
+
+Independent review round 16 (PASS with conditions, at `e1e71109`) found stale text and two gaps. Nothing is signed or frozen.
+
+| Item | Change | Record |
+|---|---|---|
+| Grid note | The `multimap_allocation` note now says DEV-044 made `host-conservative-em-cell-af` the primary allocation and sixth grid level (it said the default stays `host-conservative` until G5) | DEV-046 (M1) |
+| G5 winner | One sentence: the G5 `defaults_selection` winner for `multimap_allocation` replaces `supported_scope.primary_allocation` (and the endpoint `count_layer` labels) through a ledgered amendment before DEF-FREEZE-01; ties follow the existing tie-breaker (`conservative_direction` `host-conservative`). Agent decision under the 2026-12-01 autonomous-release directive; you may reverse it at sign-off | DEV-046 (M2) |
+| Exposure | `pre_freeze_runs.inventory` gains `PFR-17` (2026-11-09 to 2026-12-01): the infected-label read behind DEV-045, the 2026-11-26 comparison and functional runs, the 2026-12-01 backend factorial (explore only) and the HPV16 GSE189670 libraries. HPV16 GSE189670 is unregistered, so the context-only exemption does not cover it; the row is outcome-generating | DEV-046 (M3) |
+| DEV-045 text | By `field_corrections`: the description named DEV-042 for DEV-045; `infected_min_molecules` is already 2.0 in the pin `3728a969` (`defaults.py:45`), so the change predates the record; the justification now states the dataset roles that were checked | DEV-046 (m1, m2) |
+| Digests | `pre_freeze_runs.inventory_sha256` 8a5f724f to 42cb8256; `frozen_inputs.contract_sha256` bd578350 to e147ce81. Harmonization, calibration, schema and workflow_matrix digests do not move | DEV-046 |
+
+## Addendum 2026-12-02: exposure row PFR-18 (DEV-047, DRAFT)
+
+Adds `pre_freeze_runs` row `PFR-18` (outcome-generating, 2026-12-01 to 2026-12-02) for three development runs on context-only libraries: the G5-EXPLORE-ALLOC-01 allocation comparison on planted EBV SRR12682296 (repro PR 46), the CMP-STAR2P-01 backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (repro PR 47), and fetch-sra checks on EBV SRR12682296 and HHV-6B SRR20710641. Nothing feeds a G5 choice. The two notes are tracked files (PR 46 and PR 47 merged) and are recorded as location repo with sha256 re-hashed on 2026-12-02. Digests: `pre_freeze_runs.inventory_sha256` 42cb8256 to be667b3d; `frozen_inputs.contract_sha256` e147ce81 to 1bb4d467. Nothing else moves. Not signed.
+
+## Addendum 2026-12-02 (2): exposure rows PFR-19 and PFR-20 (DEV-048, DRAFT)
+
+Adds `pre_freeze_runs` rows `PFR-19` (outcome-generating, 2026-11-02 to 2026-11-04: KSHV GSE190558 GSM5725695 to GSM5725698 and GSE154900 GSM4682311 on package de55424 and 5b419d4; arms, `_r2` reruns, programmes, DSR-02 `_r2` rows, mixed-cell diagnosis, veto fit and training gate) and `PFR-20` (2026-11-26 to 2026-11-27: FUNC-NEW-01 fetch and run on GSE351695, GSE230239 and GSE154900, repro commits 31c42136 and 5fa44a77, package bce1abb). Both protocol datasets are context-only. GSE351695 and GSE230239 are not protocol datasets and sit under `other_datasets`; no result informs a protocol decision. The `PFR-19` pre-registration (30d86ec4) and gate addendum (6d6ac903) predate any GSE184257 run. Evidence is on unmerged branches, so it is work-tree with sha256 at the branch tips; re-hash after merge. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against the `PFR-20` accessions by the agent. Digests: `pre_freeze_runs.inventory_sha256` be667b3d to 55d4528b; `frozen_inputs.contract_sha256` 1bb4d467 to 4d26b43f. Nothing else moves. Not signed.
+
+## Addendum 2026-12-02 (3): PFR-19 evidence moves to location repo (DEV-049, DRAFT)
+
+Repro PR 25 merged to main on 2026-12-02 (`7e4341fc`, squash; it carried the `lane-r2-veto-strand` commits). DEV-049 moves the six `PFR-19` evidence entries from work-tree to location repo, with sha256 re-hashed from the files on main (veto prereg, gate addendum, the two KSHV notes, `kshv_summary_5b419d4.tsv`, `scripts/kshv_veto_training_gate.py`). Five hashes equal the DEV-048 values. `kshv_gse190558.md` changes from `4f755fee` (veto-branch tip) to `543aa8d3` (the PR 25 version now on main). The held-out scripts that arrived with the veto branch are files only; none was submitted or run, and no GSE184257, EVID-06, GSE336913 or Set 3 data was touched. `PFR-20` is unchanged. Digests: `pre_freeze_runs.inventory_sha256` 55d4528b to 281768b6; `frozen_inputs.contract_sha256` 4d26b43f to 4bd4fe21. Nothing else moves. Not signed.
+
+## Addendum 2026-12-02 (4): PFR-21 and PFR-22 exposure rows, PFR-20 evidence moves to location repo (DEV-050, DRAFT)
+
+DEV-050 adds `pre_freeze_runs` rows `PFR-21` (outcome-generating, 2026-11-02 to 2026-11-04: round 2026-11-02 standard arms `combined_off`, `combined_artefact` and `twostep` on package `de55424` with cat42d, the 2026-11-03 splice realignment, the DSR-02 backfill 25953813, and TARGET-VERDICT-01 `viralscan evidence --splice` on package `13ea776`, jobs 25957773 to 25957775, GSM5725696 on a 20,000-molecule subset) and `PFR-22` (2026-11-27: PARAM-CONSENSUS-01 alevin-fry sweep 26153219, multimap sweep 26153220 (void) and the smoke simulation, jobs 26153284, 26153287, 26153670). `PFR-21` names the protocol datasets `ebv_srr12682296`, `hhv6b_srr20710641`, `hsv1_srr8315713`, `kshv_gse190558` and `kshv_ebv_gse154900` (all context-only, none pending) and lists HPV16 GSE189670, HNSCC GSE164690 and tonsil ERR13027027 under `other_datasets`. `PFR-22` names `ebv_srr12682296` and lists GSE351695 GSM10139029 under `other_datasets`. The single `PFR-20` evidence entry (`scripts/fetch_10x_library.sh`) moves from work-tree to location repo after repro PR 50 merged; its hash is unchanged. The `PFR-17` evidence entry `scripts/functional_check_b1.sh` is re-hashed to the main version (`c682f1e3` to `2b18604c`; PR 50 edited the script after DEV-046), because the merge of main made it fail verification. Evidence for the new rows is tracked on main, with sha256 from those files. OWNER OPEN: seed 20261104 of TARGET-VERDICT-01 needs the owner's confirmation, and the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against GSE351695. No scored, pending or protected dataset was read and no job was run. Digests: `pre_freeze_runs.inventory_sha256` 281768b6 to c78d0ebb; `frozen_inputs.contract_sha256` 4bd4fe21 to a6c7bb91. Nothing else moves. Not signed.
+
+## Addendum 2026-12-03 (5): PFR-23 exposure row (DEV-051, DRAFT)
+
+DEV-051 adds one `pre_freeze_runs` row, `PFR-23` (outcome-generating, 2026-12-02 to 2026-12-03): the G5-EXPLORE-ALLOC-02 allocation-method comparison (explore / development, nothing feeds a G5 choice). Eight multimap arms re-ran on the existing planted HSV-1 SRR8315713 and KSHV GSM5725695 to GSM5725698 libraries and their unplanted twins (DSR round 2c, package `6b6ede32`, cat42d), pooled with the G5-EXPLORE-ALLOC-01 EBV result that `PFR-18` already inventories. `PFR-23` names the protocol datasets `hsv1_srr8315713` and `kshv_gse190558` (both context-only, none pending; roles checked 2026-12-03); no EBV run was made, so `ebv_srr12682296` is not listed. Evidence is the note `analysis/round_2026-12-03_g5explore_allocation02.md` and its 80-row `explore_ledger.tsv`, both tracked on main (repro PR 56), with sha256 from those files. The draft text in `PFR_ROW_DRAFT.md` cited `PFR-16` for the EBV result and left `protocol_datasets` empty; both are corrected here (`PFR-16` is the Set 3 check-chemistry row). No earlier evidence entry needed a re-hash after merging main. No scored, pending or protected dataset was read, no job was run, no execution flag or `analysis_role` changed. Digests: `pre_freeze_runs.inventory_sha256` c78d0ebb to 541134ab; `frozen_inputs.contract_sha256` a6c7bb91 to af8b77a6. Nothing else moves. Not signed.
 
 ## Merge order
 

@@ -1,0 +1,5 @@
+virus_name	simpleaf_molecules_knee_cells	viralscan_molecules_called_cells	simpleaf_molecules_shared_cells	viralscan_molecules_shared_cells	simpleaf_infected_cells	viralscan_infected_cells	infected_both	infected_shared_simpleaf	infected_shared_viralscan
+Epstein-Barr virus	645985.2825720459	594328.478646	628587.389561997	508488.36196799995	2118	2248	2040	2111	2040
+Human gammaherpesvirus 4 type 2	16681.797007469002	111537.654748	16458.76201523	96210.371418	813	786	559	808	693
+Human papillomavirus 118	1.0	0.0	1.0	0.0	0	0	0	0	0
+Yaba-like disease virus	1.0	0.0	1.0	0.0	0	0	0	0	0
