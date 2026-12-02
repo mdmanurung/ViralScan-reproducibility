@@ -15,7 +15,7 @@ per-file git history (`provenance/package_commit_map.tsv` maps old package commi
 | `provenance/` | split provenance: commit map, pinned package sha, carry list |
 
 ## Pinned package
-These analyses were run against ViralScan commit `de5542436b3331b87270f331a707b43aae2f0630` (see `provenance/PACKAGE_BASE_SHA`; update it when you re-pin).
+These analyses were run against ViralScan commit `3728a9699e3f193f88b5ea2e50e85c79dcc4cf23` (see `provenance/PACKAGE_BASE_SHA`; update it when you re-pin).
 
 ```bash
 git -C /path/to/ViralScan worktree add --detach pkg "$(head -1 provenance/PACKAGE_BASE_SHA)"   # the pinned package checkout, at ./pkg
