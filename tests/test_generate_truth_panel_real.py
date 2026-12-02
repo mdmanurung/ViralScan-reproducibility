@@ -77,8 +77,11 @@ GOLDEN_DEFAULT = {
 
 
 @pytest.mark.parametrize("name", sorted(GOLDEN_DEFAULT))
-def test_default_output_is_byte_identical_to_the_pre_aud18_generator(tmp_path, name):
+def test_default_output_is_byte_identical_to_the_pre_aud18_generator(tmp_path, name, monkeypatch):
     golden = GOLDEN_DEFAULT[name]
+    # The goldens were made under protocol_version 0.3.0; DEV-034 item 5 moves it to 0.4.0 and the version feeds the stage seeds.
+    live = gt.load_protocol
+    monkeypatch.setattr(gt, "load_protocol", lambda: {**live(), "protocol_version": "0.3.0"})
     manifest = gt.generate(gt.parse_args([*golden["args"], "--out", str(tmp_path / "p")]))
     digest = hashlib.sha256(
         json.dumps(
