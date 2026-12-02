@@ -6,6 +6,7 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `MS-06` (2026-12-02, `codex/ms-draft-methods`): Methods and Limitations draft with source tags, `manuscript/methods_draft.md`; see WP9 row `MS-06`. protocol.yaml, deviations.yaml and every digest untouched.
 - [x] `G5-EXPLORE-ALLOC-01` (2026-12-02, `codex/g5-explore-allocation`, EXPLORE / development, feeds no G5 choice): eight multimap
   allocation arms (six methods plus em-cell-af and the hybrid with `--multimap-af-resolution parsimony`) re-ran on the planted EBV
   SRR12682296 run and its twin (package `6b6ede32`, Slurm 26183595 and 26183651-26183665, MaxRSS 4.6-6.6 GB), scored on planted
@@ -6735,12 +6736,20 @@ Estimated effort: 1-2 writing weeks after `G5`, excluding author review.
   evaluation, read-level specificity/QC, reference provenance, and honest
   evidence tiers; remove every legacy count and unsupported superiority claim.
   - Blocked (2026-10-02): the prose waits on G5/MS-01. This pass's ship-doc removals of the covid counts are logged under `DOC-01`/`DOC-02`, not here.
+  - 2026-12-02: Methods text drafted under `MS-06` (`manuscript/methods_draft.md`); the framing prose still waits on G5/MS-01.
 - [ ] `MS-03` — rerun EBV host response using v3 labels with depth and
   mitochondrial controls; retain only if it replicates. Keep TTV solely as a
   host-homology case study absent orthogonal validation.
 - [!] `MS-04` — authors must supply author order, affiliations, ORCIDs, CRediT,
   lead contact, funding, conflicts, acknowledgments, and ethics/consent/data-
   access text. Exclude private COVID libraries unless all requirements are met.
+- [~] `MS-06` (2026-12-02, `codex/ms-draft-methods`) — draft the Methods and Limitations sections from verified artifacts only:
+  `manuscript/methods_draft.md`. Covers counting and allocation (package `docs/v3_counting_contract.md`), reference construction and
+  exon synthesis (REF-04, STAR-CDS-AUDIT-01), the validation protocol (read only from `origin/codex/dev-infected-min2`, DEV records
+  by number, no hashes), software 3.0.0b1 and package limitations. Every claim has a `[src: path]` tag. No Results section. Open
+  items are listed at the end of the draft: pinned package sha differs from the package `main` read, plain `kb count` multi-gene EC
+  rule has no package source, `unique-weighted` pseudocount, G4 hash check not run, DEV-042 to DEV-048 await sign-off. Not
+  author-approved; it does not close `MS-01`, `MS-02` or `MS-05`.
 - [ ] `MS-05` — verify every citation, run independent methods/statistics and
   claim-to-artifact reviews, resolve all findings, and generate the final
   submission/availability package.
