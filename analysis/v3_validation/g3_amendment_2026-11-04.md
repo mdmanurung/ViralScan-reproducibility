@@ -138,7 +138,7 @@ Independent review round 16 (PASS with conditions, at `e1e71109`) found stale te
 
 ## Addendum 2026-12-02: exposure row PFR-18 (DEV-047, DRAFT)
 
-Adds `pre_freeze_runs` row `PFR-18` (outcome-generating, 2026-12-01 to 2026-12-02) for three development runs on context-only libraries: the G5-EXPLORE-ALLOC-01 allocation comparison on planted EBV SRR12682296 (repro PR 46), the CMP-STAR2P-01 backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (repro PR 47), and fetch-sra checks on EBV SRR12682296 and HHV-6B SRR20710641. Nothing feeds a G5 choice. The two notes sit on unmerged branches, so their sha256 are recorded as work-tree at the branch tips; re-hash after PR 46 and PR 47 merge. Digests: `pre_freeze_runs.inventory_sha256` 42cb8256 to f64c8362; `frozen_inputs.contract_sha256` e147ce81 to d456a5f4. Nothing else moves. Not signed.
+Adds `pre_freeze_runs` row `PFR-18` (outcome-generating, 2026-12-01 to 2026-12-02) for three development runs on context-only libraries: the G5-EXPLORE-ALLOC-01 allocation comparison on planted EBV SRR12682296 (repro PR 46), the CMP-STAR2P-01 backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (repro PR 47), and fetch-sra checks on EBV SRR12682296 and HHV-6B SRR20710641. Nothing feeds a G5 choice. The two notes are tracked files (PR 46 and PR 47 merged) and are recorded as location repo with sha256 re-hashed on 2026-12-02. Digests: `pre_freeze_runs.inventory_sha256` 42cb8256 to be667b3d; `frozen_inputs.contract_sha256` e147ce81 to 1bb4d467. Nothing else moves. Not signed.
 
 ## Merge order
 

@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: f64c8362a79203d6368f8978cb583a055a79624a5a7ed8841ee7f883e569e246
+  inventory_sha256: be667b3d4bdf758a043b9f35fe8db524dcb90f5bd501544f0f2b7a19a8b56a51
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2923,14 +2923,13 @@ pre_freeze_runs:
         measurement (not_an_outcome); it sits in this row because it ran on the same libraries in the same period as (a) and (b),
         and the row is outcome-generating because (a) and (b) are. Every named protocol dataset is context-only and none is declared
         pending. No scored, pending or protected dataset was read; the tonsil, HNSCC and COVID libraries are not part of this entry.
-        The two notes sit on unmerged branches, so their evidence is recorded as work-tree with the sha256 of each file at the branch
-        tip named above; re-hash after PR 46 and PR 47 merge or if either note changes, and move the entry to location repo at that
-        point. The inventory cannot prove that nothing else ran.
+        The two notes are tracked files (repro PR 46 and PR 47 merged to main) and are recorded as location repo, re-hashed on
+        2026-12-02 against the merged files; the two fetch manifests stay work-tree. The inventory cannot prove that nothing else ran.
       evidence:
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-12-02_g5explore_allocation.md
           sha256: b2fd5e41f5228336ce742b2f97ff4901a370797f00d6e3fff5b834543d8e2716
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-12-01_backend_factorial.md
           sha256: 4de0b832798ca4a76c1601fe113e6a43d2b9674630943108e46d8800b7369669
         - location: work-tree
@@ -3048,7 +3047,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: d456a5f40f587bfe745fe3e709d504c0c7ed9e0298178bb917b7e83d31c765ae
+  contract_sha256: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
 
 exclusions:
   - id: X1_invalid_input

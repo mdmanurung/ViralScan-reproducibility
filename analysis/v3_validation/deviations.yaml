@@ -2179,10 +2179,10 @@ deviations:
       (DEV-046) are taken; an earlier draft proposed PFR-16. Roles checked against the protocol on 2026-12-02: ebv_srr12682296,
       hhv6b_srr20710641 and kshv_gse190558 are context-only and none carries no_workflow_rows_reason, so the scored_dataset_rule
       holds and every dataset sits in protocol_datasets; other_datasets is empty. Evidence for the two notes is recorded as
-      work-tree with the sha256 of each file at the tip of its unmerged branch (codex/g5-explore-allocation bdd37cc1,
-      codex/backend-factorial 38224cb4). Re-hash both after the PRs merge or if a note changes, and move the entries to
-      location repo. Written as a new record; it edits none of DEV-034 to DEV-046. Digests moved:
-      pre_freeze_runs.inventory_sha256 42cb8256 to f64c8362 and frozen_inputs.contract_sha256 e147ce81 to d456a5f4 (DEV-047 is added
+      location repo (tracked files; repro PR 46 and PR 47 merged to main, sha256 re-hashed 2026-12-02 and unchanged; the two fetch
+      manifests stay work-tree). The branch tips at draft time were codex/g5-explore-allocation bdd37cc1 and codex/backend-factorial
+      38224cb4. Written as a new record; it edits none of DEV-034 to DEV-046. Digests moved:
+      pre_freeze_runs.inventory_sha256 42cb8256 to be667b3d and frozen_inputs.contract_sha256 e147ce81 to 1bb4d467 (DEV-047 is added
       to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
       calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
       copy needs no re-sync.
@@ -2199,11 +2199,10 @@ deviations:
     user_decisions_recorded: []
     user_decision_needed:
       - "Confirm that PFR-18 (outcome-generating, three context-only development runs) is the inventory row you want, or decline it."
-      - "Re-hash the two note entries of PFR-18 after repro PR 46 and PR 47 merge, or if either note changes, and move them to location repo."
       - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
     protocol_sha256_before: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
-    protocol_sha256_after: d456a5f40f587bfe745fe3e709d504c0c7ed9e0298178bb917b7e83d31c765ae
+    protocol_sha256_after: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
     digest_scope: frozen_inputs.contract_sha256
     git_sha: 4304ca74
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
-    record_sha256: 5d81cd408a6fe0f75bfc281fc6b5577f489ccd4075c5041d4dc6e53f1464f7dd
+    record_sha256: a0f354b4295589a01835c6bdeab15992648852685ab0890afc9be34a47768b3b

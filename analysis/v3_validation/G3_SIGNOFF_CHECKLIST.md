@@ -50,11 +50,11 @@ Computed with the repo's own functions; `scripts/validate_v3_protocol.py` accept
 | `harmonization.dependent_fields_sha256` | `ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3` |
 | `calibration.contract_sha256` | `983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8` |
 | `frozen_inputs.schema_sha256` | `9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9` |
-| `frozen_inputs.contract_sha256` | `d456a5f40f587bfe745fe3e709d504c0c7ed9e0298178bb917b7e83d31c765ae` |
-| `pre_freeze_runs.inventory_sha256` | `f64c8362a79203d6368f8978cb583a055a79624a5a7ed8841ee7f883e569e246` |
+| `frozen_inputs.contract_sha256` | `1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f` |
+| `pre_freeze_runs.inventory_sha256` | `be667b3d4bdf758a043b9f35fe8db524dcb90f5bd501544f0f2b7a19a8b56a51` |
 | `workflow_matrix.contract_sha256` | `66b2d0c5a0128db9e222c5208ed9100ba6a954bb047420ffa215dbd6ec5ef26c` |
 
-DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to f64c8362; e147ce81 to d456a5f4). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045, DEV-046 and DEV-047, so package #275 needs no new schema line.
+DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to be667b3d; e147ce81 to 1bb4d467). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045, DEV-046 and DEV-047, so package #275 needs no new schema line.
 
 ## Validation output
 
@@ -100,7 +100,7 @@ The user signs by making the signing commit; agents never do. The procedure is `
 - Confirm `host-conservative-em-cell-af` is a sixth level of the `multimap_allocation` grid. Your 2026-12-01 decision named the default, not the grid.
 - Confirm or reverse the M2 decision (DEV-046): the G5 `defaults_selection` winner for `multimap_allocation` replaces `supported_scope.primary_allocation` (and the endpoint `count_layer` labels) through a ledgered amendment before DEF-FREEZE-01. Ties follow the existing tie-breaker unchanged (`conservative_direction` `host-conservative`). I decided it under your 2026-12-01 autonomous-release directive; it keeps the frozen tie rule.
 - `PFR-17` (DEV-046) now inventories the seen-library runs of 2026-11-09 to 2026-12-01, outcome-generating, with HPV16 GSE189670 named as unregistered. Keep it or decline it. DEV-042 and DEV-044 keep `outcome_triggered: false` because those libraries are context-only.
-- `PFR-18` (DEV-047) inventories the 2026-12-01 to 2026-12-02 development runs (allocation comparison, backend factorial, fetch-sra checks), all on context-only libraries. Keep it or decline it. The two note hashes are taken at the tips of the unmerged PR 46 and PR 47 branches; re-hash after they merge.
+- `PFR-18` (DEV-047) inventories the 2026-12-01 to 2026-12-02 development runs (allocation comparison, backend factorial, fetch-sra checks), all on context-only libraries. Keep it or decline it. The two note entries are location `repo` (PR 46 and PR 47 merged; sha256 re-hashed 2026-12-02, unchanged).
 - DEV-045: resolve the HPV16 arm provenance against `DSR-03` and the HHV-6B denominator (482 called barcodes in the table, 11 in another count) before quoting those counts.
 - Open design items stay open: `sibling-weighted`, EBV-1/EBV-2 in `sibling_virus_pairs`, an abundance-ratio factor, objective weights (plan rows T4, T5, T8).
 
