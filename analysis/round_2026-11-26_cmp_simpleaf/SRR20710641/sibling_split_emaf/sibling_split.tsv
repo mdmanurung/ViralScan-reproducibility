@@ -1,0 +1,18 @@
+n_shared_cells	tool	method	Human herpesvirus 6b	Human herpesvirus 6A	weaker_fraction
+4883	ViralScan	X (headline)	536.5	1.5	0.0027881040892193307
+4883	ViralScan	counts_ambiguous_allocated	133.5	1.5	0.011111111111111112
+4883	ViralScan	counts_host_viral_ambiguous	0.0	0.0	
+4883	ViralScan	counts_host_viral_selected	0.0	0.0	
+4883	ViralScan	counts_host_viral_selected_equal	0.0	0.0	
+4883	ViralScan	counts_host_viral_selected_host_conservative	0.0	0.0	
+4883	ViralScan	counts_host_viral_selected_unique_weighted	0.0	0.0	
+4883	ViralScan	counts_multimap_equal	133.5	1.5	0.011111111111111112
+4883	ViralScan	counts_multimap_host_conservative	133.5	1.5	0.011111111111111112
+4883	ViralScan	counts_multimap_sibling_weighted	133.93333333333334	1.0666666666666667	0.007901234567901235
+4883	ViralScan	counts_multimap_unique_weighted	133.93333333333334	1.0666666666666667	0.007901234567901235
+4883	ViralScan	counts_unique	403.0	0.0	0.0
+4883	ViralScan	counts_unique_viral	403.0	0.0	0.0
+4883	ViralScan	counts_viral_ambiguous_upper	133.5	1.5	0.011111111111111112
+4883	ViralScan	rerun em-cell	537.6666666666666	0.3333333333333333	0.0006195786864931846
+4883	ViralScan	rerun em-cell-af	537.6666666666667	0.3333333333333333	0.0006195786864931844
+4883	simpleaf	parsimony-em (main)	339.99990721999995	1.0	0.002932552117543066

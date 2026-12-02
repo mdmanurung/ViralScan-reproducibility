@@ -1,0 +1,19 @@
+n_shared_cells	tool	method	Epstein-Barr virus	Human gammaherpesvirus 4 type 2	weaker_fraction
+2130	ViralScan	X (headline)	508588.16190476186	97551.83809523811	0.1609394497892205
+2130	ViralScan	counts_ambiguous_allocated	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_host_viral_ambiguous	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_equal	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_host_conservative	0.0	0.0	
+2130	ViralScan	counts_host_viral_selected_unique_weighted	0.0	0.0	
+2130	ViralScan	counts_multimap_equal	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_multimap_host_conservative	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	counts_multimap_sibling_weighted	421303.54028299334	72906.45971700668	0.14752121510492844
+2130	ViralScan	counts_multimap_unique_weighted	421303.5402829934	72906.45971700667	0.14752121510492838
+2130	ViralScan	counts_unique	111207.0	723.0	0.0064593942642723135
+2130	ViralScan	counts_unique_viral	111207.0	723.0	0.0064593942642723135
+2130	ViralScan	counts_viral_ambiguous_upper	397381.1619047619	96828.83809523811	0.1959265051197631
+2130	ViralScan	rerun em-cell	542976.9089088496	63163.09109115041	0.10420544938652854
+2130	ViralScan	rerun em-global	603545.7353379705	2594.264662028762	0.004279976015489433
+2130	ViralScan	rerun em-cell-af	581019.5134090863	25120.48659091392	0.04144337379304106
+2130	simpleaf	parsimony-em (main)	628587.3895619971	16458.762015230004	0.025515634772777192
