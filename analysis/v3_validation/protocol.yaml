@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: 55d4528b6494c0c83a160171d70c1b66ccd3ddbcc5d0db67a2a904f327e75b71
+  inventory_sha256: 281768b6aa33a8440b60c1069256cbb87eb2d8fa86858f2cf34e5dc0929fdef9
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2950,27 +2950,29 @@ pre_freeze_runs:
         scripts/kshv_*). Both datasets are context-only (kshv_gse190558 and kshv_ebv_gse154900, roles checked 2026-12-02) and
         neither carries no_workflow_rows_reason. No scored, pending or protected dataset was read. The pre-registration
         prog_mixed_veto_prereg.md (committed 2026-11-03 16:53, 30d86ec4) and gate_scoring_addendum.md (2026-11-04 13:06,
-        6d6ac903) predate any GSE184257 run. The files sit on origin/codex/lane-r2-veto-strand (tip 6d6ac903) and, for part of them,
-        on repro PR 25 (codex/round-2026-11-02-kshv, head 199907ca); neither is on main. They are recorded as work-tree with the
-        sha256 of each file at the lane-r2-veto-strand tip. kshv_gse190558.md differs between that tip and the PR 25 head; re-hash when the work merges and move the entries to location repo. The inventory cannot prove that nothing
-        else ran.
+        6d6ac903) predate any GSE184257 run. The files merged to main with repro PR 25 (squash 7e4341fc, 2026-12-02; it carried
+        the lane-r2-veto-strand commits), so DEV-049 moves the six entries to location repo with sha256 re-hashed from the files on
+        main. Five hashes equal those DEV-048 recorded at the lane-r2-veto-strand tip; kshv_gse190558.md differs, because the
+        main file is the PR 25 version (DEV-048 recorded the veto-tip version 4f755fee). The held-out scripts
+        (slurm_gse184257_set3_*.sh, prog_mixed_veto_heldout_gate.py) are files on main only and were never submitted or run. The
+        inventory cannot prove that nothing else ran.
       evidence:
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-11-02/prog_mixed_veto_prereg.md
           sha256: df235b35d68891c6ea82146c965f230918536ed5c83c5a72542a549b89fcab06
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-11-04_veto/gate_scoring_addendum.md
           sha256: db9d80b6997a3db12affe0b10abc63d07cfe2ee9ae15e6d2068b3dfef07b5b27
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-11-02/kshv_gse190558.md
-          sha256: 4f755fee9b8fb314a49bb545e98fb06fd373de1cf5249c5a42c75fa1761af322
-        - location: work-tree
+          sha256: 543aa8d3b4d53f522fb6aff9f1d5ab95be35efa3540e60f8a899b35df7cf7143
+        - location: repo
           path: analysis/round_2026-11-02/kshv_gse154900.md
           sha256: 55741bd5ee694a898d4ce9553687f56b68f0a6e1fdf1400118581914ee0e070d
-        - location: work-tree
+        - location: repo
           path: analysis/round_2026-11-02/kshv_summary_5b419d4.tsv
           sha256: 398ca9b19d0925e8c2fd911ace90d0cc11a1de2bda62e53f2aa59b23e003cb8d
-        - location: work-tree
+        - location: repo
           path: scripts/kshv_veto_training_gate.py
           sha256: ac40ce5043256c7e54ad0b466bcb62d2dc8136307aa4e267f7d0eb5b03f55d2e
     - id: PFR-20
@@ -3071,6 +3073,7 @@ frozen_inputs:
     - DEV-046
     - DEV-047
     - DEV-048
+    - DEV-049
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3105,7 +3108,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
+  contract_sha256: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
 
 exclusions:
   - id: X1_invalid_input

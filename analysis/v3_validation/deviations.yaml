@@ -2252,3 +2252,42 @@ deviations:
     git_sha: b65e481c
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: f05ded7a36f3a8f06eb23991620b03bc74c0a198d221023ad3ead6fffbf4be0e
+  - deviation_id: DEV-049
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Moves the six PFR-19 evidence entries from location work-tree to location repo and
+      changes nothing else. Repro PR 25 (KSHV round 2026-11-02) squash-merged to main on 2026-12-02 (7e4341fc) and carried the
+      codex/lane-r2-veto-strand commits, so the files are now tracked on main: prog_mixed_veto_prereg.md, gate_scoring_addendum.md,
+      kshv_gse190558.md, kshv_gse154900.md, kshv_summary_5b419d4.tsv and scripts/kshv_veto_training_gate.py. The sha256 values are
+      re-hashed from the files on origin/main at 7e4341fc. Five equal the DEV-048 values taken at the lane-r2-veto-strand tip.
+      kshv_gse190558.md differs: DEV-048 recorded the veto-tip version (4f755fee) and main holds the PR 25 version (543aa8d3), so
+      that one entry changes its hash as well as its location. The PFR-19 summary text is updated to say so. The held-out scripts
+      that arrived with the veto branch (slurm_gse184257_set3_chem.sh, slurm_gse184257_set3_download.sh,
+      slurm_gse184257_set3_run.sh, prog_mixed_veto_heldout_gate.py) are files on main only; none was submitted or run, no
+      GSE184257, EVID-06, GSE336913 or Set 3 data was fetched or read, and no execution flag was set. PFR-20 is not touched (its
+      work-tree entry stays until cmp-simpleaf merges). Written as a new record; it edits none of DEV-034 to DEV-048. Digests
+      moved: pre_freeze_runs.inventory_sha256 55d4528b to 281768b6 and frozen_inputs.contract_sha256 4d26b43f to 4bd4fe21 (DEV-049
+      is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      DEV-048 asked that the PFR-19 work-tree entries be re-hashed and moved to location repo after PR 25 merged. The ledger is
+      append-only, so a new record makes the change.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment changes where six already
+      inventoried evidence files are recorded and one hash. It adds no run, protocol rule, endpoint, threshold or grid level and
+      was prompted by a merge, not by an outcome. The PFR-19 datasets are context-only (checked 2026-12-02). No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm the PFR-19 evidence move to location repo, including the changed kshv_gse190558.md hash (PR 25 version)."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
+    protocol_sha256_after: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 07f3f12b
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 7e37ece46403fe0d324aaae5af41730ff0a5b221b03a03978241c8bdff4ad7df
