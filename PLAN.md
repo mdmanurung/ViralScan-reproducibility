@@ -6,6 +6,8 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `MS-06b` (2026-12-02, `codex/methods-evidence`): closed the `[EVIDENCE NEEDED]` gaps in `manuscript/methods_draft.md`. Stock `kb count` and `bustools count` drop multi-gene molecules (bustools v0.45.1 `src/bustools_count.cpp`, kb-python v0.30.2); `unique-weighted` pseudocount is 1.0 (`defaults.py:83`); every `pkg:` claim re-checked on package `6c3dc584`; alevin-fry constants checked at v0.19.0. Pinned package `3728a969` has no `em-cell-af`, hybrid default, `parsimony` or STAR exon synthesis, so the draft holds only for `main` (open item: move the pin). References checked against PubMed: Srivastava 2019 is Alevin, He 2022 is alevin-fry, simpleaf is He and Patro 2023 (Bioinformatics).
+
 - [x] `FIGCHECK-01` (2026-12-02; user: plot-first check). Opened every figure behind `analysis/round_2026-11-26_cmp_simpleaf.md`, `round_2026-11-26_b1_functional.md` and `round_2026-12-01_backend_factorial.md`; verdicts in `analysis/round_2026-12-02_figure_check.md`: 71 claim rows, 54 match, 8 partly (wording only), 0 mismatch, 9 without a figure (unsupported or table fallback). No conclusion changes; notes unchanged.
 
 - [~] `PARAM-CONSENSUS-01` (2026-11-27, `codex/param-consensus`; user: "Do experiments to find best parameters" and "Is it possible to do some

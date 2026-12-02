@@ -4,16 +4,23 @@ Status: DRAFT for author review (PLAN `MS-06`). It has no Results section. It do
 
 ## How to read the source tags
 
-Every claim carries a tag `[src: path]`. A path was opened while writing this draft. Paths resolve against one of four snapshots.
+Every claim carries a tag `[src: path]` or `[ref: DOI]`. A path was opened while writing this draft. Paths resolve against one of the snapshots below.
 
 | Prefix | Snapshot |
 |---|---|
-| `pkg:` | ViralScan package, `origin/main` at `50507ac3b57e510f76bb0d4a162042d29d37acf9` |
+| `pkg:` | ViralScan package, `origin/main` at `6c3dc584c8770e2c0c9c97d5f06f943ce11e090c` (re-checked 2026-12-02; the first draft used `50507ac3b57e510f76bb0d4a162042d29d37acf9`) |
+| `pin:` | the same path at the repository's pinned package commit `3728a9699e3f193f88b5ea2e50e85c79dcc4cf23` |
+| `ext:` | an upstream tool at the tag or commit named in the tag |
 | none | this repository, `origin/main` at `1c4bd629` |
 | `proto:` | `analysis/v3_validation/protocol.yaml` on `origin/codex/dev-infected-min2` (read only) |
 | `dev:` | `analysis/v3_validation/deviations.yaml` on `origin/codex/dev-infected-min2` (read only) |
 
-The repository pins the package at `3728a9699e3f193f88b5ea2e50e85c79dcc4cf23` [src: provenance/PACKAGE_BASE_SHA]. The package text cited here comes from a newer `main`. Re-check each `pkg:` claim against the pinned commit before submission.
+The repository pins the package at `3728a9699e3f193f88b5ea2e50e85c79dcc4cf23` [src: provenance/PACKAGE_BASE_SHA]. The package text cited here comes from a newer `main`. Every `pkg:` claim was re-checked on 2026-12-02 against `origin/main` (`6c3dc584`) and against the pin. For the cited files, `6c3dc584` and `0bd82c46` are identical. `6c3dc584` differs from `50507ac3` only in two edits to `docs/cli_reference.md` and `docs/output_reference.md` that no claim here uses. Where the pin differs from `main`, the text says so with a `[pin: ...]` tag. The differences are these.
+
+- The pin has no `em-cell-af`, no `host-conservative-em-cell-af`, no `--multimap-af-small-thresh` and no `--multimap-af-resolution`. Its default allocation is `host-conservative` [pin:src/viralscan/defaults.py:7; pkg:src/viralscan/defaults.py:7-8]. Sections 1.3 and 1.4 describe `main` only.
+- The pin has no STAR exon synthesis (`STAR-CDS-EXON-01`) and no `--kb-t2g` check. Section 2.3 describes `main` only [pin:docs/cli_reference.md, section `build star-index`].
+- The `kb count` call, the `unique-weighted` pseudocount, the BUS-to-molecule rules, the `gtf_normalise.py` rules, the tool pins in `environment.yml` and the version `3.0.0b1` are the same at the pin and on `main` [pin:src/viralscan/Snakefile:225-227; pin:src/viralscan/multimapping.py:298; pin:environment.yml].
+- Line numbers in `multimap.py` and `multimapping.py` move between the two commits. Both are given where a line is cited.
 
 `[EVIDENCE NEEDED]` marks a sentence the opened files do not support. `unsupported: no inspected figure` marks a result claim with no opened figure. Both are listed in the PR report.
 
@@ -21,9 +28,9 @@ The repository pins the package at `3728a9699e3f193f88b5ea2e50e85c79dcc4cf23` [s
 
 ### 1.1 Input and molecule key
 
-ViralScan counts molecules, not reads. The input is the corrected, sorted BUS stream from the kb and bustools stage [src: pkg:docs/v3_counting_contract.md]. A molecule is a corrected cell barcode and UMI pair (CB, UMI). The BUS read multiplicity `count` is kept for audit only [src: pkg:docs/v3_counting_contract.md; pkg:docs/results.md].
+ViralScan counts molecules, not reads. The input is the corrected, sorted BUS stream from the kb and bustools stage [src: pkg:docs/v3_counting_contract.md]. A molecule is a corrected cell barcode and UMI pair (CB, UMI). The BUS read multiplicity `count` is kept for audit only under the default CB-UMI resolution [src: pkg:docs/v3_counting_contract.md, lines 8-10 and 78; pkg:docs/results.md]. Under the optional `parsimony` resolution (section 1.4) it directs graph edges [src: pkg:docs/v3_counting_contract.md, line 78; no `parsimony` text in the pin].
 
-The package runs `kb count` with the chosen technology, an optional whitelist, an optional `--strand` flag and `--h5ad` [src: pkg:src/viralscan/Snakefile]. It then rebuilds the count matrix from the BUS records. The matrix unit is recorded as `bustools-resolved-cb-umi-molecule` [src: pkg:src/viralscan/scripts/multimap.py].
+The package runs `kb count` with the chosen technology, an optional whitelist, an optional `--strand` flag and `--h5ad` [src: pkg:src/viralscan/Snakefile]. It then rebuilds the count matrix from the BUS records. The matrix unit is recorded as `bustools-resolved-cb-umi-molecule` [src: pkg:src/viralscan/scripts/multimap.py:611; pin:src/viralscan/scripts/multimap.py:590]. The package itself never runs `bustools count`. Its own `bustools` calls are `inspect`, `correct`, `sort` and `text` [src: pkg:src/viralscan/scripts/multimap.py:132,207-239]. The `kb count` call passes no `--mm` and no `--em` [src: pkg:src/viralscan/Snakefile:225-227; pin:src/viralscan/Snakefile:225-227].
 
 ### 1.2 Resolving a molecule to genes
 
@@ -39,26 +46,37 @@ Three invariants hold for every method: unique plus ambiguous plus unresolved eq
 
 ### 1.3 Allocation methods
 
-The default method is `host-conservative-em-cell-af` [src: pkg:docs/v3_counting_contract.md; pkg:README.md]. It was made the default on 2026-12-01 (package row `MULTIMAP-DEFAULT-01`, user decision). Before that the default was `host-conservative` [src: pkg:docs/v3_counting_contract.md]. The default is provisional. `defaults_status` stays `provisional` until the defaults freeze [src: pkg:docs/v3_counting_contract.md; pkg:docs/limitations.md].
+The default method is `host-conservative-em-cell-af` [src: pkg:docs/v3_counting_contract.md, lines 20-21 and 45-47; pkg:README.md, line 40]. It was made the default on 2026-12-01 (package row `MULTIMAP-DEFAULT-01`, user decision). Before that the default was `host-conservative` [src: pkg:docs/v3_counting_contract.md, line 46; pin:src/viralscan/defaults.py:7]. A run on the pinned commit therefore uses `host-conservative`. The default is provisional. `defaults_status` stays `provisional` until the defaults freeze [src: pkg:docs/v3_counting_contract.md; pkg:docs/limitations.md].
 
 The default works in two parts [src: pkg:docs/v3_counting_contract.md].
 
 1. A class that mixes host and viral genes sends its mass only to the compatible host genes. Viral genes get no mass from it.
 2. Every other ambiguous class is allocated by a per-cell EM (`em_cell_af_abundances`). The fit uses only those classes. The cell's unique molecules enter as fixed mass.
 
-The other methods are `host-conservative`, `equal`, `unique-weighted`, `em-global`, `em-cell`, `em-cell-af` and an opt-in `sibling-weighted` variant [src: pkg:docs/v3_counting_contract.md; pkg:README.md]. `equal` splits one unit over the compatible genes. `host-conservative` applies the host-only rule to mixed classes and splits the rest equally. `em-global` fits one model per sample. `em-cell` shrinks cell-local unique support toward the sample model [src: pkg:docs/v3_counting_contract.md]. The code and docs do not give the `unique-weighted` pseudocount value in the sections read here [EVIDENCE NEEDED].
+The other methods are `host-conservative`, `equal`, `unique-weighted`, `em-global`, `em-cell`, `em-cell-af` and an opt-in `sibling-weighted` variant [src: pkg:docs/v3_counting_contract.md; pkg:README.md]. `equal` splits one unit over the compatible genes. `host-conservative` applies the host-only rule to mixed classes and splits the rest equally. `em-global` fits one model per sample. `em-cell` shrinks cell-local unique support toward the sample model [src: pkg:docs/v3_counting_contract.md]. In `unique-weighted`, each ambiguous molecule is split over its compatible genes in proportion to `w_g = u_g + c`. Here `u_g` is the cell's unique molecule count for gene `g` (zero if none) and `c` is the pseudocount. If the cell has no unique support at all, every `w_g` equals `c`, so the split is equal [src: pkg:src/viralscan/multimapping.py:904-916; pin:src/viralscan/multimapping.py:896-903 and 722-727]. The pseudocount `c` is `1.0` by default (`DEFAULTS["multimap_pseudocount"]`) [src: pkg:src/viralscan/defaults.py:83; pin:src/viralscan/defaults.py:57]. The CLI option `--multimap-pseudocount FLOAT` takes any positive value and the code raises an error for `c <= 0` [src: pkg:src/viralscan/cli/parsers.py:2481-2486; pkg:src/viralscan/multimapping.py:671-672; pkg:docs/cli_reference.md:83 and 915]. The docs sentence is: "Positive pseudocount for `unique-weighted`", default `1.0` [src: pkg:docs/cli_reference.md:83; pin:docs/cli_reference.md:81]. The same value is also the pseudocount for `sibling-weighted` and the starting offset of `em-global` (`theta = unique + c`) [src: pkg:src/viralscan/multimapping.py:304; pkg:docs/v3_counting_contract.md:88-90]. `em-cell-af` does not use it [src: pkg:src/viralscan/multimapping.py:458]. The G5 grid in section 3.4 runs `unique-weighted` at this default only, because the protocol sets no pseudocount [src: proto:analysis/v3_validation/protocol.yaml, `defaults_selection.defaults`].
 
 ### 1.4 How kb-python, alevin-fry em-cell-af and parsimony differ
 
-The package documents the following differences.
+The package documents the following differences. Statements about alevin-fry were checked against its source at tag v0.19.0, the version the package cites for `parsimony` [src: pkg:docs/v3_counting_contract.md, line 71]. Everything in this subsection except the stock kb-python and bustools paragraph describes `main` only [pin: no `em-cell-af` or `parsimony` text].
 
-**kb-python.** `kb ref` reads only `gene`, `transcript` and `exon` rows and ignores `CDS` rows. It indexes a CDS-only gene as one transcript that spans the gene row [src: pkg:src/viralscan/gtf_normalise.py]. ViralScan uses `kb count` to produce the BUS stream and then does its own molecule resolution and allocation [src: pkg:docs/v3_counting_contract.md; pkg:src/viralscan/Snakefile]. What `kb count` or `bustools count` would do on its own with a multi-gene EC is not stated in the package files read [EVIDENCE NEEDED]. This draft makes no claim about it.
+**kb-python and bustools.** Stock `kb count` and `bustools count` drop a molecule whose gene set is not a single gene, unless the user asks otherwise. The evidence is as follows.
 
-**alevin-fry (`em-cell-af`).** The `em-cell-af` method follows alevin-fry and simpleaf (`parsimony-em`), after `src/em.rs` in alevin-fry [src: pkg:docs/v3_counting_contract.md]. It fits one EM per cell over all multi-gene classes. Unique molecules are fixed mass. The start value is `(unique + 0.5) * 1e-3` per gene. There is no sample prior, no pseudocount and no equal-split rule. After the loop, abundances below 0.01 molecules are set to zero. A molecule whose genes all fall below 0.01 splits equally. The iteration limit is 100, as in alevin-fry. The per-gene change limit is 1e-6 here. alevin-fry uses 1e-2 [src: pkg:docs/v3_counting_contract.md].
+- `kb count` runs `bustools count` with `--genecounts` and `--umi-gene`. It adds `--multimapping` only when the user passes `--mm` and `--em` only when the user passes the hidden `--em` flag. Both flags default to off [ext: pachterlab/kb_python tag v0.30.2 (commit `188d9c7034498d83be86a461659968dd8da2db7f`), `kb_python/count.py:469-526` and `kb_python/main.py:1355-1366`].
+- Without `--multimapping` and without `--em`, `bustools count` keeps a record or a UMI only when the intersection of its equivalence classes holds exactly one gene (`gn==1`). A UMI whose classes share several genes is left out of the matrix [ext: BUStools/bustools tag v0.45.1 (commit `d4d7a283dbe9d34d2106e9ba31e2566413be6a70`), `src/bustools_count.cpp:286-348`]. With `--umi-gene`, a UMI is first reduced to the gene intersection across its records. If that intersection is empty, the records split into separate molecules and each is tested the same way [ext: same file, lines 302 and 364-396].
+- With `--multimapping`, each compatible gene gets `1/gn` of the molecule [ext: `src/bustools_count.cpp:319-324 and 385-388`]. With `--em`, the single-gene molecules are fixed. The multi-gene molecules are shared by an EM with at most 100 rounds and a stopping error below 1e-3, computed as a sum of relative differences [ext: `src/bustools_count.cpp:463-508`]. The program stops with an error if both options are given [ext: `src/bustools_main.cpp:1778-1781`]. The `--em` option is absent from the help text [ext: `src/bustools_main.cpp:2812`, line commented out].
+- The bustools manual gives the same default: records that pseudoalign to multiple genes are not counted. It says `-m/--multimapping` splits the count equally over the genes and `--em` estimates abundances by EM, as a more valid answer than the equal split [ext: https://bustools.github.io/manual, section `bustools count`, read 2026-12-02; no version stated on the page].
 
-**Differences between `em-cell-af` and alevin-fry.** ViralScan resolves molecules by intersecting ECs per CB-UMI. alevin-fry resolves them with a UMI graph. ViralScan fits every cell. alevin-fry resolves cells below its tiny-cell read threshold by winner-take-all. The optional `--multimap-af-small-thresh N` is off by default. When set, a cell with fewer than `N` molecules splits each ambiguous molecule equally. `N` counts molecules, not reads, so it is not the same unit as the alevin-fry threshold [src: pkg:docs/v3_counting_contract.md].
+The bundled bustools is 0.45.1 [src: pkg:environment.yml]. ViralScan does not use any of these multi-gene modes. It reads the BUS stream and allocates multi-gene molecules itself (section 1.3), so its `X` matrix differs from the `kb count` matrix in these molecules [src: pkg:docs/v3_counting_contract.md, lines 12-27; pkg:src/viralscan/Snakefile:225-227]. The gene-intersection rule per CB-UMI is the same in both programs. The count of a molecule is not.
 
-**Parsimony resolution (`--multimap-af-resolution parsimony`).** This option is a port of alevin-fry's `quant -r parsimony-em` (v0.19.0, `src/pugutils.rs`) [src: pkg:docs/v3_counting_contract.md]. It replaces the CB-UMI intersection. Per cell, a node is a transcript set of an EC plus a UMI, weighted by the summed BUS read count. Two nodes link when their transcript sets overlap and their UMIs are equal or differ at one position. A one-edit edge points from the UMI with at least twice the reads of the other, else it runs both ways. Each weakly connected component is covered greedily by the largest arborescence that one transcript explains. A covered set is one molecule, and its genes are the intersection of its transcript sets. A component above 1000 vertices uses alevin-fry's cr-like rule per UMI [src: pkg:docs/v3_counting_contract.md].
+**kb ref and CDS rows.** `kb ref` reads only `gene`, `transcript` and `exon` rows and ignores `CDS` rows. It indexes a CDS-only gene as one transcript that spans the gene row [src: pkg:src/viralscan/gtf_normalise.py:1-40].
+
+**alevin-fry (`em-cell-af`).** The `em-cell-af` method follows alevin-fry and simpleaf (`parsimony-em`), after `src/em.rs` in alevin-fry [src: pkg:docs/v3_counting_contract.md, lines 29-43]. It fits one EM per cell over all multi-gene classes. Unique molecules are fixed mass. The start value is `(unique + 0.5) * 1e-3` per gene. There is no sample prior, no pseudocount and no equal-split rule. After the loop, abundances below 0.01 molecules are set to zero. A molecule whose genes all fall below 0.01 splits equally. The iteration limit is 100, as in alevin-fry. The per-gene change limit is 1e-6 here. alevin-fry uses 1e-2 [src: pkg:docs/v3_counting_contract.md, lines 29-43; pkg:src/viralscan/multimapping.py:458].
+
+The alevin-fry source agrees on each constant. In `SparseCellCounts::em`, single-gene classes add their counts to the gene, then each gene on the cell's support starts at `(count + 0.5) * 1e-3`. The loop runs at least `MIN_ITER = 2` and at most `MAX_ITER = 100` rounds. A round counts as unconverged when a gene with new abundance above `ALPHA_CHECK_CUTOFF = 1e-2` changes by more than `REL_DIFF_TOLERANCE = 1e-2` in absolute value, despite the name. Afterwards, any abundance below `MIN_OUTPUT_ALPHA = 0.01` is set to zero [ext: COMBINE-lab/alevin-fry tag v0.19.0 (commit `1117219ec9cbd070293df0a329a37d9fc44be44a`), `src/em.rs:29-34 and 659-728`]. One difference from the package text is that alevin-fry gives the 1e-2 test only to genes above 1e-2, and the package text does not mention that cutoff [ext: `src/em.rs:30 and 704-717`]. `quant -r` accepts `trivial`, `cr-like`, `cr-like-em`, `parsimony`, `parsimony-em`, `parsimony-gene` and `parsimony-gene-em`, and the option is required [ext: `src/quant.rs:109-115`; `src/main.rs:304-309`]. The simpleaf `quant` docs list the same values for `--resolution` and say no more about them [ext: https://simpleaf.readthedocs.io/en/latest/quant-command.html, read 2026-12-02]. Alevin, the predecessor, also resolves UMIs with transcript-level constraints and keeps gene-multimapping reads instead of discarding them [ref: 10.1186/s13059-019-1670-y]. The alevin-fry paper introduces the framework for quantifying sc/snRNA-seq data [ref: 10.1038/s41592-022-01408-3]. The abstracts do not describe `parsimony-em` or the EM constants, so the source files above are the evidence for them.
+
+**Differences between `em-cell-af` and alevin-fry.** ViralScan resolves molecules by intersecting ECs per CB-UMI. alevin-fry resolves them with a UMI graph. ViralScan fits every cell. alevin-fry resolves cells below its tiny-cell read threshold by winner-take-all. The threshold is `--small-thresh`, default 100 reads. The fast path applies `cr-like` winner-take-all rules whatever `-r` says, unless the splicing-ambiguity model is not winner-take-all [ext: COMBINE-lab/alevin-fry tag v0.19.0 (commit `1117219ec9cbd070293df0a329a37d9fc44be44a`), `src/main.rs:338-340`; `src/quant.rs:625-630 and 1005-1021`]. The optional `--multimap-af-small-thresh N` is off by default. When set, a cell with fewer than `N` molecules splits each ambiguous molecule equally. `N` counts molecules, not reads, so it is not the same unit as the alevin-fry threshold [src: pkg:docs/v3_counting_contract.md].
+
+**Parsimony resolution (`--multimap-af-resolution parsimony`).** This option is a port of alevin-fry's `quant -r parsimony-em` (v0.19.0, `src/pugutils.rs`) [src: pkg:docs/v3_counting_contract.md]. It replaces the CB-UMI intersection. Per cell, a node is a transcript set of an EC plus a UMI, weighted by the summed BUS read count. Two nodes link when their transcript sets overlap and their UMIs are equal or differ at one position. A one-edit edge points from the UMI with at least twice the reads of the other, else it runs both ways. Each weakly connected component is covered greedily by the largest arborescence that one transcript explains. A covered set is one molecule, and its genes are the intersection of its transcript sets. A component above 1000 vertices uses alevin-fry's cr-like rule per UMI [src: pkg:docs/v3_counting_contract.md, lines 69-86]. In alevin-fry the threshold is `--large-graph-thresh`, and the default is 1000 when a parsimony strategy is chosen and 0 otherwise [ext: COMBINE-lab/alevin-fry tag v0.19.0 (commit `1117219ec9cbd070293df0a329a37d9fc44be44a`), `src/main.rs:335 and 751`; `src/pugutils.rs:1609-1612`]. The edge rule (a UMI with at least twice the reads of its neighbour gets the directed edge) is in `src/pugutils.rs:56-67`.
 
 Parsimony differs from the default CB-UMI resolution in these ways [src: pkg:docs/v3_counting_contract.md]:
 
@@ -89,17 +107,20 @@ Result claims from these notes are `unsupported: no inspected figure` in this dr
 
 ### 2.2 Exon synthesis for kb
 
-`kb ref` ignores `CDS` rows [src: pkg:src/viralscan/gtf_normalise.py]. The build-time normaliser (PLAN `REF-13`) handles this without rewriting the shipped GTFs. Its rules, in order [src: pkg:src/viralscan/gtf_normalise.py]:
+`kb ref` ignores `CDS` rows [src: pkg:src/viralscan/gtf_normalise.py]. The build-time normaliser (PLAN `REF-13`) handles this without rewriting the shipped GTFs. Its rules, in the module's order, with rule 6 above being its rule 7 [src: pkg:src/viralscan/gtf_normalise.py:20-39]:
 
-1. A gene that already has `exon` rows passes through.
+1. A gene that already has `exon` rows, or has no `gene` or `CDS` rows at all, passes through unchanged.
 2. A CDS-only gene gets one transcript per gene-row copy, with ID equal to `gene_id`. Its CDS rows are retagged to it. Its exon is the gene span, so the kb cDNA is unchanged from the plain default.
 3. Introns are removed only when all CDS rows of the gene belong to one protein. Gaps shorter than 11 bp count as programmed frameshifts, not introns.
 4. A short list of genes keeps both the spliced and the span transcript.
 5. Repeat copies stay separate. Origin-wrapping genes keep the last gene row, and this is recorded as `wrap_last_row`.
+6. A CDS-bearing gene with no gene row gets one spanning its CDS rows.
 
 Every emitted transcript row carries a `viralscan_norm` tag [src: pkg:src/viralscan/gtf_normalise.py]. The bundled builder gives `kb ref` this normalised view [src: pkg:docs/panel_integrity.md]. The structure checks report counts for the local GTF corpus only. They are not figures for the shipped panel, so this draft does not quote them [src: pkg:docs/panel_integrity.md; pkg:CLAUDE.md].
 
 ### 2.3 Exon synthesis for STAR
+
+This subsection describes `main`. The pinned commit has no exon synthesis and no `--kb-t2g` option [pin:docs/cli_reference.md, section `build star-index`; pkg:docs/cli_reference.md:677-699 and 1307-1308; pkg:src/viralscan/star_hostvirus.py:121-176].
 
 STAR builds genes from `exon` lines only. Most viral GTFs are CDS-only [src: pkg:docs/cli_reference.md]. `viralscan build star-index` therefore adds one `exon` over the `gene` row of every viral gene that has none. This is the span `kb ref` indexes, so STAR and kb count the same viral genes. The host GTF is copied as given. The build writes `star_hostvirus_index.json` with input sha256 values, the STAR version, the arguments and the number of exons synthesized. `run` refuses an older index (manifest schema `/1`). `--kb-t2g` stops the build when the STAR and kb viral gene sets differ [src: pkg:docs/cli_reference.md; pkg:docs/output_reference.md].
 
@@ -186,9 +207,19 @@ Two further limits come from this draft's sources. The STARsolo comparison needs
 
 ## Open items for the authors
 
-- Reconcile the pinned package commit with the `pkg:` snapshot (section "How to read the source tags").
-- State what plain `kb count` does with multi-gene ECs from a primary source (section 1.4).
-- Give the `unique-weighted` pseudocount from the package source (section 1.3).
+- Move the pin `provenance/PACKAGE_BASE_SHA` to a package commit that holds `em-cell-af`, the hybrid default and `parsimony`, or describe the pinned behaviour only. At `3728a969` sections 1.3, 1.4 and 2.3 do not hold (section "How to read the source tags").
+- Check the `parsimony` resolution against the alevin-fry paper's own text. Only the abstracts were read here (section 1.4).
+- Confirm the exact bustools manual version. The page states none (section 1.4).
 - Run the G4 annotation hash check and amend the protocol text before citing G4 as passed (section 2.4).
 - Wait for DEV-042 to DEV-048 sign-off before describing the protocol as frozen (section 3.5).
 - Any Results text needs an opened figure per claim, per the plot-first rule.
+
+## References
+
+Each entry was matched to its PubMed record on 2026-12-02 (authors, year, journal, volume and pages).
+
+1. Srivastava A, Malik L, Smith T, Sudbery I, Patro R. Alevin efficiently estimates accurate gene abundances from dscRNA-seq data. Genome Biol 20:65 (2019). [ref: 10.1186/s13059-019-1670-y; PMID 30917859]
+2. He D, Zakeri M, Sarkar H, Soneson C, Srivastava A, Patro R. Alevin-fry unlocks rapid, accurate and memory-frugal quantification of single-cell RNA-seq data. Nat Methods 19:316-322 (2022). [ref: 10.1038/s41592-022-01408-3; PMID 35277707]
+3. He D, Patro R. simpleaf: a simple, flexible, and scalable framework for single-cell data processing using alevin-fry. Bioinformatics 39(10) (2023). [ref: 10.1093/bioinformatics/btad614; PMID 37802884]
+
+The request named simpleaf as He et al. 2022 in Nat Methods. That is the alevin-fry paper (entry 2). The simpleaf paper is entry 3. The Srivastava 2019 paper is Alevin, not alevin-fry. No reference for kb-python or bustools was added, because none was confirmed here. Their tool tags and source files stand in the text.
