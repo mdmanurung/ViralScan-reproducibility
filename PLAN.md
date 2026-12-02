@@ -2525,6 +2525,7 @@ https://claude.ai/artifact/QXWXwBk3BiJNSBnioYiUKH (2026-09-29).
   masking → GTF emitter → index with a recorded D-list. The prototype is
   `viral_panel_max_2026-09-28/01–04`.
   Software side done under `AUD-15` (2026-10-11/12): source adapters, `_prepare_viral_fasta` masking gate, `_emit_viral_gtf` emitter, `_finish_reference_build` index boundary with `genome_dlist_applied` in the manifest. Left: governance re-pin and a real (non-mock) index build.
+  - 2026-11-09: the full-panel G4 rebuild (job 25979186) ran: sequences byte-identical, annotation outputs (`combined.gtf`, `cdna.fa`, `panel.t2g`) not. Row stays `[~]`; details and options under `REF-04`. User decision 2026-11-09: G4 = sequence rebuild plus annotation hash (see `REF-04`).
 - [~] `MECH-F` — the corrected-BUS boundary, index-aware denominators, and one
   - 2026-10-04 (1203250): **off-list drops are now counted.** The count audit gains:
     - `barcode_correction`;
@@ -3499,6 +3500,44 @@ about 8 cluster hours per full GRCh38 build.
     `content_sha256` and every per-file digest, else 1 with one `field: a != b` line per difference. The
     binary `.idx` is not claimed. Test: `tests/test_compare_reference_reproducibility.py`. **Left (cluster
     task):** rebuild the real frozen-input panel twice and save the comparison as the audit.
+  - 2026-11-08 (diagnosis, no resubmission): G4 rebuild job 25954275 (`codex/g4-cat42d-rebuild`, package pin `d01043c`) FAILED after 1 min at
+    `_list_ensembl_files` (`Connection refused`, log `data/references/panel_builds/viral_ref_cat42d/g4_rebuild_25954275.log`). Cause: at the
+    pin, `fetch_host_cdna` lists the Ensembl cDNA and GTF directories over the network before it looks in the cache, so the closed-port proxy
+    of commit 8e821a4 cannot work with that code. Second gap: the pin's cache path is `~/.cache/viralscan/ensembl/human/<file>`, but the
+    cached files sit under `human/release-116/`, so even with network the pin would re-download both host files. The cached files are
+    byte-identical to the frozen build's `build/host/*.gz` (sha256 `ed992f0e...` GTF, `683eb193...` cDNA). Options (user): (a) copy or
+    hard-link the two release-116 files into `~/.cache/viralscan/ensembl/human/` and drop the proxy block, then check `build/host/*.gz`
+    hashes against the frozen build after the run (the listing fetches names only, the bytes come from the cache); (b) patch the pin's
+    worktree so `fetch_host_cdna` skips the listing on a cache hit (a code change to the frozen recipe, so it must be recorded in `env.txt`).
+    Note the frozen `build.sbatch` ran with network on, so (a) matches the original build. Nothing was resubmitted.
+  - 2026-11-08/09 G4 attempt 2 (job 25979186, COMPLETED 3 h 26 min, option a; guard and `HOST_INPUTS_IDENTICAL` passed; output
+    `viral_ref_cat42d/rebuild_g4_2026-11-08/`): **not byte-identical, G4 not passed.** Identical: `combined.fa`, `viral.fa`,
+    `lowcomplexity_mask.tsv`, `catalogued_not_indexed.tsv`, `host/host_cdna.gtf`, and both host input `.gz` files. Different:
+    `combined.gtf`, `cdna.fa`, `panel.t2g` (and `panel.idx`, never claimed). Same 2,343 sequences and names, so the difference is annotation:
+    the rebuild has 58 `ViralScan` modelled-CDS exon rows against 47 in the frozen build, and 8 more cDNA records (471,952 against 471,944);
+    e.g. M12737.1 (HPV8) is one `whole_genome` gene in the frozen build and a modelled `E6` in the rebuild; the rebuild also keeps GTF comment
+    lines (`###`, `#!genome-build-accession`) that the frozen file lacks. This fits the rebuild reading the current 323-file GTF corpus
+    (`pin-d01043c/src/viralscan/data/*.gtf`) while the frozen build read earlier versions of some files; not yet shown by file hash. The recipe also
+    did not write `viral_panel.gtf` or `viral.fa.fai`, which the frozen directory holds (extra steps outside this script, unidentified).
+    Next (user decision): (1) find the frozen GTF inputs (git history of `src/viralscan/data/*.gtf` or the frozen build's own input copy) and
+    rerun with those, or (2) accept that cat42d's annotation is defined by the frozen files and amend G4 from byte-rebuild to
+    sequence-rebuild plus annotation hash check. Nothing resubmitted.
+  - 2026-11-09 cause (read-only audit, agent report `scratchpad/g4_gtf_inputs_report.md`; two facts re-checked by hand): the frozen build.log says
+    `Found 324 bundled GTFs` (the rebuild read 323; NC_002076.2 appears twice in the frozen file), and `grep -v '^ENST'` of the frozen
+    `combined.gtf` has sha256 `d80b1fdb...`, equal to `viral_panel.gtf` (a manual DSR-01 extraction of 2026-10-06; the d01043c builder has no such step).
+    116 accessions differ, all in GTF files dated 2026-10-05 or 2026-10-10: 91 differ only in gene-row transcript_id (frozen `NC_001925_BUNYAMW_`,
+    rebuild `BUNYAMW_`), 20 have frozen exon-only NCBI rows against July RefSeq gene/CDS rows plus comment lines in the rebuild, 3 are the HAV, HTLV-2
+    and astrovirus edits, 2 add modelled CDS (M12737.1, NC_039089.1; +11 rows). The 126 files dated 2026-09-28 agree. The local GTFs were untracked
+    in git from 2026-07-21, so **git cannot supply the frozen inputs**; they survive only inside the frozen `combined.gtf`. Option (1) is therefore
+    closed for about 111 files; option (2) (G4 = sequence rebuild plus annotation hash check against the frozen GTF) is the only route.
+    Not checked: the 8 extra cDNA records. `viral.fa.fai` has no known producer (mtime 2026-10-13).
+  - 2026-11-09 user decision (grilling Q4): G4 is redefined as sequence rebuild plus annotation hash check against the frozen build. Pass
+    means `combined.fa` and `viral.fa` rebuild byte-identical (attempt 2: they did) and the frozen annotation files keep these sha256
+    values in `viral_ref_cat42d/build/`: `combined.gtf` fa4c9c3b8551d04815d9734160255ab365c5a1dc0f6cbcbab6d39a878ec06c06,
+    `cdna.fa` d5c38d81a63422fed6d7c1d7162638100d75638de72d8f7bf92a5c56533e6462, `panel.t2g`
+    2818d2ed19f3258d75a6a5a40891149252b967263d8ba50c3c58f78078b5e91c. Annotation is not rebuilt; the rebuild's different annotation
+    (116 accessions, GTF files dated 2026-10-05 and 2026-10-10) is recorded, not adopted. Effect: attempt 2 meets the sequence half; the
+    hash half is a file check, not yet run as a gate. The protocol text amendment (G3/G4 definition) still needs the usual review.
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
