@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: 281768b6aa33a8440b60c1069256cbb87eb2d8fa86858f2cf34e5dc0929fdef9
+  inventory_sha256: c78d0ebb447aee3f71f28645c0675bb10ec8b8d77031a6e2e154d64bafa1d841
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2881,7 +2881,7 @@ pre_freeze_runs:
         (DEV-045), so the run is outcome-generating under outcome_generating_run, and the context-only exemption does not cover
         it. No scored, pending or protected dataset was read. The tonsil, HNSCC and COVID libraries are not part of this entry.
         The evidence lists the tracked 2026-11-09 table and script, the tracked 2026-11-26 driver and untracked scripts that name
-        the runs; run outputs are not re-hashed. The HPV16 quant.sbatch hash is its 2026-12-01 revision; PFR-05 hashes an earlier one. The inventory cannot prove that nothing else ran.
+        the runs; run outputs are not re-hashed. The HPV16 quant.sbatch hash is its 2026-12-01 revision; PFR-05 hashes an earlier one. DEV-050 re-hashes scripts/functional_check_b1.sh to the version on main (2b18604c; repro PR 50 changed the discover step and the steps.tsv header guard after the DEV-046 hash c682f1e3). The inventory cannot prove that nothing else ran.
       evidence:
         - location: repo
           path: analysis/round_2026-11-09_infected_min2/infected_threshold_counts.tsv
@@ -2891,7 +2891,7 @@ pre_freeze_runs:
           sha256: 0e44a3eff42f57676b4ab8631d367acc83a2a9878577bdd72441853d843e02fb
         - location: repo
           path: scripts/functional_check_b1.sh
-          sha256: c682f1e30defd9915f0f5e3a7632022f44254b2190e4db92660314755fa6833f
+          sha256: 2b18604c1a7c91b09861fa0ac8964ea0e5e1ae01b3e65a5f00e1257f7d0d79f8
         - location: work-tree
           path: data/runs/round_2026-11-26_cmp_simpleaf/quant.sh
           sha256: 150e358ae8b9f5f31272722deec3caac01acf89db66aaa7334cf44f31a5d284f
@@ -2990,14 +2990,65 @@ pre_freeze_runs:
         barcode read and is unusable). GSE351695 and GSE230239 are not protocol datasets and are listed under other_datasets; no
         result from them informs a protocol decision. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was
         not checked against these accessions by the agent; the user must confirm before signing. No scored, pending or protected
-        protocol dataset was read. The driver script is on an unmerged branch, so it is recorded as work-tree with its sha256 at
-        the branch tip (5fa44a77); re-hash when the branch merges. Run outputs are under
+        protocol dataset was read. The driver script merged to main with the cmp-simpleaf work (repro PR 50), so DEV-050 moves it
+        to location repo with sha256 re-hashed from the file on main (unchanged from the DEV-048 value). Run outputs are under
         data/runs/round_2026-11-26_new_datasets and are not re-hashed. The inventory cannot prove that nothing else ran.
       evidence:
-        - location: work-tree
+        - location: repo
           path: scripts/fetch_10x_library.sh
           sha256: 804374342c457d1635e413a7335e1c0590e17c0c6f5a9dea97dfdf13f7946f92
-
+    - id: PFR-21
+      kind: outcome-generating
+      period: "2026-11-02 to 2026-11-04"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558, kshv_ebv_gse154900]
+      other_datasets:
+        - HPV16 GSE189670 (SRR19537341, SRR19537339; not a protocol dataset)
+        - HNSCC GSE164690 (SRR13419165, SRR13418973; not a protocol dataset)
+        - tonsil ERR13027027 (not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-050. Round 2026-11-02 standard arms (combined_off, combined_artefact, twostep; package
+        de55424, reference cat42d) under data/runs/round_2026-11-02 on EBV SRR12682296, HHV-6B SRR20710641, HSV-1 SRR8315713, KSHV
+        GSE190558 and GSE154900 (protocol datasets ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558,
+        kshv_ebv_gse154900), plus the HPV16 libraries GSE189670 (SRR19537341, SRR19537339), the HNSCC libraries GSE164690
+        (SRR13419165, SRR13418973) and tonsil ERR13027027, which are not protocol datasets and are listed under other_datasets. Also
+        in the row: the 2026-11-03 splice realignment, the DSR-02 backfill (Slurm 25953813) and TARGET-VERDICT-01, the read-level
+        `viralscan evidence --splice` verdicts (package 13ea776; jobs 25957773 to 25957775; GSM5725696 on a 20,000-molecule subset;
+        seed 20261104, OWNER OPEN: the owner must confirm this seed). Every named
+        protocol dataset is context-only and none is declared pending (roles checked 2026-12-02). No scored, pending or protected
+        dataset was read. PFR-19 inventories the KSHV runs of the same round in more detail. The notes are tracked files on main (repro PR 26 and PR 38) and are recorded as location repo with
+        sha256 from the files on main. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-11-02/ebv_SRR12682296.md
+          sha256: 3f8287d64b468f1888fbd3496dc20d62a36ffe931571fe656edb73f7f319d36a
+        - location: repo
+          path: analysis/round_2026-11-02/hhv6b_SRR20710641.md
+          sha256: 90cfad286ef11472e164371288712dbad757c31a5c4f45a9a8bf58ba120b612c
+        - location: repo
+          path: analysis/round_2026-11-04/target_verdicts.md
+          sha256: a1ea7ce110e364494c6b8223c3005cc7664dd145be51dea1d73f9d5e6ff9cc4c
+    - id: PFR-22
+      kind: outcome-generating
+      period: "2026-11-27"
+      protocol_datasets: [ebv_srr12682296]
+      other_datasets:
+        - GSE351695 GSM10139029 airway PR8 mock (not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-050. PARAM-CONSENSUS-01 (explore; no default chosen): the alevin-fry sweep (Slurm
+        26153219) and the multimap sweep (Slurm 26153220, void) on EBV SRR12682296 (protocol dataset ebv_srr12682296, context-only),
+        and the smoke simulation (seed 123; Slurm 26153284, 26153287, 26153670) that plants held-out EBV genomes into the airway
+        mock GSM10139029 of GSE351695 (not a protocol dataset). Run directories are under
+        data/runs/round_2026-11-27_param_grid and are not re-hashed. No scored, pending or protected dataset was read. OWNER OPEN:
+        the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against GSE351695 by the agent (same open
+        item as PFR-20); the user must confirm before signing. The two driver scripts are tracked files on main (repro PR 51) and
+        are recorded as location repo with sha256 from the files on main. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: scripts/param_consensus/sim_smoke.sh
+          sha256: be2fbd84c7ba88d4069e489fa4d329cdcc0503df79bd4724f4006995dadfa204
+        - location: repo
+          path: scripts/param_consensus/af_sweep.sh
+          sha256: 85eb272f087f4c711cdad659e80cfcdac520153817429fa5301e2487d5542dfd
 frozen_inputs:
   status: frozen
   resolution_task: SCI-03
@@ -3074,6 +3125,7 @@ frozen_inputs:
     - DEV-047
     - DEV-048
     - DEV-049
+    - DEV-050
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3108,7 +3160,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
+  contract_sha256: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
 
 exclusions:
   - id: X1_invalid_input

@@ -2291,3 +2291,58 @@ deviations:
     git_sha: 07f3f12b
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: 7e37ece46403fe0d324aaae5af41730ff0a5b221b03a03978241c8bdff4ad7df
+  - deviation_id: DEV-050
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs rows PFR-21 and PFR-22, moves the single PFR-20 evidence entry
+      to location repo, and changes nothing else. PFR-21 inventories the 2026-11-02 to 2026-11-04 development runs on the
+      context-only libraries ebv_srr12682296, hhv6b_srr20710641, hsv1_srr8315713, kshv_gse190558 and kshv_ebv_gse154900 (roles
+      checked 2026-12-02; none carries no_workflow_rows_reason and none is pending): the round 2026-11-02 standard arms
+      (combined_off, combined_artefact, twostep; package de55424, cat42d), the 2026-11-03 splice realignment, the DSR-02 backfill
+      (Slurm 25953813) and TARGET-VERDICT-01 (viralscan evidence --splice, package 13ea776, jobs 25957773 to 25957775, GSM5725696 on
+      a 20,000-molecule subset, seed 20261104). The seed is OWNER OPEN: the owner must confirm it. PFR-21 also lists, under
+      other_datasets and not as protocol datasets, HPV16 GSE189670 (SRR19537341, SRR19537339), HNSCC GSE164690 (SRR13419165,
+      SRR13418973) and tonsil ERR13027027. PFR-22 inventories PARAM-CONSENSUS-01 (explore, 2026-11-27, no default chosen): the
+      alevin-fry sweep 26153219, the multimap sweep 26153220 (void) on EBV SRR12682296, and the smoke simulation (seed 123, jobs
+      26153284, 26153287, 26153670) that plants held-out EBV genomes into the airway mock GSM10139029 of GSE351695 (not a protocol
+      dataset), run directories under data/runs/round_2026-11-27_param_grid. OWNER OPEN: the owner-only holdout registry (EVID-06,
+      GSE336913, Set 3) was not checked against GSE351695 by the agent (the same open item as PFR-20). The PFR-20 evidence entry
+      scripts/fetch_10x_library.sh moves from work-tree to repo after repro PR 50 merged; its sha256 is re-hashed from the file on
+      main and equals the DEV-048 value. Evidence entries for PFR-21 (analysis/round_2026-11-02/ebv_SRR12682296.md,
+      analysis/round_2026-11-02/hhv6b_SRR20710641.md, analysis/round_2026-11-04/target_verdicts.md) and PFR-22
+      (scripts/param_consensus/sim_smoke.sh, scripts/param_consensus/af_sweep.sh) are tracked files on main, recorded as location
+      repo with sha256 from those files. No dataset analysis_role was edited and no execution flag was set. The ids are PFR-21 and
+      PFR-22 because PFR-20 is the last taken. DEV-050 also re-hashes the PFR-17 evidence entry scripts/functional_check_b1.sh (location repo) from c682f1e3
+      to 2b18604c, the file on main: repro PR 50 changed its discover step and the steps.tsv header guard after the DEV-046 hash, and the
+      merge of origin/main made the entry fail verification. The recorded run used the earlier version. Written as a new record; it edits none of DEV-034 to DEV-049. Digests moved:
+      pre_freeze_runs.inventory_sha256 281768b6 to c78d0ebb and frozen_inputs.contract_sha256 4bd4fe21 to a6c7bb91 (DEV-050 is
+      added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The 2026-11-02 round,
+      the TARGET-VERDICT-01 run and the PARAM-CONSENSUS-01 runs were not yet listed, and the work behind PFR-20 merged; the ledger
+      is append-only, so a new record adds the rows and the move.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds two inventory rows, moves
+      one evidence entry and changes no protocol rule, endpoint, threshold or grid level. It was prompted by the need to
+      inventory the runs, not by an outcome. The protocol libraries are context-only (checked 2026-12-02), so exposure on them is
+      disclosed here and in PFR-21 and PFR-22 without setting the flag (user decision Q86, 2026-10-13). No workflow row has
+      executed, and no scored or pending dataset was read. The holdout-registry check for GSE351695 and the confirmation of seed
+      20261104 are still owed by the owner.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-21 and PFR-22 (outcome-generating, context-only development runs) are the inventory rows you want, or decline them."
+      - "OWNER OPEN: confirm seed 20261104 (TARGET-VERDICT-01, PFR-21)."
+      - "OWNER OPEN: check the owner-only holdout registry (EVID-06, GSE336913, Set 3) against GSE351695 (PFR-20 and PFR-22) before signing; the agent did not."
+      - "Confirm the PFR-20 evidence move to location repo and the PFR-17 re-hash of scripts/functional_check_b1.sh to the main version."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 4bd4fe215f914350d61b17357245280c42ec0054171cb67d985c80ea691e10e6
+    protocol_sha256_after: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: a6914656
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: 60aa6fbcfdad6ff121cb3bb68ec87a5e54d4be0cd0ee0f1fa7ea402e7a65d7be
