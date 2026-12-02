@@ -2118,3 +2118,9 @@ accession). `scripts/star_confirm.read_summary` now only reads the TSV. Without 
 **Decision**: aggregate subtracts the null replicate with the same bg_rep (same spike barcodes, truth accessions; floor 0) before the >= 3 call; raw count and baseline kept in kb_total_raw / kb_total_in_baseline; report flags baseline >= 3. Done in aggregate because null conditions run last in the array. Old arm not reached anywhere gives verdict undetermined, not keep.
 **Alternatives considered**: pass --baseline-bundle in finish() (null may not exist yet); per-barcode subtraction (total subtraction is enough since the null has the identical background reads).
 **Consequences**: check() requires null kb tables. Tags: spikein, SPIKE-02
+
+## 2026-12-01 Backend factorial: kb vs STARsolo two-pass, with and without host filter (CMP-STAR2P-01)
+**Context**: User asked whether STARsolo two-pass works as an alternative viral quantifier, compared with kb and with evonk's 2.2.0.
+**Decision (user, grill Q1a-Q5a)**: explore comparison only, no package backend (STAR-GATE-01 stands); six arms A1-A6 per library (adds a one-pass STARsolo arm to isolate two-pass); STARsolo `--soloMultiMappers Unique` (STAR 2.7.11b default); common cell set = A1 called cells; descriptive, no arm called right.
+**Alternatives considered**: package `--quantifier starsolo` (parked until results); STAR EM mode next to Unique (parked); each arm's own cell calling (rejected: cell calling would move the comparison).
+**Consequences**: results are explore, not G5 evidence. Tags: CMP-STAR2P-01, CMP-06
