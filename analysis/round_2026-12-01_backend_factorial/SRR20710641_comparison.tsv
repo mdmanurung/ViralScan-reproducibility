@@ -1,0 +1,210 @@
+library	arm	virus	measure	value	status	note
+SRR20710641	A1	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A1	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A1	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A1	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A1	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A1	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A1	Human herpesvirus 6A	molecules	0.3333333333333333	ok	
+SRR20710641	A1	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A1	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A1	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A1	Human herpesvirus 6b	molecules	544.6666666666666	ok	
+SRR20710641	A1	Human herpesvirus 6b	infected_cells	24.0	ok	
+SRR20710641	A1	Human herpesvirus 6b	spearman_vs_A1		ok	
+SRR20710641	A1	Human herpesvirus 6b	n_genes_spearman	70.0	ok	
+SRR20710641	A1	Human immunodeficiency virus 1	molecules	7.0	ok	
+SRR20710641	A1	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A1	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A1	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A1	Human herpesvirus 6A	sibling_share	0.0006116207951070336	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A1_hostcons	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A1_hostcons	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A1_hostcons	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A1_hostcons	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A1_hostcons	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A1_hostcons	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6A	molecules	1.5	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6A	spearman_vs_A1	-0.3333333333333333	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6A	n_genes_spearman	4.0	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6b	molecules	543.5	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6b	infected_cells	24.0	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6b	spearman_vs_A1	0.8628449371244918	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6b	n_genes_spearman	77.0	ok	
+SRR20710641	A1_hostcons	Human immunodeficiency virus 1	molecules	7.0	ok	
+SRR20710641	A1_hostcons	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A1_hostcons	Human immunodeficiency virus 1	spearman_vs_A1	1.0	ok	
+SRR20710641	A1_hostcons	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A1_hostcons	Human herpesvirus 6A	sibling_share	0.0027522935779816515	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A2	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A2	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A2	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A2	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A2	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A2	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A2	Human herpesvirus 6A	molecules	0.3333333333333333	ok	
+SRR20710641	A2	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A2	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A2	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A2	Human herpesvirus 6b	molecules	544.6666666666666	ok	
+SRR20710641	A2	Human herpesvirus 6b	infected_cells	24.0	ok	
+SRR20710641	A2	Human herpesvirus 6b	spearman_vs_A1	1.0	ok	
+SRR20710641	A2	Human herpesvirus 6b	n_genes_spearman	70.0	ok	
+SRR20710641	A2	Human immunodeficiency virus 1	molecules	7.0	ok	
+SRR20710641	A2	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A2	Human immunodeficiency virus 1	spearman_vs_A1	1.0	ok	
+SRR20710641	A2	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A2	Human herpesvirus 6A	sibling_share	0.0006116207951070336	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A3	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A3	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A3	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A3	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A3	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A3	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A3	Human herpesvirus 6A	n_genes_spearman	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6b	molecules	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6b	infected_cells	0.0	ok	
+SRR20710641	A3	Human herpesvirus 6b	spearman_vs_A1		ok	
+SRR20710641	A3	Human herpesvirus 6b	n_genes_spearman	0.0	ok	
+SRR20710641	A3	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A3	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A3	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A3	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A3	Human herpesvirus 6A	sibling_share		ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A4	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A4	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A4	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A4	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A4	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A4	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A4	Human herpesvirus 6A	n_genes_spearman	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6b	molecules	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6b	infected_cells	0.0	ok	
+SRR20710641	A4	Human herpesvirus 6b	spearman_vs_A1		ok	
+SRR20710641	A4	Human herpesvirus 6b	n_genes_spearman	0.0	ok	
+SRR20710641	A4	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A4	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A4	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A4	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A4	Human herpesvirus 6A	sibling_share		ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A5	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A5	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A5	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A5	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A5	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A5	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A5	Human herpesvirus 6A	n_genes_spearman	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6b	molecules	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6b	infected_cells	0.0	ok	
+SRR20710641	A5	Human herpesvirus 6b	spearman_vs_A1		ok	
+SRR20710641	A5	Human herpesvirus 6b	n_genes_spearman	0.0	ok	
+SRR20710641	A5	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A5	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A5	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A5	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A5	Human herpesvirus 6A	sibling_share		ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A3x	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A3x	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A3x	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A3x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A3x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A3x	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A3x	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A3x	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A3x	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A3x	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A3x	Human herpesvirus 6b	molecules	289.0	ok	
+SRR20710641	A3x	Human herpesvirus 6b	infected_cells	22.0	ok	
+SRR20710641	A3x	Human herpesvirus 6b	spearman_vs_A1	0.164119615826702	ok	
+SRR20710641	A3x	Human herpesvirus 6b	n_genes_spearman	70.0	ok	
+SRR20710641	A3x	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A3x	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A3x	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A3x	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A3x	Human herpesvirus 6A	sibling_share	0.0	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A4x	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A4x	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A4x	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A4x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A4x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A4x	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A4x	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A4x	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A4x	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A4x	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A4x	Human herpesvirus 6b	molecules	289.0	ok	
+SRR20710641	A4x	Human herpesvirus 6b	infected_cells	22.0	ok	
+SRR20710641	A4x	Human herpesvirus 6b	spearman_vs_A1	0.164119615826702	ok	
+SRR20710641	A4x	Human herpesvirus 6b	n_genes_spearman	70.0	ok	
+SRR20710641	A4x	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A4x	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A4x	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A4x	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A4x	Human herpesvirus 6A	sibling_share	0.0	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A5x	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A5x	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A5x	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A5x	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A5x	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A5x	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A5x	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A5x	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A5x	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A5x	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A5x	Human herpesvirus 6b	molecules	288.0	ok	
+SRR20710641	A5x	Human herpesvirus 6b	infected_cells	22.0	ok	
+SRR20710641	A5x	Human herpesvirus 6b	spearman_vs_A1	0.164119615826702	ok	
+SRR20710641	A5x	Human herpesvirus 6b	n_genes_spearman	70.0	ok	
+SRR20710641	A5x	Human immunodeficiency virus 1	molecules	0.0	ok	
+SRR20710641	A5x	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A5x	Human immunodeficiency virus 1	spearman_vs_A1		ok	
+SRR20710641	A5x	Human immunodeficiency virus 1	n_genes_spearman	4.0	ok	
+SRR20710641	A5x	Human herpesvirus 6A	sibling_share	0.0	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A3em	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A3em	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A3em	Cercopithecine herpesvirus	molecules	0.0	ok	
+SRR20710641	A3em	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A3em	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A3em	Cercopithecine herpesvirus	n_genes_spearman	0.0	ok	
+SRR20710641	A3em	Human herpesvirus 6A	molecules	0.0	ok	
+SRR20710641	A3em	Human herpesvirus 6A	infected_cells	0.0	ok	
+SRR20710641	A3em	Human herpesvirus 6A	spearman_vs_A1		ok	
+SRR20710641	A3em	Human herpesvirus 6A	n_genes_spearman	1.0	ok	
+SRR20710641	A3em	Human herpesvirus 6b	molecules	1224.00005414	ok	
+SRR20710641	A3em	Human herpesvirus 6b	infected_cells	26.0	ok	
+SRR20710641	A3em	Human herpesvirus 6b	spearman_vs_A1	-0.01854378222012877	ok	
+SRR20710641	A3em	Human herpesvirus 6b	n_genes_spearman	73.0	ok	
+SRR20710641	A3em	Human immunodeficiency virus 1	molecules	3.999996	ok	
+SRR20710641	A3em	Human immunodeficiency virus 1	infected_cells	0.0	ok	
+SRR20710641	A3em	Human immunodeficiency virus 1	spearman_vs_A1	-0.2961744388795462	ok	
+SRR20710641	A3em	Human immunodeficiency virus 1	n_genes_spearman	5.0	ok	
+SRR20710641	A3em	Human herpesvirus 6A	sibling_share	0.0	ok	weaker sibling / (Human herpesvirus 6b + weaker)
+SRR20710641	A6	ALL	barcode_match_rate	1.0	ok	
+SRR20710641	A6	ALL	n_common_cells	5163.0	ok	
+SRR20710641	A6	Cercopithecine herpesvirus	molecules	1.0	ok	
+SRR20710641	A6	Cercopithecine herpesvirus	infected_cells	0.0	ok	
+SRR20710641	A6	Cercopithecine herpesvirus	spearman_vs_A1		ok	
+SRR20710641	A6	Cercopithecine herpesvirus	n_genes_spearman	2.0	ok	
+SRR20710641	A6	Human herpesvirus 6A	molecules	2.916666666666667	ok	
+SRR20710641	A6	Human herpesvirus 6A	infected_cells	1.0	ok	
+SRR20710641	A6	Human herpesvirus 6A	spearman_vs_A1	-0.7745966692414834	ok	
+SRR20710641	A6	Human herpesvirus 6A	n_genes_spearman	4.0	ok	
+SRR20710641	A6	Human herpesvirus 6b	molecules	1791.0833333333335	ok	
+SRR20710641	A6	Human herpesvirus 6b	infected_cells	34.0	ok	
+SRR20710641	A6	Human herpesvirus 6b	spearman_vs_A1	0.461258041836961	ok	
+SRR20710641	A6	Human herpesvirus 6b	n_genes_spearman	86.0	ok	
+SRR20710641	A6	Human immunodeficiency virus 1	molecules	289.0	ok	
+SRR20710641	A6	Human immunodeficiency virus 1	infected_cells	104.0	ok	
+SRR20710641	A6	Human immunodeficiency virus 1	spearman_vs_A1	0.6578947368421054	ok	
+SRR20710641	A6	Human immunodeficiency virus 1	n_genes_spearman	5.0	ok	
+SRR20710641	A6	Human herpesvirus 6A	sibling_share	0.00162578966926793	ok	weaker sibling / (Human herpesvirus 6b + weaker)
