@@ -6,6 +6,21 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `VAL-06` / `VAL-09` (lane P4, `codex/lane-p4-truth-panel-repro`; main rows are frozen in `provenance/PLAN_archive_2026-10.md`, notes carried here, code only, no data):
+  - **2026-11-04 (`codex/lane-p4-truth-panel-repro`, lane P4, code only, no data):** (a) **M8 is closed by removal, not left.** The protocol
+    text under `calibration.freeze_scope` removed the former M8 tier calibration error "because the nominal confidence of a tier is defined
+    nowhere"; tier behaviour is reported by D18 and D19 alone, so no calibration scorer is built (a nominal confidence would be an invented
+    definition). The 2026-10-12 "Left (a)" is superseded. (b) **D21 code done:** new `scripts/v3_burden.py` (`burden_per_10k`: target over the
+    frozen common host-plus-virus gene sum from one layer, per 10,000; empty common set, target outside it, a common gene missing and a zero
+    denominator keep the row with a reason; `burden_concordance`: per-sample signed relative difference over the mean, M9 form, and the median;
+    no threshold). Tests `tests/test_v3_burden_freeze.py`. **Left:** the frozen common gene set itself comes from a real run (`DEF-00`/G3),
+    M7 still needs two-step output on identical input (cluster), and wiring LOD to run calls waits on the tier cutoffs (G3). Row stays `[~]`.
+  - **2026-11-04 (`codex/lane-p4-truth-panel-repro`, lane P4, mechanism only):** `scripts/v3_freeze.py` (`build` / `verify`) writes and checks the
+    freeze record: `GENERATOR_VERSION`, the new `v3_score.SCORER_VERSION` (`viralscan-v3-scorer/1`), the protocol sha256, the six `seeds.*`
+    read from the protocol (a `pending` seed raises, so no freeze exists before G3 freezes `seeds.generation`), the holdout-salt sha256 if
+    given, and a sha256 for every file of a tiny-panel output directory, sealed with a self digest; `build` never overwrites. Tests
+    `tests/test_v3_burden_freeze.py`. No freeze file is committed. **Left (user/G3):** freeze `seeds.generation` and the factor levels, supply
+    the holdout salt digest, pick the tiny-panel generator arguments to freeze, then run `build` and commit the file.
 - [~] `FUNC-NEW-01` (2026-11-26, user: "Test all"): full functional check (every CLI verb, package `bce1abb`) on three more datasets.
   GSE351695 (Zarkoob 2022): SARS-CoV-2 WA1 and influenza A PR8 in EpiAir airway tissue, each with a mock arm (GSM10139033/35, 29/31;
   mock arms test specificity). GSE230239 (Miranda 2023): LCLs with EBV + inherited HHV-6B (GSM7208744) and EBV + HHV-6A (GSM7208745);
