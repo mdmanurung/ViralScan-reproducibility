@@ -6,6 +6,43 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `MS-06` (2026-12-02, `codex/ms-draft-methods`): Methods and Limitations draft with source tags, `manuscript/methods_draft.md`; see WP9 row `MS-06`. protocol.yaml, deviations.yaml and every digest untouched.
+- [x] `G5-EXPLORE-ALLOC-01` (2026-12-02, `codex/g5-explore-allocation`, EXPLORE / development, feeds no G5 choice): eight multimap
+  allocation arms (six methods plus em-cell-af and the hybrid with `--multimap-af-resolution parsimony`) re-ran on the planted EBV
+  SRR12682296 run and its twin (package `6b6ede32`, Slurm 26183595 and 26183651-26183665, MaxRSS 4.6-6.6 GB), scored on planted
+  truth by `scripts/g5_explore/score_allocation.py`. Note and figures: `analysis/round_2026-12-02_g5explore_allocation.md`; ledger
+  rows in `analysis/round_2026-12-02_g5explore_allocation/explore_ledger.tsv`. Host-homology false positives (b) not answerable on
+  this EBV-positive library. The PFR inventory row is a draft only (`PFR_ROW_DRAFT.md`, proposed id PFR-16) for the G3 checklist;
+  protocol.yaml and deviations.yaml untouched.
+- [x] `STAR-CDS-AUDIT-01` (2026-12-01, `codex/star-label-audit`): audit of every recorded claim that rests on STAR gene-level counts
+  after package `STAR-CDS-EXON-01` (PR #277: viral genes without `exon` rows were missing from STAR `GeneFull`). The old cat42d
+  host+virus index lacked 2,461 genes (STAR `geneInfo.tab` 42,260 vs 44,721 lines) on 164 viruses, among them EBV-1 80/96, HHV-6B
+  `AF157706.1` 97/97, HHV-6A 88/88, HSV-1 61/79. Of 22 claim rows: 8 affected, 12 not affected, 2 unclear. Affected: STAR-ACCEPT-01
+  `star_molecules`, P22.6/P22.10 EBV STARsolo, June 2x2 EBV and HSV-1 STARsolo rows (already flagged F-006), covid STARsolo
+  cross-check. Not affected: every spike-in STAR threshold (alignment records on truth contigs), F-028, STAR-GATE-01, flank audits,
+  F-027, Track A anellovirus STAR search, host filters and host cell calling, the HHV-6B 1.9x row. No detection call changed
+  (STAR stays labels only). No claim in `claims/registry.json` cites STAR counts; no hashed file was edited, so nothing was re-pinned.
+  Table and evidence: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+- [ ] `STAR-CDS-RERUN-01` (2026-12-01): rerun on an index or reference built after `STAR-CDS-EXON-01`.
+  The rebuild `data/references/starsolo/cat42d_hostvirus_2.7.11b_exonfix` held temporary files and no `Genome`/`SA` when read; check its manifest first.
+  - Note (2026-12-02): the exon-fixed STAR arms A3x-A5x and A3em of CMP-STAR2P-01 (`analysis/round_2026-12-01_backend_factorial.md`, EBV SRR12682296, HHV-6B, KSHV) already ran on the exon-fixed index; they cover SRR12682296 STARsolo counts but not GSM4796271 or the 2x2 rows below.
+  - [ ] STAR-ACCEPT-01 EBV GSM4796271 `star_confirm` (molecule columns only; Slurm 25860995 rerun on the rebuilt index).
+  - [ ] P22.6 / P22.10 EBV STARsolo (SRR12682296, GSM4796271) on a GRCh38 + EBV GTF with exon rows; replaces `results/matched_barcode_comparison.tsv` `tier_star` rows and `BENCHMARK_COMPARISON.md` P22.6.
+  - [ ] June 2x2 STARsolo rows for EBV and HSV-1 (combined and two_step) on a fixed combined GTF, after `CMP-00`; fold into `CMP-02`. HHV-6B rows need no rerun.
+  - [ ] `CMP-02` and protocol W3/W4: build the STARsolo references from the fixed GTF before any run.
+  - [ ] Any new `--star-confirm` or `build_star_evidence` (DISC-13 route i) run uses the rebuilt index.
+  - Optional: covid x213 STARsolo combined cross-check (job 25140486), low value because read-level checks supersede it; spike-in grid on the rebuilt index only to confirm the sjdb change moves no alignment. Neither is required for any claim.
+- [x] `REPIN-B1-01` (2026-11-26, `codex/repin-b1`): pin moves to package 3.0.0b1 (`3728a969`, PR #256).
+  PACKAGE_BASE_SHA, README, environment.yml follow. Eight inventory rows and three claims re-hashed at the new commit
+  (faq, output_reference, README, build_reference.py, environment.yml, three test files). Repro tests updated for the
+  b1 contract: COLNAMES-01 renames, `super_expressor(..., RunConfig())` (WORKER-SHAPE-01), manifest `options`
+  (CONTRACT-VERSIONS-01), `multimap_diagnostics` uns (CONTRACT-DIAG-01), explicit `--strand unstranded` (STRAND-EXPLICIT-01).
+  Adds `scripts/functional_check_b1.sh`, the per-library driver for `B1-FUNC-01`. The claim-registry row moves in the next commit.
+- [~] `B1-FUNC-01` (2026-11-26): every CLI verb of 3.0.0b1 on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695
+  (Slurm 26137394-6), outputs under `data/runs/round_2026-11-26_b1_functional/<ID>/steps.tsv`. Results pending.
+- [~] `SENS-CAL-01` (package row; result recorded here by user decision 2026-11-02, branch `codex/round-2026-11-02-sens`): iid-substitution arm run on the cat42d index.
+  Measured capture matches `fragment_capture_exact` within about 1 point (best effective length L_eff = 88 for 90 nt reads; capture 1.00 at 0 %, 0.71 at 5 %, 0.25 at 10 %, 0.06 at 15 %);
+  Luebbert's 55 % at 4.4 % is not reproduced (curve gives about 0.76). Clustered substitutions and the frozen WP5 index are not done. `analysis/round_2026-11-02/senscal01_capture.md`.
 - [x] `REF-STRATEGY-MOVE-01` (2026-11-01, user decision; package row `HELPERS-01`): `reference_strategy.py` moves out of the package into
   `scripts/reference_strategy.py` (verbatim except `write_slurm_array` finds the package checkout through `viralscan.__file__`).
   Its tests moved with it (`tests/test_reference_audit.py`, `tests/test_reference_strategy_benchmark.py`,
@@ -29,6 +66,7 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   1,673,118 EBV-aligning reads as the filtered BAM, and none aligns off the EBV contigs (NH<=20 pool 0; 378 reads NH 21-69, all on EBV).
   EBV host-homologous loss is not estimable with this index (no host-competing EBV reads). Submitted: HH rows 1-15 (HHV-6B only,
   25874010) and the default pool rows 1-30 (25874011, root `disc12_hostloss_default_2026-10-24`).
+  - **2026-11-02 result collected** (`analysis/round_2026-11-02/host05_starsolo_sensitivity.md`): default pool, D03 (SRR29320037) only: 0 of 1,329 fragments/molecules removed per STAR param set (pinned and star-default; exact one-sided 95% upper 0.225%); R01_SOC4 rows in-house, excluded from public results (user 2026-11-02), raw records kept; `outside_truth` HHV-6B 0 of 99 (8 of 15 rows; rows 8, 10-15 n/a, pool 22-31 reads; upper 3.7%); EBV pool empty. Lower bound. `host_filter.py` differs from the run's `720b466` only by an import rename at pin `de55424`.
 - **2026-10-23:** spike-in grid done, flank index retired (F-028). STAR-GATE-01 decided (labels only). DISC-12 frozen (#103) and running.
   rc1: release fixed (#114, #113), tag to be moved to a CI-green main commit (Q23a).
 - [~] `DISC` Kraken2 cell-resolved taxonomic discovery: plan approved 2026-10-21 (all nine §16 decisions).
@@ -84,10 +122,12 @@ package repo at that commit. Section classification: package `audit/main-0/triag
   chemistry (no on-list, `--soloCBwhitelist None`, zero reads mapped) crash STAR in Solo; `star_run.run_star` retried with a
   12-nt dummy whitelist, logged the fallback, left `star139_fallback.txt` and the pruned BAM, and wrote the header-only
   per-virus table (`analysis/star_confirm_acceptance/fallback139.py`).
+  - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun (scope: the `star_molecules` figures 941,111 and 724,380 only; the primary-read counts, the 2,343-contig record parity, the R01 zero-viral path and the 139 fallback are alignment-level and stand). Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 - [x] STAR-GATE-01 (decided 2026-10-23, user Q21a): **STAR stays labels only** — `star_*` columns never change `detected` or
   tiers. Evidence: STAR detects at <=3 spiked UMIs in both backgrounds (F-028), but host competition was not measurable
   (fates read from the pruned VIRUS|-only BAM). Revisit only after a rerun that extracts STAR fates before pruning
   (follow-up `STAR-FATE-01`).
+  - 2026-12-01: audit `analysis/audits/2026-12-01_star_cds_exon_impact.md` finds this gate not affected by the STAR CDS-only exon gap: the STAR detection threshold counts alignment records on truth contigs, not gene-level counts.
 - [ ] `STAR-FATE-01`: extract per-spike STAR fates before `prune_to_viral` (or keep the full BAM in the spike-in runner) so
   `fate_host` measures host competition; prerequisite for any future STAR tiering/gating.
   - 2026-10-23: SPIKE-01 is done (F-028): STAR arm threshold <=3 spiked UMIs in both backgrounds, 0-8 non-spike STAR reads in nulls. The decision is now the user's. `fate_host` is not a measure of host competition (pruned BAM); see F-028.
@@ -2486,6 +2526,7 @@ https://claude.ai/artifact/QXWXwBk3BiJNSBnioYiUKH (2026-09-29).
   masking → GTF emitter → index with a recorded D-list. The prototype is
   `viral_panel_max_2026-09-28/01–04`.
   Software side done under `AUD-15` (2026-10-11/12): source adapters, `_prepare_viral_fasta` masking gate, `_emit_viral_gtf` emitter, `_finish_reference_build` index boundary with `genome_dlist_applied` in the manifest. Left: governance re-pin and a real (non-mock) index build.
+  - 2026-11-09: the full-panel G4 rebuild (job 25979186) ran: sequences byte-identical, annotation outputs (`combined.gtf`, `cdna.fa`, `panel.t2g`) not. Row stays `[~]`; details and options under `REF-04`. User decision 2026-11-09: G4 = sequence rebuild plus annotation hash (see `REF-04`).
 - [~] `MECH-F` — the corrected-BUS boundary, index-aware denominators, and one
   - 2026-10-04 (1203250): **off-list drops are now counted.** The count audit gains:
     - `barcode_correction`;
@@ -2796,6 +2837,10 @@ Implementation rows:
     lock is `environment.explicit.txt` (see REL-03). `tests/test_snakefile_dag.py`
     passes 13/13 (incl. the 9 integration-marked dry-runs) with that env's
     snakemake 9.23.1. The CI-runner result of `snakemake9-dryrun` stays the user's.
+- [x] `CMP-STAR2P-01` (2026-12-01, `codex/backend-factorial`, explore; user request and grill answers Q1a-Q5a 2026-12-01): factorial comparison of viral quantification on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695. Arms: A1 kb without host filter (existing b1 runs; headline = hybrid default rerun `posthoc_rerun_multimap_hybrid_ec7c2c6`, host-conservative kept as a layer row), A2 kb with `--host-filter starsolo`, A3 STARsolo two-pass (`--twopassMode Basic`) on raw reads, A4 STARsolo two-pass on A2's host-filtered reads, A5 STARsolo one-pass on raw reads, A6 evonk's ViralScan 2.2.0 (runs `CMP-06` on these libraries). STARsolo: host+virus index from GRCh38-2024-A + cat42d viral, GeneFull, `--soloMultiMappers Unique`, strand inherited from the kb runs (inferred: SRR12682296 forward, SRR20710641 reverse, GSM5725695 forward; fixed 2026-12-01 before the STAR arms started, the first submission said unstranded). Measures on the A1 called cells: per-virus molecules, infected cells, EBV-2 / HHV-6A sibling share, per-gene Spearman. Descriptive only, no arm called right; STAR stays labels-only in the package (STAR-GATE-01). Package pin af8cb98 (`data/pinned_snapshots/vs_pinned/af8cb98`). Outputs `data/runs/round_2026-12-01_backend_factorial/`, note `analysis/round_2026-12-01_backend_factorial.md`. Parked: package `--quantifier starsolo` (Q1b), STAR `EM` mode (Q3b). A6 (2026-12-01, `scripts/backend_factorial/v220_arm.sbatch`, 2.2.0 unmodified, viral-only `viral_panel.gtf`, highmem 384G/48h): jobs SRR12682296 26182001, SRR20710641 26182002, GSM5725695 26182003; outputs `<ID>/A6_v220/`; 8-column `panel.t2g` accepted as is (no adapter); needs a `conda` binary on PATH for `snakemake --use-conda` (linked from the cite-r env, recorded in provenance.json). Partial result 2026-12-01 (A1-A5x, A6 pending): note `analysis/round_2026-12-01_backend_factorial.md`, figures and tables beside it. Exon-fixed STAR arms A3x-A5x (jobs 26183486-94) replace A3-A5. STAR Unique counts 9-53 % of kb's viral molecules (it drops multimapping reads) but similar infected cells; EBV-2 share 0.2-0.3 % (STAR Unique) against 4.2 % (kb hybrid) and 16.0 % (kb host-conservative); host filter and two-pass change little. All arms done (KSHV A6: 83,808 molecules, 2,747 cells). Results 2026-12-01 with A3em and A6: STAR EM recovers kb-scale counts (EBV 739,420 molecules, 2,309 cells; EBV-2 share 1.9 %), so most of the STAR/kb gap was `Unique`; 2.2.0 EBV-2 share 16.5 %. A3em (2026-12-01, user request "can we also add starsolo em?", previously parked as Q3b): A3x plus `--soloMultiMappers Unique EM` on the exon-fixed index; the comparer reads `UniqueAndMult-EM.mtx`. STAR has no parsimony UMI resolution; UMI collapsing stays the 1MM_All default. Jobs 26184122-4, frozen scripts in `scripts_snapshot_a3em/`.
+  - STARsolo arms submitted 2026-12-01 (`scripts/backend_factorial/star_arm.py`): smoke 26181908 passed (`--twopassMode Basic` works with `CB_UMI_Simple`); index 26181901; A3 26181921/24/27, A4 26181923/26/29, A5 26181922/25/28 (SRR12682296/SRR20710641/GSM5725695). Strand run as `unstranded`, but the kb runs auto-inferred forward/reverse/forward (`run_manifest.json` strand_inference): the row text "unset" is wrong; strand needs a user decision.
+  2026-12-01 finding (user decision same day: rebuild): viral_panel.gtf gives EBV-1 NC_007605.1 exon lines for only 16 of 96 genes (rest CDS-only); STAR builds genes from exons, so STARsolo GeneFull has 16 EBV-1 features vs 82 in kb and reports EBV-2 at 80 % of EBV molecules on SRR12682296 (A3 80.0 %, A5 80.2 %; kb A1 4.2 %, A2 4.0 %; fig `data/runs/round_2026-12-01_backend_factorial/SRR12682296/compare_partial/fig_sibling_split.png`). Current STAR arms are kept as "raw GTF" rows; A3-A5 rerun on an index rebuilt from a CDS->exon GTF (package PLAN STAR-CDS-EXON-01).
+  2026-12-01 disk incident: /exports/archive/hg-funcgenom-research reached 100 % (71T, 0 free). Failed for no-space: STAR index 26181901, A2 EBV 26181879, 2.2.0 A6 26182001-26182003 (all resubmitted fresh: index 26182773, A2 26182774, A6 26182784-26182786). Group-1 cleanup (user-approved) deleted 399 raw output.bus / output.unfiltered.bus files that had output.resolved.sorted.bus beside them (not Track A, not arm P, not references) plus the failed run dirs: 1198 GB, every path in data/runs/CLEANUP_2026-12-01_group1.log. Nothing deleted is needed by rerun-multimap (reads the resolved BUS) or evidence (replays FASTQ); no completed run needs a rerun.
 - [ ] `CMP-06` (WP6B) — same-input comparison with evonk's original
   ViralScan 2.2.0 on the **same latest reference** as v3, so only the
   implementation differs (user request 2026-09-30).
@@ -3456,6 +3501,44 @@ about 8 cluster hours per full GRCh38 build.
     `content_sha256` and every per-file digest, else 1 with one `field: a != b` line per difference. The
     binary `.idx` is not claimed. Test: `tests/test_compare_reference_reproducibility.py`. **Left (cluster
     task):** rebuild the real frozen-input panel twice and save the comparison as the audit.
+  - 2026-11-08 (diagnosis, no resubmission): G4 rebuild job 25954275 (`codex/g4-cat42d-rebuild`, package pin `d01043c`) FAILED after 1 min at
+    `_list_ensembl_files` (`Connection refused`, log `data/references/panel_builds/viral_ref_cat42d/g4_rebuild_25954275.log`). Cause: at the
+    pin, `fetch_host_cdna` lists the Ensembl cDNA and GTF directories over the network before it looks in the cache, so the closed-port proxy
+    of commit 8e821a4 cannot work with that code. Second gap: the pin's cache path is `~/.cache/viralscan/ensembl/human/<file>`, but the
+    cached files sit under `human/release-116/`, so even with network the pin would re-download both host files. The cached files are
+    byte-identical to the frozen build's `build/host/*.gz` (sha256 `ed992f0e...` GTF, `683eb193...` cDNA). Options (user): (a) copy or
+    hard-link the two release-116 files into `~/.cache/viralscan/ensembl/human/` and drop the proxy block, then check `build/host/*.gz`
+    hashes against the frozen build after the run (the listing fetches names only, the bytes come from the cache); (b) patch the pin's
+    worktree so `fetch_host_cdna` skips the listing on a cache hit (a code change to the frozen recipe, so it must be recorded in `env.txt`).
+    Note the frozen `build.sbatch` ran with network on, so (a) matches the original build. Nothing was resubmitted.
+  - 2026-11-08/09 G4 attempt 2 (job 25979186, COMPLETED 3 h 26 min, option a; guard and `HOST_INPUTS_IDENTICAL` passed; output
+    `viral_ref_cat42d/rebuild_g4_2026-11-08/`): **not byte-identical, G4 not passed.** Identical: `combined.fa`, `viral.fa`,
+    `lowcomplexity_mask.tsv`, `catalogued_not_indexed.tsv`, `host/host_cdna.gtf`, and both host input `.gz` files. Different:
+    `combined.gtf`, `cdna.fa`, `panel.t2g` (and `panel.idx`, never claimed). Same 2,343 sequences and names, so the difference is annotation:
+    the rebuild has 58 `ViralScan` modelled-CDS exon rows against 47 in the frozen build, and 8 more cDNA records (471,952 against 471,944);
+    e.g. M12737.1 (HPV8) is one `whole_genome` gene in the frozen build and a modelled `E6` in the rebuild; the rebuild also keeps GTF comment
+    lines (`###`, `#!genome-build-accession`) that the frozen file lacks. This fits the rebuild reading the current 323-file GTF corpus
+    (`pin-d01043c/src/viralscan/data/*.gtf`) while the frozen build read earlier versions of some files; not yet shown by file hash. The recipe also
+    did not write `viral_panel.gtf` or `viral.fa.fai`, which the frozen directory holds (extra steps outside this script, unidentified).
+    Next (user decision): (1) find the frozen GTF inputs (git history of `src/viralscan/data/*.gtf` or the frozen build's own input copy) and
+    rerun with those, or (2) accept that cat42d's annotation is defined by the frozen files and amend G4 from byte-rebuild to
+    sequence-rebuild plus annotation hash check. Nothing resubmitted.
+  - 2026-11-09 cause (read-only audit, agent report `scratchpad/g4_gtf_inputs_report.md`; two facts re-checked by hand): the frozen build.log says
+    `Found 324 bundled GTFs` (the rebuild read 323; NC_002076.2 appears twice in the frozen file), and `grep -v '^ENST'` of the frozen
+    `combined.gtf` has sha256 `d80b1fdb...`, equal to `viral_panel.gtf` (a manual DSR-01 extraction of 2026-10-06; the d01043c builder has no such step).
+    116 accessions differ, all in GTF files dated 2026-10-05 or 2026-10-10: 91 differ only in gene-row transcript_id (frozen `NC_001925_BUNYAMW_`,
+    rebuild `BUNYAMW_`), 20 have frozen exon-only NCBI rows against July RefSeq gene/CDS rows plus comment lines in the rebuild, 3 are the HAV, HTLV-2
+    and astrovirus edits, 2 add modelled CDS (M12737.1, NC_039089.1; +11 rows). The 126 files dated 2026-09-28 agree. The local GTFs were untracked
+    in git from 2026-07-21, so **git cannot supply the frozen inputs**; they survive only inside the frozen `combined.gtf`. Option (1) is therefore
+    closed for about 111 files; option (2) (G4 = sequence rebuild plus annotation hash check against the frozen GTF) is the only route.
+    Not checked: the 8 extra cDNA records. `viral.fa.fai` has no known producer (mtime 2026-10-13).
+  - 2026-11-09 user decision (grilling Q4): G4 is redefined as sequence rebuild plus annotation hash check against the frozen build. Pass
+    means `combined.fa` and `viral.fa` rebuild byte-identical (attempt 2: they did) and the frozen annotation files keep these sha256
+    values in `viral_ref_cat42d/build/`: `combined.gtf` fa4c9c3b8551d04815d9734160255ab365c5a1dc0f6cbcbab6d39a878ec06c06,
+    `cdna.fa` d5c38d81a63422fed6d7c1d7162638100d75638de72d8f7bf92a5c56533e6462, `panel.t2g`
+    2818d2ed19f3258d75a6a5a40891149252b967263d8ba50c3c58f78078b5e91c. Annotation is not rebuilt; the rebuild's different annotation
+    (116 accessions, GTF files dated 2026-10-05 and 2026-10-10) is recorded, not adopted. Effect: attempt 2 meets the sequence half; the
+    hash half is a file check, not yet run as a gate. The protocol text amendment (G3/G4 definition) still needs the usual review.
 - [ ] `REF-05` — replace vague source-data licence text with reviewed terms for
   every redistributed or fetched reference source.
 - [!] `REF-11` — publish the viral annotation panel archive and register its
@@ -3760,6 +3843,7 @@ about 8 cluster hours per full GRCh38 build.
     duplicated `NC_002076.2`; the malformed astrovirus feature column; and the
     2,520/2,692 gene IDs (93.6 %) with no `exon` record, which STARsolo
     comparators cannot count at all.
+    - 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. This row already named the mechanism for the June references; the 2026-12-01 audit extends it to every `viralscan star-index` host+virus index built before the package fix (164 viruses, 2,461 genes in cat42d).
 
 `G4` passes when panel contents reproduce byte-for-byte, manifests validate,
 duplicates are absent, GRCh38 competition is operational, and holdout host-
@@ -3801,6 +3885,22 @@ homology negatives cannot become probable/strong calls.
 - [ ] `HOST-05` — **open.** The sensitivity cost of the v3 STARsolo path is still
   unmeasured. It blocks `MS-02`/`CMP-01`–`CMP-03` and the preregistered
   `D15`/`D16` endpoints; no number should be quoted for it until then.
+  - 2026-11-02, moved from package PLAN (package row text at the move, verbatim in the quote; the package-code sub-rows `HOST-05a`/`b`/`d` are done there):
+    > - [ ] `HOST-05` — **open.** The sensitivity cost of the v3 STARsolo path is still
+    >   unmeasured. It blocks `MS-02`/`CMP-01`–`CMP-03` and the preregistered
+    >   `D15`/`D16` endpoints; no number should be quoted for it until then.
+    >   - [x] `HOST-05a` (2026-10-27, `codex/host-loss`): `viralscan host-loss --run-dir SAMPLE --truth TSV [--viral-label]
+    >     [--mixed-manifest] [-o]` exposes `host_filter.lost_truth_counts` on a run's `host_filtered/fragment_lineage.tsv.gz`,
+    >     writing `posthoc/host_loss/host_loss.json` with `lower_bound: true` and `not_estimable` when truth reads are missing
+    >     from the lineage. Tests `tests/test_host_loss.py` (2).
+    >   - [x] `HOST-05b` (2026-10-27): `tests/integration/test_host_filter_star.py` parametrised over `STAR_FILTER_PARAM_SETS`
+    >     (`pinned`, `star-default`); the spiked viral read survives both (D15 loss 0, nothing unseen). Runs in CI once STAR-05
+    >     lands.
+    >   - [x] `HOST-05d` (2026-10-27): docs state the loss as a lower bound (`output_reference.md`, `cli_reference.md`).
+    >   - Still open (needs real-data compute): `hosthomolog.sbatch` on the Track A libraries (DISC-12-HH), phase-6 EBV
+    >     acceptance, CMP-01..03. HOST-05 itself stays `[ ]`.
+  - **2026-11-02 (HOST-05, `codex/round-2026-11-02-host05`): Part A (DISC-12-HH, above), D03 only, gives 0 lost of 1,329 default (upper 0.225%) and 0 of 99 host-homologous fragments (upper 2.98%) (lower bound; R01_SOC4 in-house, excluded). Part B end-to-end `none` vs `pinned` vs `star-default` on EBV SRR12682296 (plant reuse) plus HHV-6B unplanted: Slurm 25949123 (25941194 failed on removed CLI flags), pending; collect with `scripts/host05_collect.py`. HOST-05 stays open.**
+  - 2026-11-04 (Part B state, `sacct`): 25941194_0-7 FAILED (removed `-s1/-s2` CLI). 25949123_0 (ebv_planted_none) FAILED after 7 min (emptyDrops needs host columns; a virus-only index cannot call cells); 25949123_1-2 (ebv_planted pinned, star-default) COMPLETED (35 and 27 min); 25949123_3-7 PENDING (Priority; 3 and 6 will fail like 0 and are replaced by the combined-index arms). No-filter arms on the combined index: 25949506_8-10 PENDING (Priority). `scripts/host05_collect.py` not run; no `host05/r2/summary/`, so no Part B D15/D16 number exists. The planted-run `viral_summary.tsv` of tasks 1-2 is recorded in `analysis/round_2026-11-02/host05_starsolo_sensitivity.md` without scoring. HOST-05 stays open.
 
 ## WP4D — Gene-programme inference, layer 2 (new 2026-09-26)
 
@@ -4079,6 +4179,12 @@ orthogonally confirmed positive sample (`REF-10`) every anellovirus result stays
   10x v3 geometry into a checksum-pinned healthy-PBMC background (`VAL-04`),
   probit fit per the `SCI-03` method; the unplanted background must yield no
   reported call. A minimal `VAL-01` slice; closes `SENS-06` for this family.
+  - 2026-11-02 (`codex/round-2026-11-02-sens`, package de55424, exploratory, n = 1 library): **measured, gate not met, row stays open and becomes `[~]`.**
+    Plant design, seeds, job IDs and per-genus table: `analysis/round_2026-11-02/andet08_genus_lod95.md`. Background = CAL-08 10k PBMC 3' (not VAL-04 H01, which is a holdout),
+    12 M pairs; held-out genomes < 95 % identity to the panel (Modha TPA + NCBI), up to 15 per genus. Pooled probit LOD95 (planted molecules per 5-cell condition): Alpha 9.9
+    (BCa 5.4-19.5), Beta 20.7, Samek 46, Mem 43 (bracket 20-50 each; no BCa), Gamma 694 (some genomes never detected), Gyro and the genus-less bucket not reached at 3000, Hetor has no held-out genome below 95 %.
+    **Gate fails:** the unplanted background reports one Gammatorquevirus molecule in one cell (real anellovirus is plausible), so "no reported call" is not met. Pre-freeze note for the protocol inventory:
+    outcome-generating runs on CAL-08 `10k_PBMC_3p_nextgem_Chromium_X` (anellovirus counts); the user adds the inventory line.
 - [ ] `ANDET-09` — STARsolo anellovirus alignment branch that does not depend on
   kallisto (grill 2026-10-03). The plan this replaces assumed bulk and rustar.
   The user chose scRNA inside v3, STAR/STARsolo, and default-on.
@@ -4268,6 +4374,11 @@ anelloviruses, so ~99 other species.
 - [ ] `CAT-08` — build with native `viralscan build-ref` and measure leave-one-out
   confusability per family: where reads from non-indexed isolates land. Also the
   valid `HPV-11` test.
+  - 2026-11-02 (round_2026-11-02): jobs 25941238 (leave-fold-out, all families) and 25941241 (native build-ref HPV-11 hold-out) submitted at package pin de55424; leave-fold-out done (31.4 % of 388,740 held-out reads map; no cross-family landing beyond 18 reads), native HPV-11 build failed on the package exact-duplicate gate for Ensembl 116 host cDNA; see `analysis/round_2026-11-02/cat08_confusability.md`. Row stays open.
+  - 2026-11-04: second HPV-11 attempt on `3d19cca` (package PR #179 keeps duplicate host records) = job 25949219: TIMEOUT at the 8 h limit (started 14:17, `kb ref` began 20:16:55, was still splitting the genome at 22:17:52); no index. Rerun with a 16 h limit = job 25952512 (96G, dir `hpv11_native_3d19cca_3d19cca_r2/`), PENDING (Priority). Row stays open until it lands; the HPV-11 result is pending.
+  - 2026-11-04 (later): 25952512 built the index (12 h) and failed only in the landing step (kallisto 0.52 truncated
+    pseudobam); the landing step reran from `kallisto bus` (25958011): 38 of 262 HPV-11 reads map, all to alpha-HPV genes
+    (HPV6b E1/E2/L1/E7/E4/L2, E1 of HPV13/44/74), none to host. Details: `analysis/round_2026-11-02/cat08_confusability.md`.
 
 ### WP4H expansion — breadth and measured diversity (new 2026-09-27)
 
@@ -4743,6 +4854,8 @@ Six failure modes it surfaces are not in any row above and are added here.
   `--distinguish`** (custom workflow, zero-indexed numeric target names) before
   committing to any per-virus genome cap. k is hard-capped at 31, so genomes
   differing by ~30–70 nt share k-mers in conserved regions.
+  - **Re-measured 2026-11-02** (pin de55424, kb kallisto 0.52.0): shipped WP5 index and three earlier ones all give max EC size 9,921, 0 discarded, no regression (`analysis/round_2026-11-02/cat40_index_inspect.md`).
+  - `CAT-40` accepted by user 2026-11-02: max EC 9,921, 0 discarded, unchanged across 4 builds; CAT-08 confusability is the follow-up test. (The repro PLAN has no standalone CAT-40 checkbox row; the package tracker row is the one to flip.)
   - **Software done 2026-10-12:** the build-time record and regression gate are `CAT-40`'s
     (`reference_gates inspect`, `--ec-baseline`). **Ambiguity, most conservative reading:**
     `kb count` has no `--multimapping` (or `--em`) flag; its flag is `--mm`. ViralScan already
@@ -5637,9 +5750,12 @@ elapsed time: 2-4 weeks, dominated by downloads, queues, and comparator setup.
 
 ### WP6A — Public v3 reruns
 
-- [ ] `RUN-01` — HHV-6B `SRR20710641` under measured 10x v3 geometry.
+- [ ] `RUN-01` — HHV-6B `SRR20710641` under measured 10xv2 geometry (5′, reverse strand, R1 150 nt untrimmed).
+  - 2026-11-02: user decision 2026-11-02: measured chemistry wins; R1 stays untrimmed. Measured in `data/runs/work/dsr_round1/chem/SRR20710641.json`: 10xv2 (88.2% on the bundled 10xv2 on-list; 9.7% 10xv3), 5p end, strand pilot `reverse` (45.5% vs 5.8% forward), R1 length 150, UMI 10. The earlier "10x v3" label was wrong.
 - [ ] `RUN-02` — EBV `SRR12682296` under measured 10x v2 geometry.
-- [ ] `RUN-03` — HSV-1 `SRR8315713` under measured Drop-seq geometry.
+- [x] `RUN-03` — HSV-1 `SRR8315713` under measured Drop-seq geometry.
+  - 2026-11-02 (`codex/round-2026-11-02-hsv1`): four arms submitted on package de55424, jobs 25941198-25941201; see `analysis/round_2026-11-02/hsv1_SRR8315713.md`. Results pending; row stays open.
+  - 2026-11-04: arms: the first try (25941198-25941200) FAILED on `--tchem auto` (Drop-seq has no kb technology); rerun with `--tchem off` (25941698-25941700, dirs `_r2`) COMPLETED. Molecule totals equal round 2 (`e7c1b08`) in every arm: HSV-1 32,014 (off), 32,023 (artefact), 34,562 (twostep), in 737 / 773 / 850 called-infected cells; HHV-2 53.8 / 53.8 / 59.3 molecules. SCAUTOQC-01 gate PASS on a4ca989 (25949687; see `SCAUTOQC-01-RUN`). DSR-02 on the 7 off-target calls: array 25949505_0-6 COMPLETED (the first array 25949114 FAILED on a spool path). HHV-2 152 virus-best / 0 host-best / 16 unaligned in all three arms, `sibling_or_host_ambiguity` 0.67 (not separable from the HSV-1 target); Cercopithecine herpesvirus 4 virus-best, hotspot flags; HPV29 (twostep) 1 virus-best / 4 host-best, `host_homology` 0.80. Closed 2026-11-04: all four arms, the SCAUTOQC gate and the DSR-02 verdicts are in `analysis/round_2026-11-02/hsv1_SRR8315713.md`; expected-virus recovery stays contextual evidence.
 - [ ] `RUN-04` — KSHV latent/lytic series `GSE190558`.
   - 2026-11-02: rerun on `de55424`, full arm set, submitted (see `PROG-16`). Round 2 on e7c1b08 had finished all 12 cells (explore ledger).
   - 2026-11-03: combined_off_r2 programmes 61 / 45 / 59 % productive (GSM5725696-98). States by load incl. non-called barcodes (`scripts/kshv_programmes_by_load.py`): heavy barcodes 97-99 % productive or mixed, latent library has 0 barcodes >= 500 and 1 productive in 1,253 cells at 15-100 molecules; productive/mixed split is load-driven. Held-out test still open (PROG-16).
@@ -5662,6 +5778,7 @@ virus recovery is contextual evidence, not ground truth.
 - [ ] `CMP-01` — ViralScan combined and exact-fragment STAR two-step; keep
   kallisto two-step excluded unless exact fragment lineage becomes available.
 - [ ] `CMP-02` — STARsolo combined and STAR host-filter/two-step.
+  - 2026-12-01 (STAR-CDS-RERUN-01): build every STARsolo and STAR host+virus reference for this row from a GTF with an `exon` row for each CDS-only gene (package STAR-CDS-EXON-01); the 2x2 STARsolo rows for EBV and HSV-1 and the P22 EBV STARsolo run are superseded pending that rerun.
 - [ ] `CMP-03` — traditional host-genome subtraction followed by viral alignment,
   with and without CB/UMI retention.
 - [ ] `CMP-04` — Venus in an isolated version/digest-pinned environment with no
@@ -5828,20 +5945,34 @@ behind the package-completion plan unless the user releases a row.
     scripts call the driver. Tests `tests/test_dsr02_validate_call.py` (SAM text, no binaries).
   - Decision: the `telomeric` label (>= 50 % of bases in TTAGGG/CCCTAA hexamers, >= 2 hexamers) is an
     annotation only, PROVISIONAL, and gates no verdict; the user owns any threshold that does.
+  - 2026-11-02 (`codex/grch38-ref`, user decision): the GRCh38 host FASTA is now in the repro, so read validation no longer
+    depends on the collaborator folder: `data/references/grch38/refdata-gex-GRCh38-2024-A/genome.fa` (+ `.fai`), sha256
+    `fb7421217e7058120cd60a5277445198e8deef2dff1edc46cd1e98b31fe64cbb`, equal to the source. Manifest:
+    `data/metadata/host_reference_grch38/MANIFEST.tsv`. `slurm_dsr02_evidence{,_array}.sh` default `HOST_FA` to it
+    (`VIRALSCAN_REPRO_ROOT` overrides the root, `HOST_FA` overrides the file; they no longer need `VIRALSCAN_COLLAB_ROOT`).
   - **Left:** run it on a real evidence directory (needs samtools + minimap2 output; first use is the
     `DSR-13` evidence regeneration on a pinned commit). `dsr02_verdicts.py` does not read the per-read table yet.
-- [ ] `DSR-03` — HPV16 GSE189670 rerun on the target commit; read-validate
+- [~] `DSR-03` — HPV16 GSE189670 rerun on the target commit; read-validate
   HPV118 / HPV29, which appear in both the infected and parental raft.
+  - 2026-11-02: runs submitted on `de55424` (3 arms x 2 rafts, jobs 25941178-25941183), not yet started; read validation not run (needs the GRCh38 FASTA path). `analysis/round_2026-11-02/hpv16_gse189670.md`.
+  - 2026-11-03: all 6 arms COMPLETED; HPV16 7,673 molecules in 1,950 cells (infected raft), 8 molecules and 0 cells (parental), molecules identical to rounds 1 and 2. DSR-02 (array 25949109): HPV29, HPV118 and the twostep HPV77 (F-028, still unflagged in `viral_summary.tsv`) are host chr1 reads. Open: Cercopithecine herpesvirus rows 6-7.
+  - 2026-11-04: DSR-02 rows 6-7 COMPLETED and filled in the md (twostep Cercopithecine herpesvirus: SRR19537341 virus-best/host-best/tie/unaligned 1/7/0/5 with `host_homology` flagged 1.0; SRR19537339 0/1/1/4, flags not assessed). Open: HPV16 target-call read validation, job 25950550 (PENDING, Priority; `evidence/combined_off__hpv16/` absent). Row stays `[~]` until it runs.
 - [ ] `DSR-04` — COVID x213/x216 rerun: cat42d, `--strand reverse`, read
   filter off / artefact, emptydrops.
+  - 2026-11-02: not run in the 2026-11-02 public round (in-house data; user decision 2026-11-02); jobs 25941184-25941189 CANCELLED by the user (2026-11-02 18:36), never ran.
 - [x] `DSR-05` — HHV-6A residual in SRR20710641: read validation (job
   25701668, 10 HHV-6A-only + 45 shared 6A/6B records, 95 reads). Result
   F-026: the residual is HHV-6B (EM bleed + single strain SNPs), no
   read-level HHV-6A. F-025 (HHV-6B in EBV = telomere repeats) came from the
   same method.
-- [ ] `DSR-06` — GSE164690 HNSCC one-lane pilot, HN18 CD45− vs HN01.
-- [ ] `DSR-07` — E-MTAB-13687 tonsil atlas negative-control subset, samples
+- [~] `DSR-06` — GSE164690 HNSCC one-lane pilot, HN18 CD45− vs HN01.
+  - 2026-11-02 (`codex/round-2026-11-02-dsr0607`): rerun on package pin `de55424`, standard arm set (combined_off, combined_artefact, twostep), cat42d, emptydrops, frozen round-1 chem JSON (`-x 10xv2 --strand forward`). Jobs 25941204-25941209 submitted; results and DSR-02 read validation pending. Record: `analysis/round_2026-11-02/hnscc_gse164690.md`. Earlier rounds 1-2 (`e7c1b08`) already ran all arms for both libraries.
+  - 2026-11-03: accept check met: HPV16 only in HN18 (562-587 molecules, 13-16 % of called cells), absent from HN01. DSR-02 rows 0-3 (HN18): HPV29 mostly host, Samektorquevirus inconclusive at 3 molecules. Open: HN01 HPV29 rows 4-6.
+  - 2026-11-04: DSR-02 rows 4-6 (HN01 HPV29, job 25949116_4-6) COMPLETED: virus-best/host-best/tie/unaligned off 2/3/0/1, artefact 1/4/0/1, twostep 1/2/0/1; `host_homology` flagged in all three. Nothing pending for this row; the full-run decision stays with the user.
+- [~] `DSR-07` — E-MTAB-13687 tonsil atlas negative-control subset, samples
   chosen from metadata before any viral output.
+  - 2026-11-02 (`codex/round-2026-11-02-dsr0607`): rerun on `de55424`, ERR13027010 and ERR13027027 x 3 arms (`-x 10xv3 --strand forward`), jobs 25941210-25941215. ERR13027122 recorded n/a (HTO/ADT, strand pilot 0.1/0.0/0.2 %). ERR13027027 `combined_artefact` needs about 11 h. Results and DSR-02 pending. Record: `analysis/round_2026-11-02/tonsil_emtab13687.md`.
+  - 2026-11-04: 11 of 12 arm jobs COMPLETED. Job 25941215 (ERR13027027 twostep) FAILED (STAR illegal instruction on `res-hpc-mem02`); retry 25949107 (`--exclude=res-hpc-mem02`, dir `twostep_retry1`) COMPLETED in 4 h 19 min: HSV-1 29 molecules in 7 of 12,455 called cells, other rows 1 molecule each. DSR-02 on the combined-arm HSV-1 call: 25949116_7 (combined_off) COMPLETED, virus-best/host-best/tie/unaligned 29/1/0/0 with no flag raised; 25949116_8 (combined_artefact) PENDING. The twostep_retry1 HSV-1 call has no DSR-02 job. Open: row 8 verdict; DSR-02 for the twostep_retry1 call.
 - [x] `DSR-08` — record the git commit next to `viralscan_version` in
   `run_manifest.json` / `reference_provenance.json`.
   - 2026-10-10 (wave 4): `run_manifest.json` already stamped `software_identity()`
@@ -6008,6 +6139,15 @@ behind the package-completion plan unless the user releases a row.
   HPV77 evidence, any F-025 evidence) on a pinned commit with this fix; verdicts in
   `dsr02_verdicts.py` outputs made before 2026-10-07 are suspect for low-abundance calls.
   Primary runs and `viral_summary.tsv` are unaffected.
+- [~] `DSR-18` — read-level viewer prototypes (2026-11-03/04; feed package `EVID-02`, `EVID-04`, `EVID-05`).
+  Four scripts written while checking the HPV16, HSV-1, EBV and HHV-6B calls: `scripts/make_igv_loci.py` (igv.js
+  locus and read-browser pages), `scripts/plot_genome_coverage.py` (one-genome coverage plus gene track from an
+  evidence BAM), `scripts/plot_read_pileup.py` (IGV-style read pileup with RefSeq gene names),
+  `scripts/splice_realign_viral_reads.py` (splice-aware realignment of viral reads). Outputs, not in git:
+  `data/runs/round_2026-11-02/_igv_browser_2026-11-03/`, `_igv_browser_splice_2026-11-03/`,
+  `_pileups_true_positive_2026-11-03/`, `_splice_realign_2026-11-03/`. They are prototypes: no tests, and not yet
+  compared with the package implementation. **Left:** port or retire each script once `EVID-02/04/05` land in the
+  package.
 - [x] `ALIGN-PLOT-01` — read-by-read host-versus-virus alignment figure (user, 2026-10-14: "is there any
   visualization that we can make to demonstrate alignment of reads in human vs virus?").
   `src/viralscan/competitive_plot.py`: `plot_competitive_alignment(evidence_dir, out_dir=None, max_lanes=200)` writes
@@ -6608,12 +6748,20 @@ Estimated effort: 1-2 writing weeks after `G5`, excluding author review.
   evaluation, read-level specificity/QC, reference provenance, and honest
   evidence tiers; remove every legacy count and unsupported superiority claim.
   - Blocked (2026-10-02): the prose waits on G5/MS-01. This pass's ship-doc removals of the covid counts are logged under `DOC-01`/`DOC-02`, not here.
+  - 2026-12-02: Methods text drafted under `MS-06` (`manuscript/methods_draft.md`); the framing prose still waits on G5/MS-01.
 - [ ] `MS-03` — rerun EBV host response using v3 labels with depth and
   mitochondrial controls; retain only if it replicates. Keep TTV solely as a
   host-homology case study absent orthogonal validation.
 - [!] `MS-04` — authors must supply author order, affiliations, ORCIDs, CRediT,
   lead contact, funding, conflicts, acknowledgments, and ethics/consent/data-
   access text. Exclude private COVID libraries unless all requirements are met.
+- [~] `MS-06` (2026-12-02, `codex/ms-draft-methods`) — draft the Methods and Limitations sections from verified artifacts only:
+  `manuscript/methods_draft.md`. Covers counting and allocation (package `docs/v3_counting_contract.md`), reference construction and
+  exon synthesis (REF-04, STAR-CDS-AUDIT-01), the validation protocol (read only from `origin/codex/dev-infected-min2`, DEV records
+  by number, no hashes), software 3.0.0b1 and package limitations. Every claim has a `[src: path]` tag. No Results section. Open
+  items are listed at the end of the draft: pinned package sha differs from the package `main` read, plain `kb count` multi-gene EC
+  rule has no package source, `unique-weighted` pseudocount, G4 hash check not run, DEV-042 to DEV-048 await sign-off. Not
+  author-approved; it does not close `MS-01`, `MS-02` or `MS-05`.
 - [ ] `MS-05` — verify every citation, run independent methods/statistics and
   claim-to-artifact reviews, resolve all findings, and generate the final
   submission/availability package.
@@ -6622,6 +6770,138 @@ Estimated effort: 1-2 writing weeks after `G5`, excluding author review.
 there are no placeholders or ineligible private results, citations support their
 sentences, and independent review has no unresolved correctness, denominator,
 annotation, uncertainty, ethics, or unsupported-claim finding.
+
+## Moved from the package tracker (2026-11-02)
+
+User decision 2026-11-02: public-data experiment work lives only in this repo; the package `PLAN.md` (ViralScan, `PLAN-SPLIT-EXP-01`) keeps package code, tests,
+docs, packaging, release and CI. The open experiment rows moved here with their history. Most already existed above, word for word, from the REPO-SPLIT-01 copy;
+only the rows that were missing are added below, verbatim and grouped as in the package file. Checkbox state is unchanged.
+
+### Rows new to this tracker (verbatim from the package `PLAN.md`)
+
+#### WP4C — Detection sensitivity and negative-result claims
+
+- [~] `SENS-06` — **open.** `SENS-01`–`SENS-05` make the limit *reportable*;
+  they do not make a negative *certifiable* in practice, because no shipped
+  workflow plants a control. Closing this needs either a spike-in recipe in
+  `docs/vignettes/` or integration with `VAL-01`'s generator, after which
+  `E8`/`D17` LOD95 can be estimated by the preregistered probit fit rather than
+  reported as an analytic floor.
+- [ ] `SENS-CAL-01` — **TODO** empirical capture calibration against ViralScan's own
+  index. Take real fragments (88-91 bp R2 geometry) from held-out viruses, mutate
+  them on a divergence grid (0-15 %, i.i.d. substitutions first, then clustered),
+  run `kb count` against the real panel + host index, compare recovery with
+  `fragment_capture_exact`, and fit one effective-length (or effective-divergence)
+  parameter. Training-only: it feeds VAL-RA / VAL-RA-CAL and is never scored on the
+  untouched holdout. Why: Luebbert et al. 2025 Fig 1c (EBOV, i.i.d. substitutions,
+  figure reading +/-3 pts, read length unverified) puts real recall near 55 % at 4.4 %
+  divergence where the exact DP at L=88 gives ~76 %; the DP also cannot see
+  panel/host competition. Depends: SENS-CORR-02, a frozen panel+host index.
+
+#### WP4E — Named HPV ORFs for the oncogene-versus-capsid contrast
+
+- [ ] `HPV-11` — next: rebuild the real index with the named HPV panel and
+  measure the cross-mapping directly, rather than reasoning about it. Requires
+  `HPV-09` or the `--emit-reference` path, plus `kb` on PATH. Until then the
+  L1 claim in `HPV-10` is a literature-based expectation, not a measurement from
+  this panel. Do not publish a per-type HPV number before this row is closed.
+  - **2026-09-26, not evidence:** a local run tiled 1,837 error-free 90 bp reads
+    from the panel's own E6/E7/L1/L2 CDS, pseudoaligned them against a
+    panel-only `kb ref` index, and found **0** cross-genotype assignments (19
+    within-genome only, E6/E8 and L1/L2 junctions). That result is expected by
+    construction: reads drawn from indexed sequences match themselves, and HPV
+    types are defined by ≥10 % L1 divergence. It says nothing about HPV-10's
+    actual risk, which is reads from strains *not* in the panel. The valid test
+    is `CAT-08`'s leave-one-out design: held-out isolates (HPV16 lineage variants,
+    types outside the panel) scored for where their reads land.
+
+#### WP4F — Real gene structure for the Anelloviridae panel (measured CDS coverage)
+
+- [~] `ANELLO-12` — **the honest limit, recorded so it is not over-read.** The
+  bug is fixed and the 99.8 %-in-one-bucket artifact is now *explainable and
+  testable*: with one anonymous gene per genome there was nothing else it could
+  have been, and the decisive test is to rebuild the index and check that
+  anellovirus UMI spread across many genome-scoped gene IDs instead of
+  concentrating in the most conserved one. **That test is not run here** — it
+  needs `kb ref` and a re-run of the COVID sample, neither available in this
+  environment (`ANELLO-13`). **What remains true regardless, and is the
+  important caveat: 1,740 of 1,995 annotated genomes (87 %) carry exactly one
+  CDS spanning the whole genome.** For those genomes a "real gene" is still a
+  whole-genome transcript, so the count is still a whole-genome count and still
+  cross-maps against the rest of the panel in proportion to conservation. The fix
+  makes that cross-mapping *attributable and visible* — a count can now be
+  traced to a genome and a product, and a conservation-driven skew is
+  distinguishable from a single-genome infection — but it does **not** make
+  per-genotype anellovirus quantification defensible, and it cannot: a
+  unique-sequence argument is needed, not a gene name. That is a different piece
+  of work, closer to `SENS-06` (measured k-mer capture) than to this fix. The
+  honest summary is: **genus-level anellovirus load becomes interpretable;
+  genotype-level anellovirus load does not.**
+  - Blocked (2026-10-02): the decisive test is `ANELLO-13` (`[ ]`, not started). Kept `[~]` as a recorded limit.
+- [ ] `ANELLO-13` — next: rebuild the reference with the real-gene panel and
+  **measure** the covid artifact rather than reasoning about it. Requires `kb` on
+  PATH and a re-run of the COVID scRNA-seq sample; then compare the anellovirus
+  UMI distribution across genome-scoped gene IDs against the 99.8 % single-bucket
+  baseline. Until this row closes, the covid number in this section is a
+  measurement of the *old* build and says nothing about the new one. Do not
+  report a per-genotype anellovirus number before this row is closed.
+  - **2026-09-27:** the bespoke covid build cannot run this test. It reads the
+    static `references/starsolo/all_virus_serratus_plus_anellovirus/viral_genome.gtf`,
+    which still carries 6,126 `_gene` placeholder IDs, so a rebuild through
+    `slurm_build_ref_v2.sh` would reproduce the old artifact. Decided path: native
+    `viralscan build-ref`, which first needs `CAT-01` (build-ref currently discards
+    the real GTF). The retraction question is already answered by F-005
+    (`.living/findings/`); this row only validates the WP4F code fix.
+
+#### WP4K — Catalogue↔index reconciliation and targeted reference adds
+
+- [x] `CAT-40` — **run `kallisto inspect` on the new index** (max EC size,
+  discarded EC count) before trusting it. The k-mer-overlap metrics in F-016 are
+  computed outside kallisto and cannot see the pseudo-inverse threshold effect,
+  which is `CAT-19`'s actual failure mode.
+  - **Software done 2026-10-12** (`src/viralscan/reference_gates.py`, `python -m
+    viralscan.reference_gates inspect`): `parse_inspect` (recorded text or live index),
+    `index_inspect.json` written on every bundled-panel build
+    (`build_bundled_panel_ref.py`, new `--ec-baseline`; exit non-zero on regression) and, as a
+    one-line non-fatal hook in `build_reference.py:_finish_reference_build`, on every
+    `viralscan build-ref` index build (record only; separate commit, `build_reference.py` is
+    pinned and was re-pinned). Regression =
+    either metric above the baseline record; no absolute threshold was invented (`--max-ec-size`
+    / `--max-discarded-ecs` are caller-supplied budgets). Tests: recorded text plus a tiny
+    kallisto index in `tmp_path` (integration, skipped without kallisto).
+  - **Measured 2026-10-12 on the existing indexes** (`analysis/panel_expansion/index_inspect_*.json`):
+    `viral_ref_final` (2,343 genomes, 471,948 targets, 84,861,133 k-mers) and `viral_ref_cat42d`
+    both give **max EC size 9,921, ECs discarded 0**. Note: the conda `kallisto` on PATH aborts
+    (`bad_array_new_length`) on a `kb ref` index, so inspect runs with kb's own binary
+    (`validation.tool_path`, REL-16).
+  - Left: the user's next full build exercises the hook; whether 9,921 is acceptable (EC size
+    is driven by the near-identical anellovirus genomes) is a user decision, so no pass/fail
+    claim is made. The baseline file is the `viral_ref_final` record.
+  - Accepted by user 2026-11-02: max EC 9,921, 0 discarded, unchanged across 4 builds; CAT-08 confusability is the follow-up test (`analysis/round_2026-11-02/cat08_confusability.md`).
+
+#### Split from a package row
+
+- [x] `SCAUTOQC-01-RUN` — (2026-11-02, split from package `SCAUTOQC-01`; the package code, tests and flags are done there) real FASTQ-to-UMAP validation of
+  `--scautoqc` on the public HSV-1 library `SRR8315713` (needs the kb/kallisto/bustools env, a reference and user-approved compute). Also untested:
+  clusterwise multi-resolution QC (absent in SCTK 0.2.0) and ribo/globin marker sensitivity. Closing this row lets the package flip `SCAUTOQC-01` to `[x]`.
+  - 2026-11-03 PASS: job 25949687, package a4ca989, `--scautoqc --umap`, HSV-1 SRR8315713, run dir `data/runs/round_2026-11-02/hsv1_SRR8315713/scautoqc_gate_a4ca989/`, 29:52 wall, 4.4 GB RSS. The scautoqc rule ran after detection (detection.done 12:07:59, scautoqc.done 12:09:18, umap.done 12:10:08). `n_cells_scored` = 3767 = called cells (both adata.h5ad and adata_multimap.h5ad, clusterwise complete) of 1,432,678 barcodes; non-called flags all NA; called flags none NA; three scautoqc UMAP HTML plots written (about 5 MB each). `scripts/check_scautoqc_gate.py` GATE_DATA_CHECKS PASS. Caveats: gene annotations were pre-seeded from the 77b1fc8 run's BioMart fetch because www.ensembl.org now 308-redirects and pybiomart fails (so the live BioMart path is not validated); clusterwise multi-resolution QC and ribo/globin sensitivity stay untested. Earlier attempts: 77b1fc8 failed on the obsm bug (fixed #178), aed1a80 twice on the BioMart redirect. Note: `analysis/round_2026-11-02/hsv1_SRR8315713.md`, repro PR #24.
+- [ ] `COVMAP-01-RUN` — (2026-11-02, split from package `COVMAP-01`; the coverage-map code, tests and STAR option A are done there) a pyGenomeTracks run on a real library beyond HHV-6B AF157706.1. Closing this row, with the package items (user layout review, `environment.coverage.yml` CI solve), lets the package flip `COVMAP-01` to `[x]`.
+  - 2026-11-04: submitted `scripts/slurm_covmap_ebv.sh` (job 25956750, highmem): `plot_coverage_maps` from package 13ea776 on the real EBV STARsolo BAM `data/runs/work/star_hostvirus/GSM4796271` (VIRUS|NC_007605.1), fresh output `covmap_ebv_13ea776/`. Result pending; row stays open until the layout is read.
+- [ ] `REVIEW-C-RUN` — (2026-11-02, split from package `REVIEW-C`; the coverage-map code and fixtures pass there) real-directory qualification pending. Closing this row lets the package flip `REVIEW-C` to `[x]`.
+  - 2026-11-04: submitted `scripts/slurm_covmap_ebv.sh` (job 25956750, highmem): `plot_coverage_maps` from package 13ea776 on the real EBV STARsolo BAM `data/runs/work/star_hostvirus/GSM4796271` (VIRUS|NC_007605.1), fresh output `covmap_ebv_13ea776/`. Result pending; row stays open until the layout is read.
+
+`AUD3-REF08-DIVERGED` was checked and not split: it has no run part (the homology threshold is deferred to `REF-08`), so it stays as one row above.
+
+### Rows already tracked above (identical text, nothing appended)
+
+`AUD3-G3-EVIDENCE`, `AA-02`, `AA-04`, `AA-05`, `ANELLO-PRIOR` (with `.1`..`.4`), `CMP-00`..`CMP-06`, `REF-08`, `REF-09`, `REF-10`, `ANDET-07`, `ANDET-08`, `ANDET-09`,
+`ANDET-09f`, `CAT-07`, `CAT-08`, `CAT-10`, `CAT-14`, `CAT-15`, `CAT-16`, `CAT-19`, `PROG-15`, `PROG-16`, `PROG-18`, `TONSIL-02`, `VAL-04`, `VAL-08`, `VAL-10`,
+`RUN-01`..`RUN-05`, `DSR-02`, `DSR-03`, `DSR-04`, `DSR-06`, `DSR-07`, `DSR-10`, `DSR-12`, `DSR-13`, `DSR-16`, `T2-AMEND-01` (both rows), `DISC-01`, `CAL-13`,
+`VERDICT-01`, `CARD-01`, `ADJ-01`, `SENS-07`, `DLIST-01`.
+
+### Row merged by a dated note
+
+`HOST-05`: the package row had newer sub-rows (`HOST-05a`/`b`/`d`, 2026-10-27); the package text is appended as a dated note under the `HOST-05` row in WP4B2 above.
 
 ## Gate dashboard
 

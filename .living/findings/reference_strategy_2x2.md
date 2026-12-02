@@ -2,6 +2,7 @@
 
 **ID**: F-006 (updated 2026-07-04 — EBV GTF artifact confirmed; aligner claim downgraded)
 **Status**: COMPLETE — harmonize_2x2.py produced anchor-restricted unique-layer comparison
+**Note 2026-12-01:** rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. Scope: STARsolo EBV and HSV-1 rows (already confounded above); the HHV-6B row is not affected. Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
 
 Run `fresh12b` — 12/12 complete. Original (stale) numbers from `results/reference_strategy_benchmark.tsv`
 had three confounds (denominator, count-layer, target-matching). Corrected below.
