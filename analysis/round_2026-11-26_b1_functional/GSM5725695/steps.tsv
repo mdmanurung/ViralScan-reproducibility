@@ -1,0 +1,14 @@
+step	exit	seconds
+check_env	0	27
+check_chemistry	0	214
+run_auto	0	3753
+check_run	0	71
+status	0	3
+open_run	0	23
+evidence	0	2684
+evidence_plot_cov	0	6
+rerun_multimap	0	3032
+rerun_programs	0	20
+rerun_hostresponse	137	168
+rerun_hostresponse	0	2949
+discover	0	9350

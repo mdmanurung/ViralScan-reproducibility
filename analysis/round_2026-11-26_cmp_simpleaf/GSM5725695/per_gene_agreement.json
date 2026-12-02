@@ -1,0 +1,8 @@
+{
+  "Human herpesvirus 8": {
+    "n_genes": 79,
+    "spearman": 0.9972427806415507,
+    "pearson_log1p": 0.9985345864402425,
+    "ratio_simpleaf_over_viralscan": 1.0283733743060763
+  }
+}

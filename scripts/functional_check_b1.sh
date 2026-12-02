@@ -10,13 +10,14 @@ REPRO=/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibilit
 REF=$REPRO/data/references/panel_builds/viral_ref_cat42d/build
 HOSTREF=/exports/archive/hg-funcgenom-research/evonk/old/intern/human_reference/refdata-gex-GRCh38-2024-A
 K2=$REPRO/data/references/kraken2_db/k2_viral_20260626
+STARIDX=$REPRO/data/references/starsolo/ebv_latest_ref_2026-09-27/star_host_2.7.11b  # GRCh38-2024-A rebuilt for STAR 2.7.11b; the 10x star/ is 2.7.1a
 CORES=${SLURM_CPUS_PER_TASK:-8}
 DISCENV=/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_discovery/bin  # kraken2 lives here
 VS="python -m viralscan"
 D=$OUTROOT/$ID
 mkdir -p "$D"
 STEPS=$D/steps.tsv
-printf 'step\texit\tseconds\n' > "$STEPS"
+[ -s "$STEPS" ] || printf 'step\texit\tseconds\n' > "$STEPS"
 step() {  # step NAME CMD...
   local name=$1; shift
   local t0=$SECONDS
@@ -59,7 +60,7 @@ step rerun_multimap $VS rerun multimap --run-dir "$RUN" -o "$D/posthoc_rerun_mul
 step rerun_programs $VS rerun programs --run-dir "$RUN" -o "$D/posthoc_rerun_programs"
 ADATA=$(ls "$RUN"/*/kb-python/counts_unfiltered/adata.h5ad 2>/dev/null | head -1)
 step rerun_hostresponse $VS rerun hostresponse --run-dir "$RUN" --output "$D/posthoc_hostresponse" --host-h5ad "$ADATA"
-step discover env PATH="$PATH:$DISCENV" $VS discover run --run-dir "$RUN" -o "$D/posthoc_discover" --kraken2-db "$K2" --cores "$CORES"
+step discover env PATH="$PATH:$DISCENV" $VS discover run --run-dir "$RUN" -o "$D/posthoc_discover" --kraken2-db "$K2" --host-filter starsolo --host-index "$STARIDX" --cores "$CORES"
 
 echo "done $ID" >> "$D/commands.log"
 cat "$STEPS"
