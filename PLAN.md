@@ -6,6 +6,8 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `FIGCHECK-01` (2026-12-02; user: plot-first check). Opened every figure behind `analysis/round_2026-11-26_cmp_simpleaf.md`, `round_2026-11-26_b1_functional.md` and `round_2026-12-01_backend_factorial.md`; verdicts in `analysis/round_2026-12-02_figure_check.md`: 71 claim rows, 54 match, 8 partly (wording only), 0 mismatch, 9 without a figure (unsupported or table fallback). No conclusion changes; notes unchanged.
+
 - [~] `PARAM-CONSENSUS-01` (2026-11-27, `codex/param-consensus`; user: "Do experiments to find best parameters" and "Is it possible to do some
   probabilistic approach to make a consensus of reads call by the different methods?"). **explore / development only; nothing here picks a
   default before G5** (Q75 rule on planted truth; em-cell-af enters that grid by DEV-042; no arm is dropped from G5 because of this round).
