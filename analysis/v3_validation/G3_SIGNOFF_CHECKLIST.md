@@ -1,4 +1,4 @@
-# G3 sign-off checklist (draft, prepared 2026-12-01, updated for DEV-050)
+# G3 sign-off checklist (draft, prepared 2026-12-01, updated for DEV-051)
 
 Nothing here is signed, frozen or merged. An agent prepared this file in autonomous mode. The user signs G3.
 `freeze.holdout_execution_allowed` stays `false` and no agent sets it.
@@ -16,9 +16,9 @@ If both are settled, signing is one commit (see "The signature").
 
 Read in this order. About 40 minutes.
 
-1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045, DEV-046, DEV-047, DEV-048, DEV-049, DEV-050), Merge order.
-2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-050. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
-3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs` (new rows `PFR-17` to `PFR-22`).
+1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045, DEV-046, DEV-047, DEV-048, DEV-049, DEV-050, DEV-051), Merge order.
+2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-051. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
+3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs` (new rows `PFR-17` to `PFR-23`).
 4. `analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png` (opened and inspected 2026-12-01; the bar labels match the `.tsv` and the DEV-045 text).
 
 ## What each record changes
@@ -42,6 +42,7 @@ Read in this order. About 40 minutes.
 | DEV-048 | #45 | `PFR-19` (KSHV round 2026-11-02 to 2026-11-04) and `PFR-20` (FUNC-NEW-01 functional runs, 2026-11-26 to 2026-11-27) exposure rows; OWNER OPEN holdout-registry check; no other change |
 | DEV-049 | #45 | `PFR-19` evidence entries move from work-tree to location repo after PR 25 merged (`kshv_gse190558.md` hash changes to the PR 25 version); no other change |
 | DEV-050 | #45 | `PFR-21` (round 2026-11-02 arms, splice realignment, DSR-02 backfill, TARGET-VERDICT-01; 2026-11-02 to 2026-11-04) and `PFR-22` (PARAM-CONSENSUS-01 sweeps and smoke simulation, 2026-11-27) exposure rows; `PFR-20` evidence entry moves to location repo; OWNER OPEN holdout-registry check of GSE351695 and seed 20261104; no other change |
+| DEV-051 | #45 | `PFR-23` (G5-EXPLORE-ALLOC-02 allocation arms on the planted HSV-1 and KSHV libraries, 2026-12-02 to 2026-12-03) exposure row; protocol datasets `hsv1_srr8315713` and `kshv_gse190558`; no other change |
 
 ## Digests at the chain tip
 
@@ -53,11 +54,11 @@ Computed with the repo's own functions; `scripts/validate_v3_protocol.py` accept
 | `harmonization.dependent_fields_sha256` | `ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3` |
 | `calibration.contract_sha256` | `983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8` |
 | `frozen_inputs.schema_sha256` | `9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9` |
-| `frozen_inputs.contract_sha256` | `a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34` |
-| `pre_freeze_runs.inventory_sha256` | `c78d0ebb447aee3f71f28645c0675bb10ec8b8d77031a6e2e154d64bafa1d841` |
+| `frozen_inputs.contract_sha256` | `af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c` |
+| `pre_freeze_runs.inventory_sha256` | `541134ab0f12947795cbf2f1017eef449824a3dbc8fe5951e5db5aeabb43537e` |
 | `workflow_matrix.contract_sha256` | `66b2d0c5a0128db9e222c5208ed9100ba6a954bb047420ffa215dbd6ec5ef26c` |
 
-DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to be667b3d; e147ce81 to 1bb4d467). DEV-048 moves them a third time (be667b3d to 55d4528b; 1bb4d467 to 4d26b43f). DEV-049 moves them a fourth time (55d4528b to 281768b6; 4d26b43f to 4bd4fe21). DEV-050 moves them a fifth time (281768b6 to c78d0ebb; 4bd4fe21 to a6c7bb91). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045 to DEV-050, so package #275 needs no new schema line.
+DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to be667b3d; e147ce81 to 1bb4d467). DEV-048 moves them a third time (be667b3d to 55d4528b; 1bb4d467 to 4d26b43f). DEV-049 moves them a fourth time (55d4528b to 281768b6; 4d26b43f to 4bd4fe21). DEV-050 moves them a fifth time (281768b6 to c78d0ebb; 4bd4fe21 to a6c7bb91). DEV-051 moves them a sixth time (c78d0ebb to 541134ab; a6c7bb91 to af8b77a6). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045 to DEV-051, so package #275 needs no new schema line.
 
 ## Validation output
 
@@ -108,6 +109,7 @@ The user signs by making the signing commit; agents never do. The procedure is `
 - `PFR-20` (DEV-048) inventories the FUNC-NEW-01 functional runs of 2026-11-26 to 2026-11-27 on GSE351695, GSE230239 and GSE154900 (GSM4682311/12). GSE351695 and GSE230239 are not protocol datasets (listed under `other_datasets`; no result informs a protocol decision). **OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against these accessions by the agent. You must confirm before signing.** The `scripts/fetch_10x_library.sh` entry is location repo since DEV-050 (repro PR 50 merged; hash unchanged). DEV-050 also re-hashes the `PFR-17` entry `scripts/functional_check_b1.sh` to the main version (`2b18604c`); PR 50 edited it after DEV-046.
 - `PFR-21` (DEV-050) inventories the 2026-11-02 to 2026-11-04 development runs on the context-only libraries `ebv_srr12682296`, `hhv6b_srr20710641`, `hsv1_srr8315713`, `kshv_gse190558` and `kshv_ebv_gse154900`: round 2026-11-02 standard arms (package `de55424`, cat42d), the 2026-11-03 splice realignment, the DSR-02 backfill (25953813) and TARGET-VERDICT-01 (`viralscan evidence --splice`, package `13ea776`, jobs 25957773 to 25957775). HPV16 GSE189670, HNSCC GSE164690 and tonsil ERR13027027 are listed under `other_datasets`. **OWNER OPEN: confirm seed 20261104 (TARGET-VERDICT-01).** Keep the row or decline it.
 - `PFR-22` (DEV-050) inventories PARAM-CONSENSUS-01 (2026-11-27, explore, no default chosen): the alevin-fry sweep 26153219, the multimap sweep 26153220 (void) on EBV SRR12682296, and the smoke simulation (seed 123; jobs 26153284, 26153287, 26153670) planting held-out EBV genomes into GSE351695 GSM10139029. **OWNER OPEN: the holdout-registry check of GSE351695 (same item as `PFR-20`) was not done by the agent.** Keep the row or decline it.
+- `PFR-23` (DEV-051) inventories G5-EXPLORE-ALLOC-02 (2026-12-02 to 2026-12-03, explore, nothing feeds a G5 choice): eight multimap arms on the planted HSV-1 SRR8315713 and KSHV GSM5725695 to GSM5725698 libraries and their twins, pooled with the EBV result in `PFR-18`. It names `hsv1_srr8315713` and `kshv_gse190558` (context-only, none pending). Confirm that these libraries are those context-only datasets under the `scored_dataset_rule`, and keep the row or decline it. The draft text named `PFR-16` for the EBV result; that is `PFR-18`.
 - DEV-045: resolve the HPV16 arm provenance against `DSR-03` and the HHV-6B denominator (482 called barcodes in the table, 11 in another count) before quoting those counts.
 - Open design items stay open: `sibling-weighted`, EBV-1/EBV-2 in `sibling_virus_pairs`, an abundance-ratio factor, objective weights (plan rows T4, T5, T8).
 

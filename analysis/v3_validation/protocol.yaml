@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: c78d0ebb447aee3f71f28645c0675bb10ec8b8d77031a6e2e154d64bafa1d841
+  inventory_sha256: 541134ab0f12947795cbf2f1017eef449824a3dbc8fe5951e5db5aeabb43537e
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -3049,6 +3049,30 @@ pre_freeze_runs:
         - location: repo
           path: scripts/param_consensus/af_sweep.sh
           sha256: 85eb272f087f4c711cdad659e80cfcdac520153817429fa5301e2487d5542dfd
+    - id: PFR-23
+      kind: outcome-generating
+      period: "2026-12-02 to 2026-12-03"
+      protocol_datasets: [hsv1_srr8315713, kshv_gse190558]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-051. G5-EXPLORE-ALLOC-02 allocation-method comparison (explore / development, nothing
+        feeds a G5 choice). Eight multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) re-ran on the
+        existing planted HSV-1 and KSHV libraries and their unplanted twins (hsv1 sens07 SRR8315713; kshv_gse190558 sens07
+        GSM5725695, GSM5725696, GSM5725697, GSM5725698; DSR round 2c; package 6b6ede32, reference cat42d). Both protocol datasets are
+        context-only and none is declared pending (roles checked 2026-12-03). The round was pooled with the G5-EXPLORE-ALLOC-01 EBV
+        result, which PFR-18 inventories; no EBV run was made in this round. Reported per-library L1 allocation error against
+        planted counts, sibling shares and paired differences from host-conservative-em-cell-af with a bootstrap over libraries.
+        Planted exact reads, error rate 0. The four KSHV libraries may be one series. Explore-ledger rows: 80. Run directories:
+        data/runs/round_2026-12-03_g5explore_allocation02. No scored, pending or protected dataset was read. The note and its
+        explore ledger are tracked files on main (repro PR 56) and are recorded as location repo with sha256 from the files on main.
+        The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: repo
+          path: analysis/round_2026-12-03_g5explore_allocation02.md
+          sha256: 05714fc8b1f021053b13117e0ee2b0310ce3f0a2b55d13329276475c6c7feb4c
+        - location: repo
+          path: analysis/round_2026-12-03_g5explore_allocation02/explore_ledger.tsv
+          sha256: 7c6ccca3d27429f4810f4ec224966eecfdbcca85c60c2db364a65c252d35d19e
 frozen_inputs:
   status: frozen
   resolution_task: SCI-03
@@ -3126,6 +3150,7 @@ frozen_inputs:
     - DEV-048
     - DEV-049
     - DEV-050
+    - DEV-051
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3160,7 +3185,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
+  contract_sha256: af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c
 
 exclusions:
   - id: X1_invalid_input

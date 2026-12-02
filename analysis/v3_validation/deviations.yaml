@@ -2346,3 +2346,51 @@ deviations:
     git_sha: a6914656
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: 60aa6fbcfdad6ff121cb3bb68ec87a5e54d4be0cd0ee0f1fa7ea402e7a65d7be
+  - deviation_id: DEV-051
+    date: '2026-12-03'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs row PFR-23 and changes nothing else. PFR-23 inventories the
+      G5-EXPLORE-ALLOC-02 allocation-method comparison (explore / development, 2026-12-02 to 2026-12-03; nothing feeds a G5 choice).
+      Eight multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) re-ran on the existing planted
+      HSV-1 and KSHV libraries and their unplanted twins (hsv1 sens07 SRR8315713; kshv_gse190558 sens07 GSM5725695, GSM5725696,
+      GSM5725697, GSM5725698; DSR round 2c; package 6b6ede32, reference cat42d) and were pooled with the G5-EXPLORE-ALLOC-01 EBV
+      result, which PFR-18 already inventories. The protocol datasets are hsv1_srr8315713 and kshv_gse190558 (roles checked
+      2026-12-03: both context-only, neither pending; no EBV run was made in this round, so ebv_srr12682296 is not listed). Reported
+      per-library L1 allocation error against planted counts, sibling shares and paired differences from
+      host-conservative-em-cell-af with a bootstrap over libraries. Planted exact reads, error rate 0. The four KSHV libraries may
+      be one series. Explore-ledger rows 80; run directories data/runs/round_2026-12-03_g5explore_allocation02. Evidence entries
+      are two tracked files on main (repro PR 56), location repo, sha256 from the files on main:
+      analysis/round_2026-12-03_g5explore_allocation02.md and analysis/round_2026-12-03_g5explore_allocation02/explore_ledger.tsv.
+      The draft text in PFR_ROW_DRAFT.md named PFR-16 for the EBV result and left protocol_datasets empty; PFR-23 cites PFR-18 for
+      the EBV result and names the two protocol datasets, because PFR-16 is the Set 3 check-chemistry row. No dataset
+      analysis_role was edited and no execution flag was set. No evidence entry of an earlier row needed a re-hash after merging
+      origin/main (verify_inventory_evidence passes). Written as a new record; it edits none of DEV-034 to DEV-050. Digests moved:
+      pre_freeze_runs.inventory_sha256 c78d0ebb to 541134ab and frozen_inputs.contract_sha256 a6c7bb91 to af8b77a6
+      (DEV-051 is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256, harmonization.dependent_fields_sha256,
+      calibration.contract_sha256, frozen_inputs.schema_sha256 and workflow_matrix.contract_sha256 are unchanged, so the schema
+      copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The
+      G5-EXPLORE-ALLOC-02 runs on the HSV-1 and KSHV libraries were not yet listed; the ledger is append-only, so a new record adds
+      the row.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds one inventory row and
+      changes no protocol rule, endpoint, threshold or grid level. The runs touch only the context-only protocol datasets
+      hsv1_srr8315713 and kshv_gse190558 (checked 2026-12-03), and the result prompted no protocol decision: it is one explore with
+      no pass/fail threshold, and the recommendation is not the G5 choice (defaults_selection.data needs training partitions).
+      Exposure is disclosed here and in PFR-23 without setting the flag (user decision Q86, 2026-10-13). No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-23 (outcome-generating, context-only development runs on hsv1_srr8315713 and kshv_gse190558) is the inventory row you want, or decline it."
+      - "Confirm that the HSV-1 and KSHV round 2c libraries are the context-only protocol datasets hsv1_srr8315713 and kshv_gse190558 under the scored_dataset_rule (checked in protocol.yaml 2026-12-03; the four KSHV libraries are one dataset id)."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: a6c7bb917412f14cebe4d687e6a6e3d7a74e02d46cfdeb4c83ea0604948eba34
+    protocol_sha256_after: af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 088b8bde
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: da7a003cd5ee5042808e90a91dc766bdcfa1c1fc46f6fcbe9b79a6bdb8ab406f
