@@ -1,0 +1,21 @@
+{
+  "seed": 20261202,
+  "n_boot": 1000,
+  "arms": [
+    "host-conservative",
+    "em-cell",
+    "em-cell-af",
+    "host-conservative-em-cell-af",
+    "em-global",
+    "unique-weighted",
+    "em-cell-af_parsimony",
+    "host-conservative-em-cell-af_parsimony"
+  ],
+  "truth": "/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/runs/work/dsr_round2c/runs/kshv_gse190558/sens07/GSM5725698/plant/truth.tsv",
+  "sample": "GSM5725698",
+  "extra_genomes": [
+    "NC_001664.4"
+  ],
+  "zero_missing_cells": true,
+  "label": "explore / development"
+}
