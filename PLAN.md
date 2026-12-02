@@ -6,6 +6,13 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `TARGET-VERDICT-01` (2026-11-04, user decision; branch `codex/round-2026-11-04-target-verdicts`): read-level verdicts on the EXPECTED virus of eight positive libraries
+  (EBV SRR12682296, HSV-1 SRR8315713, HHV-6B SRR20710641, KSHV GSM5725695 / GSM5725696 / BC-1 GSM4682311, HPV16 SRR19537341 and HN18 SRR13419165) with
+  `viralscan evidence --splice --host-gtf`, on the round 2026-11-02 `combined_off` arm (`combined_off_r2` for HSV-1 and GSM5725696). Package `13ea776` worktree
+  (`data/pkg_13ea776`; main is `ed7da79`, evidence/splice/strand code identical by `git diff`). GSM5725696 (23.7 M HHV-8 molecules, OOM at 24G/48G) runs on a seeded
+  20,000-molecule subset (`scripts/target_verdict_subset.py`, seed 20261104); the other seven run in full. Job 25950550 (HPV16 evidence) has no `--splice`; HPV16 gets its own splice run here.
+  CONFIDENT = expected positive by design + predominantly virus-best + clean matched negative where one exists (viral_summary.tsv of SRR19537339 / HN01). Exploratory, not reportable (pre G3/G4 freeze).
+  Note, scripts and calls table: `analysis/round_2026-11-04/target_verdicts.md`. Jobs (2026-11-04): subset 25957773 (GSM5725696), libraries array 25957774 (rows 0-3,5-7), GSM5725696 evidence 25957775 (afterok 25957773). Results pending.
 - [~] `RUN-01` (HHV-6B `SRR20710641`, measured 10xv2 reverse, R1 150 nt untrimmed; the full row is frozen in `provenance/PLAN_archive_2026-10.md`):
   - 2026-11-02 (`codex/round-2026-11-02-run0102`): submitted on pin `de55424`, jobs 25941191 (chem), 25941251/52/53 (off/artefact/twostep). Round-1 chemistry measured 10xv2 reverse, not v3; see `analysis/round_2026-11-02/hhv6b_SRR20710641.md`. Results pending.
   - 2026-11-04 (`codex/round-2026-11-02-run0102`): first try 25941251/52/53 (off/artefact/twostep) FAILED at the tchem check (5' v1/v2 has no kb technology); chem job 25941191 COMPLETED. Retry with `--force-technology` (`-x 10xv2 --strand reverse`): combined_off 25949101 and combined_artefact 25949102 COMPLETED (32 min, 3 h 58 min); twostep 25949103 PENDING (Priority). Calls (`combined_off`; artefact in brackets), from `data/runs/round_2026-11-02/hhv6b_SRR20710641/<arm>/SRR20710641/results/viral_summary.tsv`: HHV-6B 3,107 (3,102) molecules in 39 (38) of 5,163 called cells; HIV-1 18 molecules in 7 cells, `detected True`; HHV-6A 12.9 molecules in 0 cells, `detected False`. No read-level evidence yet for any of the three. Target-call read validation job 25950203 was CANCELLED by the user (2026-11-04 02:33) as redundant and never ran; no `evidence/` dir. DSR-02 for HIV-1 and HHV-6A is not submitted. Row stays open.
