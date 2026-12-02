@@ -409,6 +409,8 @@ transcripts from the Cp/Wp promoters with complex alternative splicing; STARsolo
 assign these reads to intergenic space or fail to resolve the splice junction structure.
 Kallisto pseudoalignment (ViralScan) is expected to recover more of these reads.
 
+> 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. Scope: the P22.6 STARsolo EBV table above (76.48 %, 9.80 %, 16 genes, EBNA genes at 0 UMI). The zeros are missing `exon` rows in `GRCh38_EBV_combined.gtf` (79 of 96 EBV genes CDS-only; STAR `geneInfo.tab` holds 16 `EPSTEIN_*` genes), not splicing. The same applies to the P22.10 matched-barcode STARsolo rows. Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+
 ### Interpretation
 
 The STARsolo full-depth result reveals:
