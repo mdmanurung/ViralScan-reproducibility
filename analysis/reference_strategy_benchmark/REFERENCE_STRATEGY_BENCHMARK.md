@@ -8,6 +8,8 @@
 > survived). The benchmark is excluded from manuscript claims (`docs/PUBLICATION_READINESS.md` L119-123; the
 > 2026-07-03 exclusion decision). The numbers are kept as provenance only.
 >
+> 2026-12-01: rests on a STAR index without exons for CDS-only genes (package STAR-CDS-EXON-01); superseded pending rerun. Scope: every EBV and HSV-1 STARsolo number below; the HHV-6B STARsolo row is not affected. Audit: `analysis/audits/2026-12-01_star_cds_exon_impact.md`.
+>
 > **Unresolved inconsistency:** the status line below says "COMPLETE - 12 of 12" (run `fresh12b`, 2026-07-04),
 > while `analysis/v3_validation/protocol.yaml` L2179-2180 records pre-freeze run PFR-01 (the 2026-06-28 `fresh12`
 > packet) as "4 of 12 rows completed, all EBV rows failed". These look like two different runs, but the protocol
