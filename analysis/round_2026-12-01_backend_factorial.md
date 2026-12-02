@@ -56,16 +56,16 @@ On the HHV-6B library, 2.2.0 also reports HIV-1 in 104 infected cells, which no 
 (`SRR20710641_fig_per_virus.png`). This note does not say whether those calls are real; the 2.2.0
 arm has no host-virus ambiguity handling that the current runs apply.
 
-**Low-level calls appear only in the kb arms and STAR EM.** HIV-1 (HHV-6B library), Cercopithecine
+**Low-level calls appear in the kb arms, STAR EM and ViralScan 2.2.0.** HIV-1 (HHV-6B library), Cercopithecine
 herpesvirus (EBV and KSHV) and HPV 77/118 have a few molecules in A1/A2 and, for Cercopithecine
-herpesvirus in KSHV, in A3em. None of them reaches an infected cell in a kb arm
+herpesvirus in KSHV, in A3em. None of them reaches an infected cell in A1 or A2 (A6 reports HIV-1 in 104 cells on the HHV-6B library, see above)
 (`*_fig_per_virus.png`). They are candidates for cross-mapping. This note does not test that.
 
 **The host filter changes little.** In kb, A2 has 5 % more EBV molecules than A1 and the same HHV-6B
 count. In STAR, A4x equals A3x on all three libraries. STAR maps to a combined host+virus index, so a
 read the filter removes would not map uniquely to a viral gene anyway.
 
-**Two-pass mapping changes nothing measurable.** A5x (one-pass) differs from A3x (two-pass) by at most
+**Two-pass mapping changes little.** A5x (one-pass) differs from A3x (two-pass) by at most
 1.6 % of EBV molecules and 6 cells, with HHV-6B and KSHV almost identical.
 
 ## Limits
@@ -75,3 +75,5 @@ read the filter removes would not map uniquely to a viral gene anyway.
 - The A6 count layer (`counts_original` + `counts_corrected`) is the comparer's earlier choice and has not been checked against 2.2.0 documentation.
 - These runs are development exposure on context-only libraries and must be inventoried before G3
   is signed (PFR row with DEV-047, see repro PR #45).
+
+Wording corrected 2026-12-02 after the figure check (`analysis/round_2026-12-02_figure_check.md`): the log-scale bars cannot resolve the 1.6 % and 6-cell two-pass differences; read them from `comparison.tsv`.
