@@ -1,0 +1,22 @@
+{
+  "seed": 20261203,
+  "n_boot": 10000,
+  "reference": "host-conservative-em-cell-af",
+  "libraries": [
+    "ebv_SRR12682296",
+    "hsv1_SRR8315713",
+    "kshv_GSM5725695",
+    "kshv_GSM5725696",
+    "kshv_GSM5725697",
+    "kshv_GSM5725698"
+  ],
+  "series": [
+    "ebv",
+    "hsv1",
+    "kshv_gse190558",
+    "kshv_gse190558",
+    "kshv_gse190558",
+    "kshv_gse190558"
+  ],
+  "label": "explore / development"
+}

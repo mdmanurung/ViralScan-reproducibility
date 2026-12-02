@@ -1,4 +1,4 @@
-"""G5-EXPLORE-ALLOC-01: score multimap allocation arms on planted truth. EXPLORE / DEVELOPMENT only.
+"""G5-EXPLORE-ALLOC-01/-02: score multimap allocation arms on planted truth. EXPLORE / DEVELOPMENT only.
 
 Purpose: per arm, (a) sibling bleed between EBV-1 (NC_007605.1) and EBV-2 (NC_009334.1) inside pure-strain
          planted cell blocks and (c) recovery of planted molecules per genome and level. Counts are the
@@ -6,8 +6,12 @@ Purpose: per arm, (a) sibling bleed between EBV-1 (NC_007605.1) and EBV-2 (NC_00
          Unit = planted cell block (one genome x level); the cell bootstrap resamples cells inside a block,
          with the same draws for every arm. Nothing here feeds a G5 choice (protocol R2.2, DEV-042).
 Run:     python scripts/g5_explore/score_allocation.py --root DATA/runs/round_2026-12-02_g5explore_allocation
-Inputs:  ROOT/{planted,unplanted}/<arm>/SRR12682296/kb-python/counts_unfiltered/adata_multimap.h5ad  [run_arm.sh]
-         ROOT/planted/<arm>/SRR12682296/results/virus_identity.tsv  gene_id -> genome_accession  [viralscan run]
+         (default sample SRR12682296 and EBV truth; other libraries: --sample S --truth PATH/plant/truth.tsv;
+         --extra-genomes adds unplanted genomes to the delta table, e.g. NC_001664.4 for HHV-6A;
+         --score-dir sets the output folder, default ROOT/score;
+         --zero-missing-cells scores a planted cell absent from the matrix as zero instead of failing)
+Inputs:  ROOT/{planted,unplanted}/<arm>/SAMPLE/kb-python/counts_unfiltered/adata_multimap.h5ad  [run_arm.sh]
+         ROOT/planted/<arm>/SAMPLE/results/virus_identity.tsv  gene_id -> genome_accession  [viralscan run]
          TRUTH  plant/truth.tsv, one row per planted read: genome, level, cb  [plant step, dsr_round2c]
 Outputs: ROOT/score/block_cell_delta.tsv.gz  arm, genome, level, cb, delta (planted - twin), n_planted
          ROOT/score/bleed.tsv     arm, direction, level, estimate (wrong-sibling share), ci_lo, ci_hi, n_cells,
@@ -25,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 # Parameters -----------------------------------------------------------------------------------
-SAMPLE = "SRR12682296"
+SAMPLE = "SRR12682296"  # default library: the ALLOC-01 EBV run
 SEED = 20261202  # bootstrap seed; per-block streams are spawned from (SEED, block index)
 N_BOOT = 1000  # protocol-style cell bootstrap; CI = 2.5 / 97.5 percentiles
 EBV1, EBV2 = "NC_007605.1", "NC_009334.1"
@@ -47,10 +51,15 @@ TRUTH = Path(
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", type=Path, required=True)
 ap.add_argument("--truth", type=Path, default=TRUTH)
+ap.add_argument("--sample", default=SAMPLE)
+ap.add_argument("--extra-genomes", nargs="*", default=[])
+ap.add_argument("--score-dir", type=Path, default=None)
+ap.add_argument("--zero-missing-cells", action="store_true")
 args = ap.parse_args()
 ROOT = args.root
-score_dir = ROOT / "score"
-score_dir.mkdir(exist_ok=False)  # a run dir is never overwritten
+SAMPLE = args.sample
+score_dir = args.score_dir or ROOT / "score"
+score_dir.mkdir(parents=True, exist_ok=False)  # a run dir is never overwritten
 
 # Truth -----------------------------------------------------------------------------------------
 truth = pd.read_csv(args.truth, sep="\t", usecols=["genome", "level", "cb"])
@@ -59,6 +68,7 @@ n_planted = truth.groupby(["genome", "level", "cb"]).size().rename("n_planted").
 if n_planted["cb"].duplicated().any():
     raise ValueError("a planted cell belongs to more than one genome x level block")
 genomes = sorted(truth["genome"].unique())
+called_genomes = genomes + [g for g in args.extra_genomes if g not in genomes]
 
 identity = pd.read_csv(
     ROOT / "planted" / ARMS[0] / SAMPLE / "results" / "virus_identity.tsv",
@@ -77,15 +87,19 @@ def genome_counts(run: str, arm: str) -> pd.DataFrame:
         ROOT / run / arm / SAMPLE / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad"
     )
     a = ad.read_h5ad(path, backed="r")
-    cols = [i for i, g in enumerate(a.var_names) if gene_to_genome.get(g) in genomes]
+    cols = [i for i, g in enumerate(a.var_names) if gene_to_genome.get(g) in called_genomes]
     rows = a.obs_names.get_indexer(n_planted["cb"])
-    if (rows < 0).any():
+    missing = rows < 0
+    if missing.any() and not args.zero_missing_cells:
         raise ValueError(f"{path}: planted cells missing from the matrix")
-    x = a[rows, cols].to_memory().X
+    # a planted barcode off the chemistry whitelist never reaches the matrix: its molecules are lost
+    # before allocation, so every arm scores it as zero recovered (--zero-missing-cells)
+    x = a[rows[~missing], cols].to_memory().X
     x = x.toarray() if hasattr(x, "toarray") else np.asarray(x)
+    x = np.insert(x, np.flatnonzero(missing) - np.arange(missing.sum()), 0, axis=0)
     labels = np.array([gene_to_genome[g] for g in a.var_names[cols]])
-    out = np.column_stack([x[:, labels == g].sum(axis=1) for g in genomes])
-    return pd.DataFrame(out, index=n_planted["cb"], columns=genomes)
+    out = np.column_stack([x[:, labels == g].sum(axis=1) for g in called_genomes])
+    return pd.DataFrame(out, index=n_planted["cb"], columns=called_genomes)
 
 
 blocks = n_planted[["genome", "level"]].drop_duplicates().sort_values(["genome", "level"])
@@ -142,5 +156,9 @@ for b, (genome, level) in enumerate(blocks.itertuples(index=False)):
 
 pd.DataFrame(bleed_rows).to_csv(score_dir / "bleed.tsv", sep="\t", index=False)
 pd.DataFrame(recovery_rows).to_csv(score_dir / "recovery.tsv", sep="\t", index=False)
-meta = dict(seed=SEED, n_boot=N_BOOT, arms=ARMS, truth=str(args.truth), label="explore / development")
+meta = dict(
+    seed=SEED, n_boot=N_BOOT, arms=ARMS, truth=str(args.truth), sample=SAMPLE,
+    extra_genomes=args.extra_genomes,
+    zero_missing_cells=args.zero_missing_cells, label="explore / development",
+)
 (score_dir / "score_meta.json").write_text(json.dumps(meta, indent=2))
