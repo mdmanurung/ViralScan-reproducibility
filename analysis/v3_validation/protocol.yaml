@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: 42cb82560f4da3e2d52db0187163cb6601d7cc4910504b2f7a89b151277918b5
+  inventory_sha256: f64c8362a79203d6368f8978cb583a055a79624a5a7ed8841ee7f883e569e246
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2901,6 +2901,44 @@ pre_freeze_runs:
         - location: work-tree
           path: data/runs/work/hpv16_gse189670/quant.sbatch
           sha256: c05ea0421d8cad63f17ef982e8bdbc554d4cb05ad1d2ab06d48d545a2ce30d2f
+    - id: PFR-18
+      kind: outcome-generating
+      period: "2026-12-01 to 2026-12-02"
+      protocol_datasets: [ebv_srr12682296, hhv6b_srr20710641, kshv_gse190558]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-047, three runs on context-only libraries only; nothing feeds a G5 choice. (a)
+        G5-EXPLORE-ALLOC-01 (repro PR 46, branch codex/g5-explore-allocation at bdd37cc1): the allocation-method comparison on the
+        existing planted EBV SRR12682296 run and its unplanted twin from DSR round 2c (package 6b6ede32, reference cat42d). Eight
+        multimap arms (six methods, two of them also with --multimap-af-resolution parsimony) reported wrong-sibling share and
+        planted-molecule recovery per arm, level and genome; 16 explore-ledger rows; run directories
+        data/runs/round_2026-12-02_g5explore_allocation. (b) CMP-STAR2P-01 (repro PR 47, branch codex/backend-factorial at
+        38224cb4): the backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (kshv_gse190558), with arms
+        A1, A1_hostcons, A2, A3 to A5, the exon-fixed A3x to A5x, the STAR EM arm A3em and the ViralScan 2.2.0 arm A6; run directories
+        data/runs/round_2026-12-01_backend_factorial. PFR-17 names this factorial in one clause (its item 3) and lists only its
+        STAR arm script; PFR-18 adds the finished runs, arm list and result note. (c) fetch-sra real-data checks on EBV SRR12682296
+        and HHV-6B SRR20710641 (data/runs/round_2026-12-02_fetch_sra, Slurm jobs 26183468 and 26183469): a 1,000,000-spot subset
+        and the full ENA download of each library (14 GB and 15 GB on disk), with the chemistry and strand advice step (tchem and a
+        strand pilot that reports pseudoalignment rates, no viral count). Part (c) alone is an acquisition and read-structure
+        measurement (not_an_outcome); it sits in this row because it ran on the same libraries in the same period as (a) and (b),
+        and the row is outcome-generating because (a) and (b) are. Every named protocol dataset is context-only and none is declared
+        pending. No scored, pending or protected dataset was read; the tonsil, HNSCC and COVID libraries are not part of this entry.
+        The two notes sit on unmerged branches, so their evidence is recorded as work-tree with the sha256 of each file at the branch
+        tip named above; re-hash after PR 46 and PR 47 merge or if either note changes, and move the entry to location repo at that
+        point. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: work-tree
+          path: analysis/round_2026-12-02_g5explore_allocation.md
+          sha256: b2fd5e41f5228336ce742b2f97ff4901a370797f00d6e3fff5b834543d8e2716
+        - location: work-tree
+          path: analysis/round_2026-12-01_backend_factorial.md
+          sha256: 4de0b832798ca4a76c1601fe113e6a43d2b9674630943108e46d8800b7369669
+        - location: work-tree
+          path: data/runs/round_2026-12-02_fetch_sra/SRR12682296/fetch_manifest.json
+          sha256: b565d2688108265612cdc211753bc789d1810690d34cc76ac716e4755b5ebf8a
+        - location: work-tree
+          path: data/runs/round_2026-12-02_fetch_sra/SRR20710641/fetch_manifest.json
+          sha256: 50afac64daa739795f27fa009cbc5ce0057223f7eface3189765dedd5c455b76
 
 frozen_inputs:
   status: frozen
@@ -2975,6 +3013,7 @@ frozen_inputs:
     - DEV-044
     - DEV-045
     - DEV-046
+    - DEV-047
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3009,7 +3048,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: e147ce8152311c781d7e65baf697c5928cd4051dc688d3032bb390ee8b0fa66e
+  contract_sha256: d456a5f40f587bfe745fe3e709d504c0c7ed9e0298178bb917b7e83d31c765ae
 
 exclusions:
   - id: X1_invalid_input

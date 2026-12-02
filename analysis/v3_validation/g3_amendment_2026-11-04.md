@@ -136,6 +136,10 @@ Independent review round 16 (PASS with conditions, at `e1e71109`) found stale te
 | DEV-045 text | By `field_corrections`: the description named DEV-042 for DEV-045; `infected_min_molecules` is already 2.0 in the pin `3728a969` (`defaults.py:45`), so the change predates the record; the justification now states the dataset roles that were checked | DEV-046 (m1, m2) |
 | Digests | `pre_freeze_runs.inventory_sha256` 8a5f724f to 42cb8256; `frozen_inputs.contract_sha256` bd578350 to e147ce81. Harmonization, calibration, schema and workflow_matrix digests do not move | DEV-046 |
 
+## Addendum 2026-12-02: exposure row PFR-18 (DEV-047, DRAFT)
+
+Adds `pre_freeze_runs` row `PFR-18` (outcome-generating, 2026-12-01 to 2026-12-02) for three development runs on context-only libraries: the G5-EXPLORE-ALLOC-01 allocation comparison on planted EBV SRR12682296 (repro PR 46), the CMP-STAR2P-01 backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (repro PR 47), and fetch-sra checks on EBV SRR12682296 and HHV-6B SRR20710641. Nothing feeds a G5 choice. The two notes sit on unmerged branches, so their sha256 are recorded as work-tree at the branch tips; re-hash after PR 46 and PR 47 merge. Digests: `pre_freeze_runs.inventory_sha256` 42cb8256 to f64c8362; `frozen_inputs.contract_sha256` e147ce81 to d456a5f4. Nothing else moves. Not signed.
+
 ## Merge order
 
 The schema constants changed (twice: `DEV-037`, then `DEV-040`), so the packaged copy `src/viralscan/schemas/v3/validation_protocol.schema.json` in the package repo
