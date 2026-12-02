@@ -2206,3 +2206,49 @@ deviations:
     git_sha: 4304ca74
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: a0f354b4295589a01835c6bdeab15992648852685ab0890afc9be34a47768b3b
+  - deviation_id: DEV-048
+    date: '2026-12-02'
+    affected_workflow_row_ids: []
+    protocol_section: pre_freeze_runs, frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Adds pre_freeze_runs rows PFR-19 and PFR-20 and nothing else. PFR-19 inventories the
+      2026-11-02 to 2026-11-04 KSHV runs on GSE190558 (GSM5725695 to GSM5725698) and GSE154900 (GSM4682311) on package de55424 and
+      5b419d4: three arms, the _r2 reruns, the programmes, the DSR-02 _r2 evidence rows, the mixed-cell diagnosis, the veto fit and
+      the veto training gate (analysis/round_2026-11-02/, scripts/kshv_*). Both datasets are context-only (kshv_gse190558,
+      kshv_ebv_gse154900). The pre-registration prog_mixed_veto_prereg.md (committed 2026-11-03 16:53, 30d86ec4) and
+      gate_scoring_addendum.md (2026-11-04 13:06, 6d6ac903) predate any GSE184257 run. Its evidence sits on
+      origin/codex/lane-r2-veto-strand (tip 6d6ac903) and repro PR 25, not on main, so it is recorded as work-tree with the sha256
+      of each file at the branch tip; re-hash when it merges. PFR-20 inventories the 2026-11-26 to 2026-11-27 FUNC-NEW-01
+      functional runs (repro commits 31c42136 and 5fa44a77 on origin/codex/cmp-simpleaf, package bce1abb): fetch plus run on
+      GSE351695 (GSM10139029, GSM10139031, GSM10139033, GSM10139035; SARS-CoV-2 and influenza PR8 with mocks), GSE230239
+      (GSM7208744, GSM7208745; LCL, EBV with HHV-6A or HHV-6B) and GSE154900 (GSM4682311, GSM4682312). GSE351695 and GSE230239 are
+      not protocol datasets and are listed under other_datasets; no result from them informs a protocol decision. GSE154900
+      GSM4682311 is a context-only protocol dataset. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not
+      checked against these accessions by the agent; the user must confirm before signing. No dataset analysis_role was edited.
+      The ids are PFR-19 and PFR-20 because PFR-18 is the last taken. Written as a new record; it edits none of DEV-034 to
+      DEV-047. Digests moved: pre_freeze_runs.inventory_sha256 be667b3d to 55d4528b and frozen_inputs.contract_sha256 1bb4d467 to
+      4d26b43f (DEV-048 is added to frozen_inputs.recorded_deviations). harmonization.contract_sha256,
+      harmonization.dependent_fields_sha256, calibration.contract_sha256, frozen_inputs.schema_sha256 and
+      workflow_matrix.contract_sha256 are unchanged, so the schema copy needs no re-sync.
+    reason: >-
+      The ledger requires development-set use on context-only libraries to be inventoried before the freeze. The 2026-11-02 KSHV
+      round and the 2026-11-26 FUNC-NEW-01 runs were not yet listed; the ledger is append-only, so a new record adds the rows.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      Stated under pre_freeze_runs.outcome_definition and its outcome_triggered_rule. The amendment adds two inventory rows and no
+      protocol rule, endpoint, threshold or grid level. It was prompted by the need to inventory the runs, not by an outcome. The
+      protocol libraries are context-only (checked 2026-12-02), so exposure on them is disclosed here and in PFR-19 and PFR-20
+      without setting the flag (user decision Q86, 2026-10-13). No workflow row has executed, and no scored or pending dataset was
+      read. The holdout-registry check for the PFR-20 accessions is still owed by the owner.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm that PFR-19 and PFR-20 (outcome-generating, context-only development runs) are the inventory rows you want, or decline them."
+      - "OWNER OPEN: check the owner-only holdout registry (EVID-06, GSE336913, Set 3) against GSE351695, GSE230239 and GSE154900 before signing; the agent did not."
+      - "Re-hash the PFR-19 and PFR-20 work-tree entries after the lane-r2-veto-strand, PR 25 and cmp-simpleaf work merges, and move them to location repo."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
+    protocol_sha256_after: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: b65e481c
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: f05ded7a36f3a8f06eb23991620b03bc74c0a198d221023ad3ead6fffbf4be0e

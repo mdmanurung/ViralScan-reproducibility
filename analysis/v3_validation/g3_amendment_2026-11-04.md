@@ -140,6 +140,10 @@ Independent review round 16 (PASS with conditions, at `e1e71109`) found stale te
 
 Adds `pre_freeze_runs` row `PFR-18` (outcome-generating, 2026-12-01 to 2026-12-02) for three development runs on context-only libraries: the G5-EXPLORE-ALLOC-01 allocation comparison on planted EBV SRR12682296 (repro PR 46), the CMP-STAR2P-01 backend factorial on EBV SRR12682296, HHV-6B SRR20710641 and KSHV GSM5725695 (repro PR 47), and fetch-sra checks on EBV SRR12682296 and HHV-6B SRR20710641. Nothing feeds a G5 choice. The two notes are tracked files (PR 46 and PR 47 merged) and are recorded as location repo with sha256 re-hashed on 2026-12-02. Digests: `pre_freeze_runs.inventory_sha256` 42cb8256 to be667b3d; `frozen_inputs.contract_sha256` e147ce81 to 1bb4d467. Nothing else moves. Not signed.
 
+## Addendum 2026-12-02 (2): exposure rows PFR-19 and PFR-20 (DEV-048, DRAFT)
+
+Adds `pre_freeze_runs` rows `PFR-19` (outcome-generating, 2026-11-02 to 2026-11-04: KSHV GSE190558 GSM5725695 to GSM5725698 and GSE154900 GSM4682311 on package de55424 and 5b419d4; arms, `_r2` reruns, programmes, DSR-02 `_r2` rows, mixed-cell diagnosis, veto fit and training gate) and `PFR-20` (2026-11-26 to 2026-11-27: FUNC-NEW-01 fetch and run on GSE351695, GSE230239 and GSE154900, repro commits 31c42136 and 5fa44a77, package bce1abb). Both protocol datasets are context-only. GSE351695 and GSE230239 are not protocol datasets and sit under `other_datasets`; no result informs a protocol decision. The `PFR-19` pre-registration (30d86ec4) and gate addendum (6d6ac903) predate any GSE184257 run. Evidence is on unmerged branches, so it is work-tree with sha256 at the branch tips; re-hash after merge. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against the `PFR-20` accessions by the agent. Digests: `pre_freeze_runs.inventory_sha256` be667b3d to 55d4528b; `frozen_inputs.contract_sha256` 1bb4d467 to 4d26b43f. Nothing else moves. Not signed.
+
 ## Merge order
 
 The schema constants changed (twice: `DEV-037`, then `DEV-040`), so the packaged copy `src/viralscan/schemas/v3/validation_protocol.schema.json` in the package repo

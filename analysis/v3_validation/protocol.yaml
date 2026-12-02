@@ -2568,7 +2568,7 @@ pre_freeze_runs:
       re-verified because scripts evolve and the exact revision that ran is recorded
       elsewhere (explore-ledger code_sha, PLAN); work-tree is a file outside the
       repository, hashed 2026-10-13, recorded but not re-checkable by the validator.
-  inventory_sha256: be667b3d4bdf758a043b9f35fe8db524dcb90f5bd501544f0f2b7a19a8b56a51
+  inventory_sha256: 55d4528b6494c0c83a160171d70c1b66ccd3ddbcc5d0db67a2a904f327e75b71
   inventory:
     - id: PFR-01
       kind: outcome-generating
@@ -2938,6 +2938,63 @@ pre_freeze_runs:
         - location: work-tree
           path: data/runs/round_2026-12-02_fetch_sra/SRR20710641/fetch_manifest.json
           sha256: 50afac64daa739795f27fa009cbc5ce0057223f7eface3189765dedd5c455b76
+    - id: PFR-19
+      kind: outcome-generating
+      period: "2026-11-02 to 2026-11-04"
+      protocol_datasets: [kshv_gse190558, kshv_ebv_gse154900]
+      other_datasets: []
+      summary: >-
+        Development exposure appended by DEV-048, on context-only libraries only. KSHV GSE190558 (GSM5725695 to GSM5725698) and
+        GSE154900 (GSM4682311) on package de55424 and 5b419d4: three arms, the _r2 reruns, the programmes, the DSR-02 _r2
+        evidence rows, the mixed-cell diagnosis, the veto fit and the veto training gate (analysis/round_2026-11-02/ and
+        scripts/kshv_*). Both datasets are context-only (kshv_gse190558 and kshv_ebv_gse154900, roles checked 2026-12-02) and
+        neither carries no_workflow_rows_reason. No scored, pending or protected dataset was read. The pre-registration
+        prog_mixed_veto_prereg.md (committed 2026-11-03 16:53, 30d86ec4) and gate_scoring_addendum.md (2026-11-04 13:06,
+        6d6ac903) predate any GSE184257 run. The files sit on origin/codex/lane-r2-veto-strand (tip 6d6ac903) and, for part of them,
+        on repro PR 25 (codex/round-2026-11-02-kshv, head 199907ca); neither is on main. They are recorded as work-tree with the
+        sha256 of each file at the lane-r2-veto-strand tip. kshv_gse190558.md differs between that tip and the PR 25 head; re-hash when the work merges and move the entries to location repo. The inventory cannot prove that nothing
+        else ran.
+      evidence:
+        - location: work-tree
+          path: analysis/round_2026-11-02/prog_mixed_veto_prereg.md
+          sha256: df235b35d68891c6ea82146c965f230918536ed5c83c5a72542a549b89fcab06
+        - location: work-tree
+          path: analysis/round_2026-11-04_veto/gate_scoring_addendum.md
+          sha256: db9d80b6997a3db12affe0b10abc63d07cfe2ee9ae15e6d2068b3dfef07b5b27
+        - location: work-tree
+          path: analysis/round_2026-11-02/kshv_gse190558.md
+          sha256: 4f755fee9b8fb314a49bb545e98fb06fd373de1cf5249c5a42c75fa1761af322
+        - location: work-tree
+          path: analysis/round_2026-11-02/kshv_gse154900.md
+          sha256: 55741bd5ee694a898d4ce9553687f56b68f0a6e1fdf1400118581914ee0e070d
+        - location: work-tree
+          path: analysis/round_2026-11-02/kshv_summary_5b419d4.tsv
+          sha256: 398ca9b19d0925e8c2fd911ace90d0cc11a1de2bda62e53f2aa59b23e003cb8d
+        - location: work-tree
+          path: scripts/kshv_veto_training_gate.py
+          sha256: ac40ce5043256c7e54ad0b466bcb62d2dc8136307aa4e267f7d0eb5b03f55d2e
+    - id: PFR-20
+      kind: outcome-generating
+      period: "2026-11-26 to 2026-11-27"
+      protocol_datasets: [kshv_ebv_gse154900]
+      other_datasets:
+        - GSE351695 airway SARS-CoV-2 WA1 and influenza A PR8 with mocks (GSM10139029, GSM10139031, GSM10139033, GSM10139035; not a protocol dataset)
+        - GSE230239 LCL with EBV and HHV-6A or HHV-6B (GSM7208744, GSM7208745; not a protocol dataset)
+      summary: >-
+        Development exposure appended by DEV-048. FUNC-NEW-01 functional runs (repro commits 31c42136 and 5fa44a77 on
+        origin/codex/cmp-simpleaf, package bce1abb): fetch plus run on GSE351695 (GSM10139029, GSM10139031, GSM10139033,
+        GSM10139035; SARS-CoV-2 and influenza PR8 with mock arms), GSE230239 (GSM7208744, GSM7208745; LCL, EBV with HHV-6A or
+        HHV-6B) and GSE154900 (GSM4682311, GSM4682312; protocol dataset kshv_ebv_gse154900, context-only; GSM4682312 has no
+        barcode read and is unusable). GSE351695 and GSE230239 are not protocol datasets and are listed under other_datasets; no
+        result from them informs a protocol decision. OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was
+        not checked against these accessions by the agent; the user must confirm before signing. No scored, pending or protected
+        protocol dataset was read. The driver script is on an unmerged branch, so it is recorded as work-tree with its sha256 at
+        the branch tip (5fa44a77); re-hash when the branch merges. Run outputs are under
+        data/runs/round_2026-11-26_new_datasets and are not re-hashed. The inventory cannot prove that nothing else ran.
+      evidence:
+        - location: work-tree
+          path: scripts/fetch_10x_library.sh
+          sha256: 804374342c457d1635e413a7335e1c0590e17c0c6f5a9dea97dfdf13f7946f92
 
 frozen_inputs:
   status: frozen
@@ -3013,6 +3070,7 @@ frozen_inputs:
     - DEV-045
     - DEV-046
     - DEV-047
+    - DEV-048
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3047,7 +3105,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f
+  contract_sha256: 4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4
 
 exclusions:
   - id: X1_invalid_input

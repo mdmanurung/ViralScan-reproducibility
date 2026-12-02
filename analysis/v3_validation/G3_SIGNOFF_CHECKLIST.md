@@ -1,4 +1,4 @@
-# G3 sign-off checklist (draft, prepared 2026-12-01, updated for DEV-047)
+# G3 sign-off checklist (draft, prepared 2026-12-01, updated for DEV-048)
 
 Nothing here is signed, frozen or merged. An agent prepared this file in autonomous mode. The user signs G3.
 `freeze.holdout_execution_allowed` stays `false` and no agent sets it.
@@ -16,9 +16,9 @@ If both are settled, signing is one commit (see "The signature").
 
 Read in this order. About 40 minutes.
 
-1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045, DEV-046, DEV-047), Merge order.
-2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-047. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
-3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs` (new row `PFR-17`).
+1. `analysis/v3_validation/g3_amendment_2026-11-04.md`. One table per revision: Changes, Values approved, DEV-038, DEV-039/040, the 2026-11-26 addendum (DEV-042), the 2026-12-01 addenda (DEV-044, DEV-045, DEV-046, DEV-047, DEV-048), Merge order.
+2. `analysis/v3_validation/deviations.yaml`, records DEV-034 to DEV-048. Read `description`, `reason`, `outcome_triggered_justification` and `user_decision_needed` in each.
+3. `analysis/v3_validation/protocol.yaml` at the changed paths only: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `frozen_inputs.recorded_deviations`, the endpoint `count_layer` labels, `pre_freeze_runs` (new rows `PFR-17` to `PFR-20`).
 4. `analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png` (opened and inspected 2026-12-01; the bar labels match the `.tsv` and the DEV-045 text).
 
 ## What each record changes
@@ -39,6 +39,7 @@ Read in this order. About 40 minutes.
 | DEV-045 | #45 | Records your 2026-11-09 decision: a detected infected cell needs at least 2 viral molecules |
 | DEV-046 | #45 | Round 16 fixes: grid note text, the G5-winner replacement sentence, `PFR-17` exposure row, two DEV-045 corrections by `field_corrections` |
 | DEV-047 | #45 | `PFR-18` exposure row: G5-EXPLORE-ALLOC-01, CMP-STAR2P-01 backend factorial, fetch-sra real-data checks (context-only libraries; no other change) |
+| DEV-048 | #45 | `PFR-19` (KSHV round 2026-11-02 to 2026-11-04) and `PFR-20` (FUNC-NEW-01 functional runs, 2026-11-26 to 2026-11-27) exposure rows; OWNER OPEN holdout-registry check; no other change |
 
 ## Digests at the chain tip
 
@@ -50,11 +51,11 @@ Computed with the repo's own functions; `scripts/validate_v3_protocol.py` accept
 | `harmonization.dependent_fields_sha256` | `ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3` |
 | `calibration.contract_sha256` | `983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8` |
 | `frozen_inputs.schema_sha256` | `9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9` |
-| `frozen_inputs.contract_sha256` | `1bb4d46747726b104d96697e736cce3ebc7338591fa925e1a91c93d446c2eb9f` |
-| `pre_freeze_runs.inventory_sha256` | `be667b3d4bdf758a043b9f35fe8db524dcb90f5bd501544f0f2b7a19a8b56a51` |
+| `frozen_inputs.contract_sha256` | `4d26b43fd2d6a77aa49ba0db9792976bb424c944073845d732acc85c03cfaeb4` |
+| `pre_freeze_runs.inventory_sha256` | `55d4528b6494c0c83a160171d70c1b66ccd3ddbcc5d0db67a2a904f327e75b71` |
 | `workflow_matrix.contract_sha256` | `66b2d0c5a0128db9e222c5208ed9100ba6a954bb047420ffa215dbd6ec5ef26c` |
 
-DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to be667b3d; e147ce81 to 1bb4d467). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045, DEV-046 and DEV-047, so package #275 needs no new schema line.
+DEV-045 moves only `frozen_inputs.contract_sha256` (a37f6857 to bd578350). DEV-046 moves `pre_freeze_runs.inventory_sha256` (8a5f724f to 42cb8256) and `frozen_inputs.contract_sha256` (bd578350 to e147ce81). DEV-047 moves the same two again (42cb8256 to be667b3d; e147ce81 to 1bb4d467). DEV-048 moves them a third time (be667b3d to 55d4528b; 1bb4d467 to 4d26b43f). The schema, harmonization, calibration and workflow_matrix digests are the same with or without DEV-045 to DEV-048, so package #275 needs no new schema line.
 
 ## Validation output
 
@@ -101,6 +102,8 @@ The user signs by making the signing commit; agents never do. The procedure is `
 - Confirm or reverse the M2 decision (DEV-046): the G5 `defaults_selection` winner for `multimap_allocation` replaces `supported_scope.primary_allocation` (and the endpoint `count_layer` labels) through a ledgered amendment before DEF-FREEZE-01. Ties follow the existing tie-breaker unchanged (`conservative_direction` `host-conservative`). I decided it under your 2026-12-01 autonomous-release directive; it keeps the frozen tie rule.
 - `PFR-17` (DEV-046) now inventories the seen-library runs of 2026-11-09 to 2026-12-01, outcome-generating, with HPV16 GSE189670 named as unregistered. Keep it or decline it. DEV-042 and DEV-044 keep `outcome_triggered: false` because those libraries are context-only.
 - `PFR-18` (DEV-047) inventories the 2026-12-01 to 2026-12-02 development runs (allocation comparison, backend factorial, fetch-sra checks), all on context-only libraries. Keep it or decline it. The two note entries are location `repo` (PR 46 and PR 47 merged; sha256 re-hashed 2026-12-02, unchanged).
+- `PFR-19` (DEV-048) inventories the 2026-11-02 to 2026-11-04 KSHV runs (GSE190558 GSM5725695 to GSM5725698, GSE154900 GSM4682311; programmes, `_r2` reruns, veto fit and training gate), both datasets context-only. Its evidence sits on `origin/codex/lane-r2-veto-strand` and PR 25, not on main, so it is work-tree with sha256 at the branch tip; re-hash when it merges. Keep it or decline it.
+- `PFR-20` (DEV-048) inventories the FUNC-NEW-01 functional runs of 2026-11-26 to 2026-11-27 on GSE351695, GSE230239 and GSE154900 (GSM4682311/12). GSE351695 and GSE230239 are not protocol datasets (listed under `other_datasets`; no result informs a protocol decision). **OWNER OPEN: the owner-only holdout registry (EVID-06, GSE336913, Set 3) was not checked against these accessions by the agent. You must confirm before signing.**
 - DEV-045: resolve the HPV16 arm provenance against `DSR-03` and the HHV-6B denominator (482 called barcodes in the table, 11 in another count) before quoting those counts.
 - Open design items stay open: `sibling-weighted`, EBV-1/EBV-2 in `sibling_virus_pairs`, an abundance-ratio factor, objective weights (plan rows T4, T5, T8).
 
