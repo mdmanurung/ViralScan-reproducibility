@@ -28,6 +28,16 @@ Its hashes differ from the cat42d hashes in `REF-04` on purpose: the annotation 
 ## Files
 
 - `build_bench01.sbatch`: the job script. `jobs.txt`: Slurm job ids.
-- `manifest.json` and `hashes.sha256`: added after the build finishes.
+- `manifest.json`, `hashes.sha256`, `env.txt`, `anello_star.sha256`, `index_inspect.json`: build record.
+- `code_42c39200.patch.diff`: one-line keyword fix to the builder (see below).
+
+## Result
+
+Job 26370198 COMPLETED in 3 h 36 min (8 CPUs, 96G requested, MaxRSS 50.7 GB). The first submit, 26370186, failed after 1 min:
+`build_bundled_panel_ref.py` at 42c39200 passes `cache_dir` positionally to `fetch_host_cdna`, which has taken it as keyword-only since package PR #326.
+The run copy of the builder uses `cache_dir=host_cache`. This is a package bug on main (the builder script is untested after #326); no algorithm change.
+Index: 472,481 targets, k 31, kallisto 0.52.0 (bundled with kb_python). The script also built the STAR anellovirus index `anello_star/`.
+
+Determinism rerun: not run, because the first build took more than 2 h.
 
 Output directory (not in git): `/exports/archive/hg-funcgenom-research/mdmanurung/benchmark_ref_2026-12-21/viral_ref_bench01`.

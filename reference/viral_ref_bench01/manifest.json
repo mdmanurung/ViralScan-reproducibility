@@ -1,0 +1,68 @@
+{
+  "name": "viral_ref_bench01",
+  "status": "candidate, not frozen (freeze signature and DEV row are the user's)",
+  "replaces": "viral_ref_cat42d (lost) for the benchmark only",
+  "path": "/exports/archive/hg-funcgenom-research/mdmanurung/benchmark_ref_2026-12-21/viral_ref_bench01",
+  "built": "2026-12-21",
+  "package_commit": "42c39200aaecc2c6acdf167acee7df53abe5a8fa",
+  "package_commit_patch": "code_42c39200.patch.diff (one keyword fix: fetch_host_cdna cache_dir, API change of package PR #326; no algorithm change)",
+  "builder": "scripts/build_bundled_panel_ref.py",
+  "command": "python scripts/build_bundled_panel_ref.py --out <O> --ensembl-release 116 --homopolymer-run-length 20 --lowcomplexity-kmer-mask --genome-dlist <genome.fa>",
+  "panel": {
+    "release_tag": "viral-panel-v3.0",
+    "archive_sha256": "7c157694cbf2b7f85bab676eb5a64fcfab13f82b22dea17ac0c687f780b4c931",
+    "gtf_files": 393,
+    "gtf_hashes_match": "curation/panel/gtf_corpus_manifest.tsv"
+  },
+  "host": {
+    "ensembl_release": 116,
+    "gtf_gz_sha256": "ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6",
+    "cdna_gz_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1"
+  },
+  "genome_dlist": {
+    "path": "viralscan_e2e_2026-12-16/refs/grch38/genome.fa",
+    "sha256": "1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b"
+  },
+  "tools": {
+    "kallisto_in_index": "0.52.0 (kb_python bundled)",
+    "kb_python": "0.30.2",
+    "bustools": "0.45.1",
+    "minimap2": "2.31-r1302",
+    "dustmasker": "1.0.0",
+    "STAR": "2.7.11b",
+    "python": "3.11.16",
+    "env": "conda viralscan_test_full"
+  },
+  "sha256": {
+    "combined.gtf": "7291b690d155cdd0676dd071b7e8ef9c61006dd291fd579c83e901481d45133a",
+    "cdna.fa": "0a2db9c92bbd506e9e3b4b01984260e0cb3b8ba13998600409bb6ec30e1f1d5a",
+    "panel.t2g": "742cad922ec89a37d2a8e15220697c26ec5c0afede0c9991e335bd819ef870a3",
+    "panel.idx": "f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d",
+    "viral.fa": "38c67d4c5d46468d1bf051d656ea08a28bc416d69583d2599ccb7bba3e5b0335",
+    "viral_panel.gtf": "fa71677166a619ce11dc086d399545df54a23accd7939f30ae8687dbcf2ea231",
+    "combined.fa": "1822051d8a1de67e5300ecb5875179a12c49f9666852103227eb5a9a560b66f1",
+    "host/host_cdna.gtf": "ee5e647533fb23b6ac2e3929fbdd194864ffc50f9843b5b7608ece4f2c9c46c7"
+  },
+  "index": {
+    "n_targets": 472481,
+    "n_unitigs": 525120,
+    "n_kmers": 85523958,
+    "n_dlist_kmers": 2809430,
+    "k": 31
+  },
+  "slurm": {
+    "job": 26370198,
+    "partition": "all",
+    "cpus": 8,
+    "req_mem": "96G",
+    "elapsed": "03:36:41",
+    "max_rss_kib": 50727360,
+    "failed_first_attempt": "26370186 (1 min, fetch_host_cdna signature)"
+  },
+  "determinism_rerun": "not run: first build took 3 h 36 min, over the 2 h limit",
+  "notes": [
+    "near-duplicate pair FR823284.2 ~ NC_015150.1 warned, build not strict-reference (as cat42d)",
+    "AB303562 intentionally not indexed (CAT-05)",
+    "kallisto on PATH was 0.51.1 but kb used its bundled 0.52.0"
+  ]
+}

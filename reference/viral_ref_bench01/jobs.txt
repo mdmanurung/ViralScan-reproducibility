@@ -1,1 +1,2 @@
 26370186 build_bench01.sbatch 2026-12-21T19:14:29+01:00 bench01 first build
+26370198 build_bench01.sbatch 2026-12-21T19:16:27+01:00 bench01 second submit after fetch_host_cdna keyword fix (first 26370186 FAILED in 1 min)

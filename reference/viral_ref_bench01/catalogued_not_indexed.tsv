@@ -1,0 +1,2 @@
+accession	family	species	status	reason
+AB303562	Anelloviridae	Torque teno midi virus 12	intentional	byte-identical GenBank copy of NC_038359.1 (TTMDV12); dropped per CAT-05 because a duplicate sequence breaks kallisto index

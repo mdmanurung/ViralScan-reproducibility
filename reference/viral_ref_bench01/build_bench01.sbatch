@@ -30,6 +30,7 @@ ARGS=(--out "$O" --ensembl-release 116 --homopolymer-run-length 20 --lowcomplexi
   echo "minimap2 $(minimap2 --version 2>&1 | head -1)"
   echo "dustmasker $(dustmasker -version 2>&1 | head -1)"
   echo "panel_zip viral-panel-v3.0 sha256 7c157694cbf2b7f85bab676eb5a64fcfab13f82b22dea17ac0c687f780b4c931"
+  echo "code_patch (keyword cache_dir for fetch_host_cdna, API change of #326):"; cat "$B/code_42c39200.patch.diff"
   echo "gtf_files $(ls "$CODE"/src/viralscan/data/*.gtf | wc -l)"
   sha256sum "$DLIST"
   sha256sum ~/.cache/viralscan/ensembl/human/release-116/*.gz
