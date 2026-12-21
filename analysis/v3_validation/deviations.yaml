@@ -2394,3 +2394,37 @@ deviations:
     git_sha: 088b8bde
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: da7a003cd5ee5042808e90a91dc766bdcfa1c1fc46f6fcbe9b79a6bdb8ab406f
+  - deviation_id: DEV-052
+    date: '2026-12-21'
+    affected_workflow_row_ids: []
+    protocol_section: frozen_inputs
+    description: >-
+      DRAFT, proposed_pending_user_signoff. Moves provenance/PACKAGE_BASE_SHA from package commit 3728a96 to fe732c5f and
+      re-hashes the attested rows that this move made stale. It changes no protocol rule, endpoint, threshold, seed, grid level
+      or inventory row. Seven package files changed between the two commits (package PRs merged after 3728a96): README.md,
+      docs/faq.md, docs/output_reference.md, docs/v3_counting_contract.md, environment.yml, src/viralscan/scripts/build_reference.py
+      and tests/test_multimapping.py. Their sha256 values in analysis/v3_artifact_inventory.tsv and claims/registry.json were
+      re-hashed from the files at fe732c5f, and the git_sha and retrieval command of each re-hashed inventory row now name
+      fe732c5f. Rows and claims whose file did not change keep their earlier git_sha. Before the move the pinned package held an
+      older protocol schema, so the repro PRs 35, 41, 42 and 45 failed the schema check. Digests moved:
+      frozen_inputs.contract_sha256 af8b77a6 to 136cad08 (DEV-052 is added to frozen_inputs.recorded_deviations). Every other
+      section digest is unchanged, so the schema copy needs no re-sync. Written as a new record; it edits none of DEV-000 to
+      DEV-051.
+    reason: >-
+      The governance ledgers pin package file hashes at the pinned package commit. The G3 amendment stack needs the package
+      protocol schema that exists only after 3728a96, so the pin has to move. The ledger is append-only, so a new record states
+      the move and the re-hash.
+    outcome_triggered: false
+    outcome_triggered_justification: >-
+      The change is bookkeeping for a package pin and moves no protocol rule, endpoint, threshold or grid level. It was prompted
+      by failing schema checks, not by an outcome. No workflow row has executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+      - "Confirm the pin move from 3728a96 to fe732c5f and the re-hash of the seven files listed above."
+      - "Sign this record (DRAFT, proposed_pending_user_signoff). The G3 freeze, sign-off and date stay with the user, after the round-14 external review and the owed Biomni round."
+    protocol_sha256_before: af8b77a6aff9608496d7a12587d89f1594d399ed600b578a3005347e22201e7c
+    protocol_sha256_after: 136cad088069b8b9927f44ff2a3fe084c1460db72749da3085e2bcbf08bf72ce
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: e20ac30e
+    review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
+    record_sha256: e38ecd4736e716496d6c6236ca7cde2444364121184adcb76be2473209d9e6df

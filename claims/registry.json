@@ -20,7 +20,7 @@
         {
           "artifact_id": "test-multimapping",
           "path": "tests/test_multimapping.py",
-          "sha256": "089cb8f371ef122cd1f36ed432b7b93d4a2249addec5fea22198d8d8f35813d9"
+          "sha256": "117183f4e10a46d8f3865ba9fb55b283e475b91db714baa57d95ddf5d117a4a4"
         },
         {
           "artifact_id": "test-multimap-boundaries",
@@ -33,11 +33,11 @@
           "sha256": "d936a91b6f0714a6de66319a709ebcd616ac0a5a966c9089b020f11fec01fb7d"
         }
       ],
-      "git_sha": "3728a9699e3f193f88b5ea2e50e85c79dcc4cf23",
+      "git_sha": "fe732c5ffc25ed36948626e6cd5c7c460aed8736",
       "input_hashes": [
         {
           "id": "test-multimapping",
-          "sha256": "089cb8f371ef122cd1f36ed432b7b93d4a2249addec5fea22198d8d8f35813d9"
+          "sha256": "117183f4e10a46d8f3865ba9fb55b283e475b91db714baa57d95ddf5d117a4a4"
         },
         {
           "id": "test-multimap-boundaries",
@@ -228,7 +228,7 @@
         {
           "artifact_id": "build-reference-command",
           "path": "src/viralscan/scripts/build_reference.py",
-          "sha256": "ddac741875488fb1e740f03a771f788d1c9c9f461d9f42b7faa15250c42e3f7a"
+          "sha256": "0a9214a6b7497de02804e2ae05d97bf858b91b035a037b9811ec782174c30394"
         },
         {
           "artifact_id": "reference-manifest-schema",
@@ -236,7 +236,7 @@
           "sha256": "885ef61b4c2d6c562ac72897c67aff68aac33ac6c78ce3e7aab70ebd077cb055"
         }
       ],
-      "git_sha": "3728a9699e3f193f88b5ea2e50e85c79dcc4cf23",
+      "git_sha": "fe732c5ffc25ed36948626e6cd5c7c460aed8736",
       "input_hashes": [
         {
           "id": "anellovirus-accessions",

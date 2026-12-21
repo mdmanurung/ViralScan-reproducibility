@@ -6,6 +6,7 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [~] `REPIN-FE732C5F-01` (2026-12-21, `codex/g3-repin-fe732c5f`, based on `codex/dev-infected-min2` = PR #45, DRAFT for the owner): moves `PACKAGE_BASE_SHA` from `3728a969` to package `fe732c5f` so the G3 amendment PRs (#35, #41, #42, #45) see the current protocol schema. Re-hashes seven attested files from `fe732c5f` in `analysis/v3_artifact_inventory.tsv` and `claims/registry.json` (build_reference.py, tests/test_multimapping.py, docs/faq.md, docs/output_reference.md, README.md, docs/v3_counting_contract.md, environment.yml). Appends `DEV-052` (`proposed_pending_user_signoff`): `frozen_inputs.contract_sha256` af8b77a6 to 136cad08; no other section digest moves. Not signed, not merged; the G3 freeze stays with the owner.
 - [x] `G5-EXPLORE-ALLOC-02` (2026-12-03, `codex/g5-explore-alloc-02`, EXPLORE / development, feeds no G5 choice): the eight multimap allocation arms
   of `G5-EXPLORE-ALLOC-01` re-ran on the planted HSV-1 SRR8315713 and KSHV GSM5725695 to GSM5725698 libraries (DSR round 2c, planted plus twin;
   package `6b6ede32`; Slurm smoke 26190590, arms 26190653, scoring 26194351; 80 jobs, MaxRSS 3.3-10.8 GB) and were pooled with the EBV result.
