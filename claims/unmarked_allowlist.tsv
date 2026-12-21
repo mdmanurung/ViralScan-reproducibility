@@ -29,3 +29,9 @@ docs/reference_panel.md	| `--cluster` | Run `cd-hit-est` at 95% identity	CLI hel
 CHANGELOG.md	too few host blocks (< 200) or no clear host orientation (< 80 % agreeing)	strand QC thresholds (parameter), PLAN EVID-03
 docs/output_reference.md	filled when at least 200 host blocks exist and 80 % of them agree	strand QC thresholds (parameter), PLAN EVID-03
 CHANGELOG.md	Depth-based sensitivity columns are `NA`	column names (lod95_per_10k, p_detect_at_1_per_10k), not a measured value; package PLAN LOD95-DEPTH-01
+CHANGELOG.md	on EBV SRR12682296 `host-conservative` gives EBV-2 16.1 %	rationale for the default change quotes two observed EBV shares from one run (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim
+CHANGELOG.md	On 1M real 10x v2 pairs the two modes	timing note for one input, not a claim (package PLAN READFILTER-SPEED-01)
+CHANGELOG.md	in the cat42d panel 2,461 of 6,115 genes	panel gene counts behind the STAR exon fix, observed on one panel (package PLAN STAR-CDS-EXON-01)
+CHANGELOG.md	PLAN `REPORT-NA-01`	bug-fix note; the numbers are the NA string and an error text, not measured values (package PLAN REPORT-NA-01)
+docs/v3_counting_contract.md	gives EBV-2 16.1 % of EBV molecules against a 396:1	design rationale quotes one observed EBV share (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim
+docs/v3_counting_contract.md	equally), `em-cell-af` gives 4.1 %	design rationale quotes one observed EBV share (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim

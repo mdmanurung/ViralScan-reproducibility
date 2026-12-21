@@ -276,6 +276,9 @@ def _run_subcommand(sample_dir: Path, **overrides) -> dict:
         run_dir=str(sample_dir), output=None, host_h5ad="h.h5ad", n_seeds=None, n_stab_iter=None, use_hvg=True,
         stab_min_prob=None, top_n_genes=None, detection_threshold=None, hostresponse_min_umi=None,
         enrichment=False, enrichment_db=None, verbose=False, quiet=False,
+        # evaluation options of the pinned package (None = the config value)
+        cv=None, groups=None, cv_folds=None, cell_type_column=None, cell_types=None, panel_in_fold=None,
+        permutations=None, permutation_unit=None, permutation_block=None, min_negative_cells=None, min_groups=None,
     ).items():  # fmt: skip
         setattr(args, k, v)
     for k, v in overrides.items():
