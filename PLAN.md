@@ -6,6 +6,8 @@ package repo at that commit. Section classification: package `audit/main-0/triag
 
 ## Next action
 
+- [x] `LOD-CELLRULE-L1` (2026-12-25, `codex/lod-cellrule-closed-form`, no data, no outcome; user approved the plan 2026-12-25: equal-mu per infected cell, 95 % target, calibrated rows only): `scripts/v3_lod_cellrule.py` gives the closed-form detection probability for the cell rule (`P(Binomial(n_inf, P(Poisson(mu) >= k)) >= m)`) and the per-cell mean at 95 %. Tests `tests/test_v3_lod_cellrule.py` (10) check it against independent values: gamma quantile for one cell (n_inf = m = 1 gives 2.9957, the package floor), a polynomial root for 2 of 3 cells, monotonic rise, unreachable when m > n_inf. Cross-check only; the empirical probit (`v3_lod.py`, steps L2-L4) decides, and nothing here ships in the package. Left: L2 simulation (waits on G3 and the generator), L3 probit fits, L4 comparison, L5 package change.
+
 - [x] `G5-EXPLORE-ALLOC-02` (2026-12-03, `codex/g5-explore-alloc-02`, EXPLORE / development, feeds no G5 choice): the eight multimap allocation arms
   of `G5-EXPLORE-ALLOC-01` re-ran on the planted HSV-1 SRR8315713 and KSHV GSM5725695 to GSM5725698 libraries (DSR round 2c, planted plus twin;
   package `6b6ede32`; Slurm smoke 26190590, arms 26190653, scoring 26194351; 80 jobs, MaxRSS 3.3-10.8 GB) and were pooled with the EBV result.
