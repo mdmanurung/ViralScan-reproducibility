@@ -138,6 +138,13 @@ def test_m3_registry_covers_every_frozen_numeric_value(protocol):
     assert gate.frozen_key_coverage_errors(protocol) == []
 
 
+def test_m3_g3_frozen_generation_seed_does_not_deadlock_registry(protocol):
+    """DEV-056 (B-01): setting seeds.generation.value at G3 must pass FROZEN_KEY_CONSUMERS."""
+    signed = copy.deepcopy(protocol)
+    signed["seeds"]["generation"].update(status="frozen", value=20260727005)
+    assert gate.frozen_key_coverage_errors(signed) == []
+
+
 def test_m3_a_new_frozen_value_without_an_entry_fails(protocol):
     tampered = copy.deepcopy(protocol)
     tampered["seeds"]["new_stage"] = {"status": "frozen", "value": 7}

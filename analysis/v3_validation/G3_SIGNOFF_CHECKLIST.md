@@ -1,4 +1,4 @@
-# G3 sign-off checklist (draft, updated 2026-12-25 through DEV-055)
+# G3 sign-off checklist (draft, updated 2026-12-25 through DEV-056)
 
 Nothing here is signed, frozen or merged. An agent prepared this file. The user signs G3.
 `freeze.holdout_execution_allowed` stays `false` and no agent sets it.
@@ -7,7 +7,7 @@ Nothing here is signed, frozen or merged. An agent prepared this file. The user 
 
 Two gates sit before the signature, and neither is done.
 
-1. External review. `PLAN.md` ("G3 signing procedure", step 1) needs a clean round on the reviewed commit `R`: agent PASS and no open Major from Biomni. Round 16 agent review returned PASS with conditions at `e1e71109` (fixed by `DEV-046`). Independent read-only adversarial audits (not Biomni) of `9be04243` and `65eced55` produced `DEV-054` (PR #63) and `DEV-055` (PR #64), resolving all technical pre-`R` findings. The Biomni round on commit `R` is still owed (or requires explicit owner waiver).
+1. External review. `PLAN.md` ("G3 signing procedure", step 1) needs a clean round on the reviewed commit `R`: agent PASS and no open Major from Biomni. Round 16 agent review returned PASS with conditions at `e1e71109` (fixed by `DEV-046`). Independent read-only adversarial audits (not Biomni) of `9be04243`, `65eced55`, and `18c26ba2` produced `DEV-054` (PR #63), `DEV-055`, and `DEV-056` (PR #64), resolving all technical pre-`R` findings. The Biomni round on commit `R` is still owed (or requires explicit owner waiver).
 2. The open owner-only items under "Decisions for you" below.
 
 If both are settled, signing is one commit (see "The signature").
@@ -16,8 +16,8 @@ If both are settled, signing is one commit (see "The signature").
 
 Read in this order. About 40 minutes.
 
-1. `analysis/v3_validation/g3_amendment_2026-11-04.md` (covers through `DEV-051`; `DEV-052` to `DEV-055` are summarized below and in `deviations.yaml`).
-2. `analysis/v3_validation/deviations.yaml`, records `DEV-034` to `DEV-055`. Read `description`, `reason`, `outcome_triggered_justification`, `field_corrections` and `user_decision_needed` in each.
+1. `analysis/v3_validation/g3_amendment_2026-11-04.md` (covers through `DEV-051`; `DEV-052` to `DEV-056` are summarized below and in `deviations.yaml`).
+2. `analysis/v3_validation/deviations.yaml`, records `DEV-034` to `DEV-056`. Read `description`, `reason`, `outcome_triggered_justification`, `field_corrections` and `user_decision_needed` in each.
 3. `analysis/v3_validation/protocol.yaml` at the changed paths: `supported_scope.primary_allocation`, `harmonization.count_layers`, `defaults_selection.multimap_allocation`, `references[curated_human_virus]`, `datasets[evid06_gse184257].source`, `execution_readiness.training_blockers[production_reference]`, `execution_readiness.training_blockers[independent_review_round_2]`, `principal_risks[-2:]`, `frozen_inputs.recorded_deviations`, `pre_freeze_runs` (`PFR-17` to `PFR-23`).
 4. `analysis/round_2026-11-09_infected_min2/infected_threshold_counts.png`.
 
@@ -47,8 +47,9 @@ Read in this order. About 40 minutes.
 | DEV-053 | #62 | Draft amending DEV-035: `viral_ref_cat42d` is lost; proposes `viral_ref_bench01` and functional index equivalence (job 26376124; transcript delta corrected by DEV-055) |
 | DEV-054 | #63 | Pre-`R` G3 audit fixes: reconciles `curated_human_virus` / `full_human_genome_dlist` to `viral_ref_bench01` (F1), full 64-hex `panel.idx` hashes (F3), `evid06_gse184257.source` (`NC_009333.1`, 586 GTF lines) and `principal_risks[-1]` (F5), append-only `pre_freeze_runs.inventory` in `check_g3_diff.py` (F6), round 16/Biomni text (F8), `DEV-045` wording correction (F9), notes F10/F11 |
 | DEV-055 | #64 | Pre-`R` G3 re-audit fixes: corrects indexed viral transcript delta to `+537` (`6,712` vs `6,175`; `6,818` in `scale_check.json` includes `106` non-indexed GTF rows) (M1), discloses Q77 D-list departure (`-285,290` D-list k-mers; host-only Ensembl GRCh38 vs `combined.fa + GRCh38-2024-A`) and qualifies `principal_risks[-2]` (M2), notes `env.txt` `$PATH` `kallisto 0.51.1` vs `kb_python` bundled `0.52.0` and `42c39200` `code_patch` (m1), clears 6 stale `round-14` strings (m2), updates `PLAN.md` (m3), adds `reason` keys for `DEV-054` `field_corrections`, renames `test_bench01_...`, and hardens `v3_lod_cellrule.py` guards (m4) |
+| DEV-056 | #64 | Pre-`R` technical blocker fixes: registers `seeds.generation` in `FROZEN_KEY_CONSUMERS` to prevent G3 signing deadlock (B-01), adds `workflow_rows` to `RESOLVED_BLOCKERS` in `check_g3_diff.py` and reconciles `protocol.yaml` + tests (B-02), clarifies G4 functional equivalence distinguishes verified synthetic 120k-read bulk `abundance.tsv` from required single-cell `kb count` BUS / `counts_unique` / `X` parity (M-01), reconciles `reference/viral_ref_bench01/README.md` with `DEV-053`–`DEV-055` (M-02), and reconciles `holdout_salt_sha256` canonical location in `freeze_sidecar.yaml` with `freeze_sidecar_errors` validation (m-01) |
 
-## Digests at DEV-055 tip
+## Digests at DEV-056 tip
 
 Computed with `scripts/validate_v3_protocol.py` against `provenance/PACKAGE_BASE_SHA = fe732c5ffc25ed36948626e6cd5c7c460aed8736`.
 
@@ -58,11 +59,11 @@ Computed with `scripts/validate_v3_protocol.py` against `provenance/PACKAGE_BASE
 | `harmonization.dependent_fields_sha256` | `ab6f98dfb42f6c811d1cb0d4ec500304daac0efef4ed09c067ececaf1c4f72e3` |
 | `calibration.contract_sha256` | `983de63c04d0523b8c280d73d3337bf968af916ca38ca4a4a4c82fec370573f8` |
 | `frozen_inputs.schema_sha256` | `9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9` |
-| `frozen_inputs.contract_sha256` | `e905eb6e0938e5c6b5cfbc83571eb1c1195cda5509c76f855c0d1bd45c549f6e` |
+| `frozen_inputs.contract_sha256` | `8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301` |
 | `pre_freeze_runs.inventory_sha256` | `541134ab0f12947795cbf2f1017eef449824a3dbc8fe5951e5db5aeabb43537e` |
 | `workflow_matrix.contract_sha256` | `66b2d0c5a0128db9e222c5208ed9100ba6a954bb047420ffa215dbd6ec5ef26c` |
 
-`frozen_inputs.contract_sha256` progression since DEV-051: `af8b77a6` (DEV-051) -> `136cad08` (DEV-052) -> `7ea1fe6c` (DEV-053) -> `7ebea4bf` (DEV-054) -> `e905eb6e` (DEV-055). The schema, harmonization, calibration, inventory, and workflow_matrix digests are unchanged.
+`frozen_inputs.contract_sha256` progression since DEV-051: `af8b77a6` (DEV-051) -> `136cad08` (DEV-052) -> `7ea1fe6c` (DEV-053) -> `7ebea4bf` (DEV-054) -> `e905eb6e` (DEV-055) -> `8d4b2d18` (DEV-056). The schema, harmonization, calibration, inventory, and workflow_matrix digests are unchanged.
 
 ## Package pin status
 
@@ -77,9 +78,9 @@ Computed with `scripts/validate_v3_protocol.py` against `provenance/PACKAGE_BASE
 - Built from package `42c39200` + 1-line `cache_dir` `code_patch` (subsequently committed in ViralScan PR #343 / `251c3fe5`); a clean G4 rebuild should run from a clean committed SHA.
 - **D-list architecture (Q77 departure — owner decision required):** `bench01` passed `--genome-dlist viralscan_e2e_2026-12-16/refs/grch38/genome.fa` (`1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b`, Ensembl GRCh38 primary assembly, 194 contigs) alone. In `kb_python`, `--d-list` replaces the default `combined.fa` D-list rather than appending to it, so whole viral genomes are omitted and `n_dlist_kmers` dropped **`-285,290` (`-9.2%`)**, from `3,094,720` (Q77 `cat42d`: `combined.fa + GRCh38-2024-A`, `fb742121...`) to `2,809,430`.
 - **`kallisto` version:** `env.txt` logs `$PATH` `kallisto 0.51.1`, while `index_inspect.json` confirms `kb_python` used its bundled `kallisto 0.52.0`.
-- Rebuilt `panel.idx` under `kb_python` bundled `kallisto 0.52.0` differs in raw bytes (`f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d` vs `00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022`) while all 7 input/text files are byte-identical, `kallisto inspect` matches, and 120k-read `abundance.tsv` is byte-identical (max diff `0.0`).
+- Rebuilt `panel.idx` under `kb_python` bundled `kallisto 0.52.0` differs in raw bytes (`f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d` vs `00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022`) while all 7 input/text files are byte-identical, `kallisto inspect` matches, and synthetic 120k-read bulk `kallisto quant` `abundance.tsv` is byte-identical (max diff `0.0`; does not test `kb count` BUS, `counts_unique`, or `X`).
 - **Indexed viral transcript delta (corrected by `DEV-055`):** **`+537` indexed viral transcripts** (`6,712` in `bench01` `panel.t2g` / `cdna.fa` vs `6,175` in `cat42d`; `472,481` vs `471,944` total targets with `465,769` human Ensembl 116 `ENST*` transcripts). `scale_check.json`'s `6,818` counts `106` non-indexed GTF rows (`99` `gene`-only placeholders + `7` `CDS`-only unassigned transcripts).
-- Open verification items: detection impact of the `+537` indexed viral target delta and BUS output equality on real 10x reads.
+- Open verification items: detection impact of the `+537` indexed viral target delta and single-cell `kb count` BUS / `counts_unique` / `X` equality on a fixed 10x read set (required before G4 closes).
 - `curated_combined_index` stays `digest_status: pending` / `sha256: null` until G3/G4 sign-off.
 - `NC_009333.1` (KSHV / HHV-8) is confirmed present in `viral_ref_bench01/viral_panel.gtf` (586 lines).
 
@@ -87,7 +88,7 @@ Computed with `scripts/validate_v3_protocol.py` against `provenance/PACKAGE_BASE
 
 The user signs by making the signing commit; agents never do.
 
-1. Branch off `origin/main` after the `DEV-055` PR merges. That commit is `R`.
+1. Branch off `origin/main` after the `DEV-055`/`DEV-056` PR merges. That commit is `R`.
 2. Edit only paths allowed by `scripts/check_g3_diff.py` (which enforces append-only on both `frozen_inputs.recorded_deviations` and `pre_freeze_runs.inventory`).
 3. Write `analysis/v3_validation/freeze_sidecar.yaml` with `protocol_file_sha256` over the committed protocol bytes, reviewer identities and findings, `R`, the holdout salt SHA-256, the explore-ledger sha256, and the sign-off sentence and date in the user's words. Name it in `freeze.freeze_manifest`.
 4. Run and record: `python scripts/check_g3_diff.py R HEAD`, `python scripts/check_ledger_append_only.py --revision R`, `cmp` of both schema copies, `validate_v3_protocol.py` (draft valid, `--phase training` fails closed), inventory and registry validators, and pytest.
@@ -100,7 +101,7 @@ The user signs by making the signing commit; agents never do.
 - Check the private owner-only holdout registry (EVID-06, GSE336913, Set 3) against `GSE351695`, `GSE230239`, and `GSE154900` (`PFR-20`, `PFR-22`). None appear in `protocol.yaml` `datasets`, only in `pre_freeze_runs.inventory`.
 - Confirm seed `20261104` (`TARGET-VERDICT-01`, `PFR-21`).
 - Supply the secret holdout salt SHA-256 for `freeze_sidecar.yaml`.
-- Review and sign `DEV-044` to `DEV-055` (including `viral_ref_bench01` replacing lost `cat42d`, functional index equivalence, and the unverified `+537` indexed viral target delta / real-10x BUS check).
+- Review and sign `DEV-044` to `DEV-056` (including `viral_ref_bench01` replacing lost `cat42d`, G4 functional index equivalence requiring single-cell `kb count` BUS / `counts_unique` / `X` parity, and the unverified `+537` indexed viral target delta).
 - Confirm open design items stay deferred (`sibling-weighted`, EBV-1/EBV-2 in `sibling_virus_pairs`, abundance-ratio factor, objective weights; HPV-11, ANELLO-13, CAT-08 in 3.1).
 
 ## After the signature

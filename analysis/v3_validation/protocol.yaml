@@ -2357,20 +2357,22 @@ seeds:
     resolution_task: VAL-01
     freeze_required: true
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040): 20260727005; the formal G3 sign-off follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: the next integer after
+      User-approved 2026-11-04 (DEV-040): 20260727005; the formal G3 sign-off follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055/DEV-056). Rationale: the next integer after
       seeds.bootstrap in the root-date series (20260727 plus 001 to 004), distinct from every other
       stage seed, set before any generation run exists. The generator is Python, so the R integer
-      limit that hit seeds.cell_calling (Q154) does not apply. The value field stays null on
-      purpose: the frozen-key registry has no consumer entry for a seed value yet, and the G3 signing
-      commit writes the signed value and flips the status.
+      limit that hit seeds.cell_calling (Q154) does not apply. The value field stays null until G3
+      signing (FROZEN_KEY_CONSUMERS registers seeds.generation as not_yet_consumed: VAL-01 so the G3
+      signing commit can write the signed value and flip the status without deadlocking check_g3_diff.py).
       Consumer contract (DEV-038, review round 13 R13-F2): the generator reads its seed from the
       generation_seed argument (scripts/generate_truth_panel.py) and does not yet compare it with
       this field. Before the simulator blocker clears, production mode must consume or enforce the
       signed value of seeds.generation and refuse any other. Generation seeds are this value, not
       derived from seeds.root. DEF-00 B9 (D6): training generation is reproducible from the
       protocol. Holdout generation also takes an owner-held secret salt; the
-      protocol publishes only sha256 of the salt, recorded here before any
-      holdout sample is generated, and the salt is revealed at unblinding.
+      protocol publishes only sha256 of the salt, recorded in
+      analysis/v3_validation/freeze_sidecar.yaml (and the VAL-09 freeze.json via
+      scripts/v3_freeze.py) as holdout_salt_sha256 before any holdout sample is
+      generated, and the salt is revealed at unblinding.
   split:
     status: frozen
     value: 20260727001
@@ -2415,8 +2417,11 @@ references:
       (1e74081a...), and reduces n_dlist_kmers by 285,290 (-9.2%; 3,094,720 to
       2,809,430). The owner decides at G3/G4 whether G4 keeps host-only Ensembl GRCh38
       or rebuilds with combined.fa + genome.fa for Q77 parity. G4 requires functional
-      index equivalence across rebuilds (7 byte-identical files, identical kallisto
-      inspect, and byte-identical fixed-read quant). Panel changes after this choice (HPV-11 named genes, ANELLO-13 real-gene
+      index equivalence across rebuilds: 7 byte-identical input/derived text files,
+      identical kallisto inspect, byte-identical synthetic fixed-read bulk kallisto
+      quant abundance.tsv (verified on job 26376124, max diff 0.0), and identical
+      single-cell kb count BUS / counts_unique / X outputs on a fixed 10x read set
+      (required before G4 closes; not yet run). Panel changes after this choice (HPV-11 named genes, ANELLO-13 real-gene
       anellovirus panel, CAT-08 leave-one-out) go to release 3.1 and do not
       enter the v3 panel.
     host_release: null
@@ -2472,12 +2477,14 @@ references:
           panel.idx bytes differ under kb_python bundled kallisto 0.52.0
           (f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d vs
           00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022), with
-          identical kallisto inspect and identical 120k-read quant (max diff 0.0).
-          The actual +537 indexed viral transcript delta (6,712 in bench01 panel.t2g / cdna.fa
+          identical kallisto inspect and byte-identical synthetic 120k-read bulk kallisto
+          quant abundance.tsv (max diff 0.0; does not test kb count BUS, counts_unique,
+          or X). The actual +537 indexed viral transcript delta (6,712 in bench01 panel.t2g / cdna.fa
           vs 6,175 in cat42d; 472,481 vs 471,944 total targets with 465,769 human Ensembl 116
           ENST* transcripts; scale_check.json's 6,818 counts 106 non-indexed GTF rows: 99
-          gene-only placeholder rows + 7 CDS-only unassigned transcripts) and real-10x BUS
-          equality remain unverified.
+          gene-only placeholder rows + 7 CDS-only unassigned transcripts) and single-cell
+          kb count BUS / counts_unique / X equality on a fixed 10x read set remain
+          unverified and required before G4 closes.
         resolution_task: REF-07
   - id: venus_native_panel
     profile: native-published
@@ -3188,6 +3195,7 @@ frozen_inputs:
     - DEV-053
     - DEV-054
     - DEV-055
+    - DEV-056
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3222,7 +3230,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: e905eb6e0938e5c6b5cfbc83571eb1c1195cda5509c76f855c0d1bd45c549f6e
+  contract_sha256: 8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301
 
 exclusions:
   - id: X1_invalid_input
@@ -3667,7 +3675,11 @@ execution_readiness:
         Venus and Viral-Track (and VIRTUS, since dropped by DEV-040), six ViralScan rows have no comparator
         coverage, comparator reference handling contradicts published-default,
         and the deviation-ledger and environment-pinning rails are unenforced.
-        See analysis/v3_validation/sci05_review.yaml.
+        Resolved at G3 when workflow_matrix and failure_and_deviation_reporting freeze
+        (allowed by check_g3_diff.py); the missing SCI-04 executor and its
+        provenance/environment rails remain blocked separately by
+        execution_gate_unimplemented, run_provenance_binding, tool_environments, and
+        accession_linkage_unchecked. See analysis/v3_validation/sci05_review.yaml.
       resolution_task: SCI-04
     - id: accession_linkage_unchecked
       description: >-
@@ -3730,7 +3742,10 @@ execution_readiness:
         1-line cache_dir code_patch committed in ViralScan PR #343 / 251c3fe5, rebuilt job 26376124;
         a clean G4 rebuild should run from a clean committed SHA). Proposed G4 equivalence criterion:
         byte-identical inputs and derived text outputs (7 files), identical kallisto inspect
-        (472,481 targets, 85,523,958 k-mers, 2,809,430 D-list k-mers), and identical fixed-read quant,
+        (472,481 targets, 85,523,958 k-mers, 2,809,430 D-list k-mers), byte-identical synthetic
+        120k-read bulk kallisto quant abundance.tsv (verified on job 26376124, max diff 0.0), and
+        identical single-cell kb count BUS / counts_unique / X outputs on a fixed 10x read set
+        (required before G4 closes; not yet verified),
         because kb_python bundled kallisto 0.52.0 panel.idx bytes are non-deterministic across rebuilds
         (note: env.txt logs $PATH kallisto 0.51.1, while index_inspect.json confirms kb_python used
         bundled 0.52.0). Pending owner decision on Q77 D-list departure: bench01 uses host-only Ensembl
@@ -3818,10 +3833,11 @@ planned_freeze_sections:
     freeze_required: true
     description: >-
       Reviewer identity, findings, resolutions, protocol and section contract
-      digests, Git SHA, explore-ledger sha256 and the user's G3 sign-off, in the
+      digests, Git SHA, holdout_salt_sha256, explore-ledger sha256 and the user's G3 sign-off, in the
       freeze sidecar analysis/v3_validation/freeze_sidecar.yaml (named by
       freeze.freeze_manifest at G3; its protocol_file_sha256 is over the committed
-      file bytes, not a re-serialisation). Pass bar (DEV-028, UC-I1): a round
+      file bytes, not a re-serialisation, and freeze_sidecar_errors validates
+      protocol_file_sha256, holdout_salt_sha256, and present provenance fields). Pass bar (DEV-028, UC-I1): a round
       with zero open Blockers and zero open Majors and every Minor dispositioned.
       Reviewers (UC-I2): an independent agent each round and Biomni on rounds 13 and 14
       (plus the owed Biomni review on the reviewed commit R before G3 sign-off); an

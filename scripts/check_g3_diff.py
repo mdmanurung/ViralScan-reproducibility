@@ -4,7 +4,7 @@
 The G3 commit differs from the reviewed draft by construction: it fills factor levels and the generation
 seed, flips six section statuses with their digests, records the freeze, and refreshes ``pre_freeze_runs``.
 This check fails if ANYTHING else changed between the reviewed revision and the signing commit: a protocol
-path outside ``ALLOWED_PROTOCOL_PATHS``, a removed blocker other than the three G3 resolves, a file outside
+path outside ``ALLOWED_PROTOCOL_PATHS``, a removed blocker other than the four G3 resolves, a file outside
 ``ALLOWED_FILES``, or a schema, script, source or test edit. It does not sign or freeze anything.
 
     python scripts/check_g3_diff.py <reviewed-sha> <g3-commit-sha>
@@ -24,7 +24,9 @@ PROTOCOL = "analysis/v3_validation/protocol.yaml"
 SECTIONS = (
     "partitions|calibration|defaults_selection|workflow_matrix|failure_and_deviation_reporting"
 )
-RESOLVED_BLOCKERS = "partitions_metrics|independent_review_round_2|independent_review"
+RESOLVED_BLOCKERS = (
+    "partitions_metrics|workflow_rows|independent_review_round_2|independent_review"
+)
 ALLOWED_PROTOCOL_PATHS = [
     r"factors\[[^\]]+\]\.(levels|status|pending_reason)",
     r"seeds\.generation\.(status|value|pending_reason)",

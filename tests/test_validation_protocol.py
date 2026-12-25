@@ -662,17 +662,18 @@ def test_invalid_custom_schema_fails_closed(tmp_path: Path) -> None:
 
 
 # section -> (blockers that must be open while it is pending, blockers G3 removes once it is frozen).
-# workflow_rows stays open after the freeze: it also covers the missing executor, not only the draft.
+# DEV-056 (B-02): workflow_rows is removed at G3 when workflow_matrix and failure_and_deviation_reporting
+# freeze; the missing SCI-04 executor stays blocked by execution_gate_unimplemented and run_provenance_binding.
 _OWN_BLOCKERS = {
     "partitions": (("partitions_metrics",), ("partitions_metrics",)),
     "calibration": (("partitions_metrics",), ("partitions_metrics",)),
     "workflow_matrix": (
         ("workflow_rows", "tool_environments", "independent_review_round_2"),
-        ("independent_review_round_2",),
+        ("workflow_rows", "independent_review_round_2"),
     ),
     "failure_and_deviation_reporting": (
         ("workflow_rows", "independent_review_round_2"),
-        ("independent_review_round_2",),
+        ("workflow_rows", "independent_review_round_2"),
     ),
 }
 
@@ -851,8 +852,9 @@ def test_sci04_sections_are_drafted_or_signed_frozen(protocol: dict) -> None:
         protocol, "workflow_matrix", "failure_and_deviation_reporting"
     )
     blocker_ids = {b["id"] for b in protocol["execution_readiness"]["training_blockers"]}
-    assert "workflow_rows" in blocker_ids
     assert "tool_environments" in blocker_ids
+    assert "execution_gate_unimplemented" in blocker_ids
+    assert "run_provenance_binding" in blocker_ids
 
 
 def test_every_comparator_named_by_the_plan_has_a_workflow(protocol: dict) -> None:

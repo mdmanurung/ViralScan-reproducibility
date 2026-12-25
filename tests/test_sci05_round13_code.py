@@ -403,6 +403,11 @@ def test_minor_freeze_sidecar_is_opened_and_rehashed(tmp_path, protocol):
     sidecar = tmp_path / "side.yaml"
     body = {
         "protocol_file_sha256": sha(proto),
+        "holdout_salt_sha256": "a" * 64,
+        "reviewed_commit_sha": "18c26ba2",
+        "explore_ledger_sha256": "b" * 64,
+        "reviewers": ["independent-agent", "biomni"],
+        "signoff": {"owner": "mdmanurung", "date": "2026-12-25"},
         "artifacts": {
             "training_results": {"path": "results.json", "sha256": sha(results)},
             "thresholds": {"path": "thresholds.json", "sha256": sha(thresholds)},
@@ -425,6 +430,22 @@ def test_minor_freeze_sidecar_is_opened_and_rehashed(tmp_path, protocol):
     assert any("training_results" in e for e in check())
     assert check("training") == []  # artefacts exist only once training is done
     results.write_text("r")
+    # DEV-056 (m-01): holdout_salt_sha256 and provenance fields are validated
+    for bad_key, bad_val, needle in (
+        ("holdout_salt_sha256", "not-hex", "holdout_salt_sha256"),
+        ("explore_ledger_sha256", "short", "explore_ledger_sha256"),
+        ("reviewed_commit_sha", "zz", "reviewed_commit_sha"),
+        ("reviewers", [], "reviewers"),
+        ("signoff", "   ", "signoff"),
+    ):
+        tampered = {**body, bad_key: bad_val}
+        sidecar.write_text(yaml.safe_dump(tampered))
+        assert any(needle in e for e in check("training")), bad_key
+    no_salt = {k: v for k, v in body.items() if k != "holdout_salt_sha256"}
+    sidecar.write_text(yaml.safe_dump(no_salt))
+    assert check("training") == []
+    assert any("holdout_salt_sha256" in e for e in check("holdout"))
+    sidecar.write_text(yaml.safe_dump(body))
     proto.write_text("a: 2\n")
     assert any("protocol_file_sha256" in e for e in check("training"))
     sidecar.unlink()

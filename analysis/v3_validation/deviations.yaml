@@ -2619,3 +2619,58 @@ deviations:
     review_reference: independent read-only adversarial G3 readiness re-audit of ViralScan-reproducibility
       main 65eced55 (2026-12-25; not Biomni)
     record_sha256: 9f1fdbe01107b083b6f8d5707989e783d83f6f9da8f1b253b805675ac2cf39b1
+  - deviation_id: DEV-056
+    date: '2026-12-25'
+    affected_workflow_row_ids: []
+    protocol_section: seeds, references, execution_readiness, planned_freeze_sections, frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Pre-R technical blocker fixes on top of DEV-055
+      (18c26ba2). Does not sign G3, does not create freeze_sidecar.yaml, does not flip any execution flag,
+      and edits none of DEV-000 to DEV-055. Fixes 2 technical Blockers, 2 Majors, and 1 Minor from the independent
+      pre-G3 adversarial review of DEV-055: (1) B-01 resolves the G3 signing deadlock on seeds.generation:
+      registers seeds.generation in FROZEN_KEY_CONSUMERS (scripts/validate_v3_protocol.py) as not_yet_consumed:
+      VAL-01 and updates seeds.generation.pending_reason so setting seeds.generation.value = 20260727005
+      at G3 passes frozen_key_coverage_errors without editing validate_v3_protocol.py (forbidden by check_g3_diff.py),
+      with unit tests. (2) B-02 reconciles the workflow_rows training blocker across scripts/check_g3_diff.py
+      (adds workflow_rows to RESOLVED_BLOCKERS), protocol.yaml, PLAN.md, and tests (test_validation_protocol.py,
+      test_sci05_round15_code.py): workflow_rows resolves when G3 freezes workflow_matrix and failure_and_deviation_reporting,
+      while the missing SCI-04 executor remains blocked separately by execution_gate_unimplemented, run_provenance_binding,
+      tool_environments, and accession_linkage_unchecked. (3) M-01 tightens G4 functional index equivalence
+      wording in protocol.yaml (references[curated_human_virus].purpose, curated_combined_index.pending_reason,
+      production_reference blocker) and G3_SIGNOFF_CHECKLIST.md to distinguish what job 26376124 verified
+      (7 byte-identical input/text files, identical kallisto inspect, byte-identical synthetic 120k-read
+      bulk kallisto quant abundance.tsv, max diff 0.0) from required single-cell kb count BUS / counts_unique
+      / X parity on a fixed 10x read set (still unverified and required before G4 closes). (4) M-02 reconciles
+      reference/viral_ref_bench01/README.md (lines 9, 23, 40) with DEV-053 to DEV-055 (proposed G4 production
+      reference status, Q77 host-only D-list departure -285,290 k-mers, env.txt kallisto 0.51.1 vs bundled
+      0.52.0, PR #343 cache_dir patch, and job 26376124 determinism rebuild results). (5) m-01 resolves
+      the holdout_salt_sha256 location contradiction: seeds.generation.pending_reason and planned_freeze_sections.independent_review
+      now point consistently to analysis/v3_validation/freeze_sidecar.yaml (and VAL-09 freeze.json via v3_freeze.py),
+      and freeze_sidecar_errors validates holdout_salt_sha256 (required at phase=holdout, validated whenever
+      present) plus explore_ledger_sha256, reviewed_commit_sha, reviewers, and signoff when present, with
+      unit tests. Owner-only items B-03 (Biomni review / private holdout registry check) and M-04 (Q77 D-list
+      decision) remain intentionally open for the owner. Digests moved: frozen_inputs.contract_sha256 e905eb6e
+      to 8d4b2d18 (DEV-056 added to frozen_inputs.recorded_deviations). All other section digests unchanged.'
+    reason: An independent pre-G3 adversarial review of DEV-055 (18c26ba2) returned DOES-NOT-PASS due to
+      a G3 signing deadlock on seeds.generation in FROZEN_KEY_CONSUMERS (B-01), workflow_rows absent from
+      check_g3_diff.py RESOLVED_BLOCKERS (B-02), imprecise G4 bulk-vs-BUS equivalence wording (M-01), stale
+      bench01 README prose (M-02), and a holdout_salt_sha256 location/validation gap (m-01). Because check_g3_diff.py
+      forbids editing scripts, tests, references, and prose during the G3 signing commit, these must land
+      before setting commit R.
+    outcome_triggered: false
+    outcome_triggered_justification: Prompted by a read-only adversarial pre-G3 audit of protocol governance
+      scripts, tests, and reference documentation, not by any viral detection outcome. No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+    - 'Decide G4 D-list composition (Q77 departure, M-04): keep viral_ref_bench01 host-only Ensembl GRCh38
+      D-list (2,809,430 D-list k-mers, -285,290 / -9.2% vs Q77 cat42d) OR rebuild G4 with combined.fa +
+      genome.fa from a clean committed package SHA.'
+    - 'Complete the remaining owner-only G3 gates (B-03): owed Biomni review on commit R (or explicit waiver),
+      private holdout-registry check (GSE351695, GSE230239, GSE154900), seed 20261104 confirmation, holdout_salt_sha256
+      for freeze_sidecar.yaml, and sign-off of DEV-044 to DEV-056 in the G3 signing commit.'
+    protocol_sha256_before: e905eb6e0938e5c6b5cfbc83571eb1c1195cda5509c76f855c0d1bd45c549f6e
+    protocol_sha256_after: 8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 18c26ba2
+    review_reference: independent pre-G3 adversarial review of DEV-055 (18c26ba2, 2026-12-25; not Biomni)
+    record_sha256: a11fb9d944c9a9e1d6e82b524de95325e83179a86d097c231a59cc9f6207ffb6
