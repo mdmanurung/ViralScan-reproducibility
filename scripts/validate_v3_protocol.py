@@ -619,12 +619,12 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
                 "(derived_metric_rules.unknown_origin)"
             ),
             "shared-called-cell-anchor",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D5_infected_cell_recall": (
             "all exact truth-infected cells within the frozen shared anchor",
             "shared-called-cell-anchor",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D6_infected_cell_auprc": (
             "every truth-labelled barcode in the frozen shared called-cell anchor",
@@ -634,32 +634,32 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
         "D7_exact_negative_cell_false_calls": (
             "every barcode in each exact-negative frozen shared called-cell anchor",
             "exact synthetic host-only and planted host-homology negatives only",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D8_exact_negative_sample_false_calls": (
             "every exact-negative biological sample in the frozen partition",
             "exact synthetic host-only and planted host-homology negative samples",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D9_exact_negative_molecule_false_calls": (
             "all selected-method host-plus-virus molecules on the same frozen cells and common total-expression genes",
             "exact synthetic host-only and planted host-homology negatives only",
-            "viralscan-product-evidence-X-host-conservative",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af",
         ),
         "D10_presumed_negative_unexpected_calls": (
             "every barcode in each presumed-negative frozen shared called-cell anchor",
             "observational or reagent presumed-negative controls",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D11_empty_droplet_false_calls": (
             "every prespecified frozen empty-droplet barcode",
             "exact synthetic empty-droplet evaluation universe",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D12_positive_cell_rate": (
             "every barcode in the frozen shared called-cell anchor",
             "shared-called-cell-anchor",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D13_sibling_molecule_confusion": (
             "every eligible canonical planted target molecule for the prespecified virus pair",
@@ -687,7 +687,7 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
             "frozen synthetic LOD grid per virus within chemistry, with homology recorded per "
             "row and reported alongside the fit rather than as a separate fit, and technical "
             "failures retained separately",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D18_tier_specificity": (
             (
@@ -702,7 +702,7 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
                 "denominator and reported separately as background signal. Synthetic GRCh38 "
                 "backgrounds have no twin and use the exact truth directly"
             ),
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D19_tier_ppv": (
             (
@@ -713,7 +713,7 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
                 "exact synthetic truth-labelled shared cell anchors, with the same twin exclusion set"
                 " as D18_tier_specificity (DEV-025)"
             ),
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         "D20_cross_tool_absolute_unique": (
             "not-applicable-absolute-count",
@@ -738,13 +738,13 @@ def _validate_harmonization(document: dict[str, Any]) -> list[str]:
         "D24_sibling_cell_confusion": (
             "every truth-labelled anchor cell for the prespecified virus pair",
             "exact synthetic sibling-virus strata on the frozen shared cell anchor",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
         # SCI-05 r13 m2: D25 was covered only by the digest.
         "D25_absent_sibling_false_calls": (
             "every barcode in the frozen shared called-cell anchor of each one_member_only sample",
             "planted one_member_only samples, one per stratum, with the dropped member a seeded draw per pair",
-            "viralscan-product-evidence-X-host-conservative-plus-read-qc",
+            "viralscan-product-evidence-X-host-conservative-em-cell-af-plus-read-qc",
         ),
     }
     for denominator_id, expected_fields in expected_denominator_fields.items():

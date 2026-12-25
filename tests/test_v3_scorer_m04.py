@@ -350,10 +350,15 @@ def test_pre_m04_manifest_reads_and_scores_byte_identically(tmp_path):
     assert out == expected
 
 
-def test_default_generator_manifest_reads_as_it_did_before_m04(tmp_path):
+def test_default_generator_manifest_reads_as_it_did_before_m04(tmp_path, monkeypatch):
     """Digest of the reader's rows on a default (no hop, no D1) panel, taken with the pre-M04 reader."""
     import hashlib
 
+    import generate_truth_panel as gt
+
+    # The digest was taken under protocol_version 0.3.0; DEV-034 item 5 moves it to 0.4.0 and the version feeds the stage seeds.
+    live = gt.load_protocol
+    monkeypatch.setattr(gt, "load_protocol", lambda: {**live(), "protocol_version": "0.3.0"})
     hop_make(tmp_path / "panel")
     rows = score.read_truth_manifest(tmp_path / "panel" / "truth" / "truth_manifest.tsv")
     assert len(rows) == 15200
