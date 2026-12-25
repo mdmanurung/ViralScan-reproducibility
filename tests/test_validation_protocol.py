@@ -1513,16 +1513,19 @@ def test_translated_search_and_private_covid_are_scoped_out(protocol: dict) -> N
     assert "private negative control only" in exclusions["X3_legacy_or_private"]["rule"]
 
 
-def test_cat42d_is_the_production_reference_with_no_hash_before_the_g4_rebuild(
+def test_bench01_is_the_proposed_production_reference_with_no_hash_before_g4(
     protocol: dict,
 ) -> None:
-    """DEV-035 (Q9, Q16): cat42d is chosen; its index hash is not invented before the G4 rebuild."""
+    """DEV-035 amended by DEV-053 to DEV-055: viral_ref_bench01 is proposed; index hash stays pending."""
     reference = {r["id"]: r for r in protocol["references"]}["curated_human_virus"]
-    index = {a["id"]: a for a in reference["assets"]}["curated_combined_index"]
+    assets = {a["id"]: a for a in reference["assets"]}
+    index = assets["curated_combined_index"]
+    dlist = assets["full_human_genome_dlist"]
 
     assert "v3 production reference" in reference["purpose"]
     assert index["locator"].endswith("viral_ref_bench01")
     assert index["digest_status"] == "pending" and index["sha256"] is None
+    assert dlist["sha256"] == "1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b"
     blocker = {b["id"]: b for b in protocol["execution_readiness"]["training_blockers"]}[
         "production_reference"
     ]

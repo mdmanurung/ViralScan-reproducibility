@@ -59,8 +59,39 @@ def test_fractional_k_rounds_up_to_the_next_whole_molecule():
     )
 
 
-def test_bad_arguments_raise():
+@pytest.mark.parametrize(
+    "args",
+    [
+        (-1.0, 1, 1, 1),
+        (math.nan, 1, 1, 1),
+        (math.inf, 1, 1, 1),
+        (1.0, 0, 1, 1),
+        (1.0, 1, 0, 1),
+        (1.0, True, 1, 1),
+        (1.0, 1, 1, 0),
+        (1.0, 1, 1, -2.0),
+        (1.0, 1, 1, math.nan),
+        (1.0, 1, 1, math.inf),
+    ],
+)
+def test_bad_detection_probability_arguments_raise(args):
     with pytest.raises(ValueError):
-        cr.detection_probability(-1.0, 1, 1, 1)
+        cr.detection_probability(*args)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"n_inf": 1, "m": 1, "k": 1, "level": 1.0},
+        {"n_inf": 1, "m": 1, "k": 1, "level": math.nan},
+        {"n_inf": 1, "m": 1, "k": 0},
+        {"n_inf": 1, "m": 2, "k": 0},  # rejected even when m > n_inf
+        {"n_inf": 1, "m": 1, "k": math.inf},
+        {"n_inf": 0, "m": 1, "k": 1},
+        {"n_inf": 1, "m": 0, "k": 1},
+        {"n_inf": True, "m": 1, "k": 1},
+    ],
+)
+def test_bad_per_cell_mu_arguments_raise(kwargs):
     with pytest.raises(ValueError):
-        cr.per_cell_mu_at_level(1, 1, 1, level=1.0)
+        cr.per_cell_mu_at_level(**kwargs)
