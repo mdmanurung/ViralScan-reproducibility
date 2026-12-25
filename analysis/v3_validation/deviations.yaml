@@ -2428,3 +2428,44 @@ deviations:
     git_sha: e20ac30e
     review_reference: analysis/v3_validation/g3_amendment_2026-11-04.md (git_sha is the base commit the revision was written against)
     record_sha256: e38ecd4736e716496d6c6236ca7cde2444364121184adcb76be2473209d9e6df
+  - deviation_id: DEV-053
+    date: '2026-12-25'
+    affected_workflow_row_ids: []
+    protocol_section: references, execution_readiness, frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Amends DEV-035 because viral_ref_cat42d (data/references/panel_builds/viral_ref_cat42d)
+      is lost from disk and its local data checkout is gone. Proposes viral_ref_bench01 (benchmark_ref_2026-12-21/viral_ref_bench01;
+      built job 26370198, rebuilt job 26376124, 393-GTF viral-panel-v3.0 archive sha256 7c157694cbf2b7f85bab676eb5a64fcfab13f82b22dea17ac0c687f780b4c931,
+      Ensembl 116, GRCh38 D-list 1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b) as the
+      G4 production reference, and replaces byte-identical panel.idx matching with functional index equivalence:
+      (1) byte-identical sha256 for combined.fa, combined.gtf, viral.fa, viral_panel.gtf, panel.t2g, cdna.fa
+      and host/host_cdna.gtf (verified in rebuild_compare.txt, job 26376124); (2) identical kallisto inspect
+      (472,481 targets, 85,523,958 k-mers, 2,809,430 D-list k-mers, 525,120 unitigs, minimizer 23, max EC
+      9,921); (3) byte-identical abundance.tsv (max est_counts diff 0.0, 825 EM rounds) on 120,000 fixed
+      reads (mkreads.py, seed 20260727). panel.idx bytes differ under kallisto 0.52.0 (f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d
+      vs 00664dd29afc8f50...). curated_combined_index stays digest_status pending / sha256 null until G3/G4
+      sign-off. Also notes that the 643-record gap between bench01 (6,818 viral transcripts) and cat42d
+      (6,175) has not yet been tested on detection outcomes, and BUS output equality on real 10x reads has
+      not yet been verified. Changes no seed, threshold, factor level or gate status. Digests moved: frozen_inputs.contract_sha256
+      136cad08 to 7ea1fe6c (DEV-053 added to frozen_inputs.recorded_deviations). Edits none of DEV-000 to
+      DEV-052.'
+    reason: viral_ref_cat42d cannot be rebuilt or hashed because it is lost. Two identical-recipe builds
+      of viral_ref_bench01 produce byte-identical inputs/text outputs and functionally identical kallisto
+      quant outputs, but kallisto 0.52.0 panel.idx bytes are non-deterministic. An append-only DEV record
+      is required to amend DEV-035 before G3 sign-off.
+    outcome_triggered: false
+    outcome_triggered_justification: Prompted by a missing reference directory and an identical-recipe rebuild
+      determinism test (job 26376124), not by any viral detection outcome. No workflow row has executed.
+    user_decisions_recorded: []
+    user_decision_needed:
+    - Approve viral_ref_bench01 replacing lost viral_ref_cat42d as the G4 production reference.
+    - Approve functional index equivalence (7 byte-identical files + kallisto inspect + fixed-read quant)
+      in place of byte-identical panel.idx.
+    - Sign this record (DRAFT, proposed_pending_user_signoff). G3 freeze, sign-off and date stay with the
+      user.
+    protocol_sha256_before: 136cad088069b8b9927f44ff2a3fe084c1460db72749da3085e2bcbf08bf72ce
+    protocol_sha256_after: 7ea1fe6cfb0f9e91e52ecd8b2dbdf9675cabd97d7861b86365c76e74b98aad6c
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 01749175
+    review_reference: benchmark_ref_2026-12-21/rebuild_compare.txt and index_equivalence/README.md (git_sha
+      is the base commit on codex/g3-repin-fe732c5f)
+    record_sha256: 5d26c1346dfe860dfafd099b42f4e6cd17bd941ae9a5d2cb0d0fedb9e539cd70

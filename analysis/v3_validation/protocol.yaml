@@ -2436,15 +2436,18 @@ references:
         resolution_task: REF-06
       - id: curated_combined_index
         role: production quantification index, t2g, GTF, and build manifest
-        locator: data/references/panel_builds/viral_ref_cat42d
+        locator: benchmark_ref_2026-12-21/viral_ref_bench01
         digest_status: pending
         sha256: null
         freeze_required: true
         hash_source: null
         pending_reason: >-
-          DEV-035 (Q9 and Q16): the production index is cat42d. Its index, t2g, GTF and
-          build manifest are hashed at the G4 byte-identical rebuild; no hash is
-          recorded here before that rebuild.
+          DEV-053 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d is lost;
+          proposed G4 reference is viral_ref_bench01 (393-GTF panel, Ensembl 116,
+          GRCh38 D-list). Job 26376124 rebuilt all 7 input/output files byte-identically
+          (combined.fa/gtf, viral.fa, viral_panel.gtf, panel.t2g, cdna.fa, host_cdna.gtf);
+          panel.idx bytes differ under kallisto 0.52.0 (f2ed6790... vs 00664dd2...), with
+          identical kallisto inspect and identical 120k-read quant (max diff 0.0).
         resolution_task: REF-07
   - id: venus_native_panel
     profile: native-published
@@ -3152,6 +3155,7 @@ frozen_inputs:
     - DEV-050
     - DEV-051
     - DEV-052
+    - DEV-053
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3186,7 +3190,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 136cad088069b8b9927f44ff2a3fe084c1460db72749da3085e2bcbf08bf72ce
+  contract_sha256: 7ea1fe6cfb0f9e91e52ecd8b2dbdf9675cabd97d7861b86365c76e74b98aad6c
 
 exclusions:
   - id: X1_invalid_input
@@ -3688,9 +3692,12 @@ execution_readiness:
       resolution_task: SCI-04
     - id: production_reference
       description: >-
-        DEV-035 (user decisions Q9 and Q16, 2026-11-04). The production reference is
-        chosen: cat42d. What is pending is its G4 record, a byte-identical rebuild of
-        cat42d plus the GRCh38 D-list, with every hash written down. The calibrated
+        DEV-053 draft (amends DEV-035; pending user sign-off). viral_ref_cat42d is lost;
+        the proposed G4 reference is viral_ref_bench01 (built job 26370198, rebuilt
+        job 26376124). Proposed G4 equivalence criterion: byte-identical inputs and
+        derived text outputs (7 files), identical kallisto inspect (472,481 targets,
+        85,523,958 k-mers, 2,809,430 D-list k-mers), and identical fixed-read quant,
+        because kallisto 0.52.0 panel.idx bytes are non-deterministic across rebuilds. The calibrated
         host-homology safeguards are no longer a G4 item. REF-08 (host-homology
         thresholds, calibrated on training data only) and REF-09 (planted
         human-homology reads cannot reach probable or strong) run in the truth
