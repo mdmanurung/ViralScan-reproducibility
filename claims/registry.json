@@ -263,7 +263,7 @@
         {
           "artifact_id": "validation-protocol",
           "path": "analysis/v3_validation/protocol.yaml",
-          "sha256": "9f33827d80904ab53cc56ae1ea8b3bbd72774902791a522dd0c488d70003f65f"
+          "sha256": "ce75ac6c3e3f288a3dd556ff978a10e51ac16551d846685c2a393cda4fdd6947"
         },
         {
           "artifact_id": "validation-protocol-schema",
@@ -278,14 +278,14 @@
         {
           "artifact_id": "validation-protocol-tests",
           "path": "tests/test_validation_protocol.py",
-          "sha256": "401ad64114cb5430202867db9800beb3a675d0431a9ad44147ddd0d893d7eeb0"
+          "sha256": "2ee2ae0c0690eec5181bfbfc1953648c1f568069271a1dba1a44ced82e241a6e"
         }
       ],
-      "git_sha": "d81515e76a8e7b151afbd2aca95d2bbaf38b6041",
+      "git_sha": "7f79cc5074082959ba887e3489d10c4f637d418e",
       "input_hashes": [
         {
           "id": "validation-protocol",
-          "sha256": "9f33827d80904ab53cc56ae1ea8b3bbd72774902791a522dd0c488d70003f65f"
+          "sha256": "ce75ac6c3e3f288a3dd556ff978a10e51ac16551d846685c2a393cda4fdd6947"
         }
       ],
       "reference_hashes": [
