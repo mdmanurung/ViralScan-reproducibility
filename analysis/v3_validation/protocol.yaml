@@ -2245,8 +2245,8 @@ factors:
     levels: [0.01, 0.04, 0.15]
     resolution_task: VAL-01
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off still
-      follows the round-14 external review. Rationale: 20, 80 and 300 designated cells of 2,000. The status flips to frozen in the G3 signing commit.
+      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off
+      follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: 20, 80 and 300 designated cells of 2,000. The status flips to frozen in the G3 signing commit.
   - id: host_virus_homology
     description: >-
       Presence of host-derived challenge reads homologous to the panel (DEF-00
@@ -2295,8 +2295,8 @@ factors:
     levels: [0, 0.01, 0.05]
     resolution_task: VAL-01
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off still
-      follows the round-14 external review. Rationale: 0, 1 and 5 percent artefact reads bracket the measured
+      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off
+      follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: 0, 1 and 5 percent artefact reads bracket the measured
       artefact classes. The status flips to frozen in the G3 signing commit.
   - id: pcr_duplication
     description: >-
@@ -2306,8 +2306,8 @@ factors:
     levels: [2, 5, 10]
     resolution_task: VAL-01
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off still
-      follows the round-14 external review. Rationale: mean 2, 5 and 10 reads per source molecule span low to
+      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off
+      follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: mean 2, 5 and 10 reads per source molecule span low to
       heavy duplication at 25,000 reads per cell. The status flips to frozen in the G3 signing commit.
   - id: cb_umi_collisions
     description: >-
@@ -2318,8 +2318,8 @@ factors:
     levels: [0, 0.005, 0.02]
     resolution_task: VAL-01
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off still
-      follows the round-14 external review. Rationale: 0, 0.5 and 2 percent of viral molecules collide on a
+      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off
+      follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: 0, 0.5 and 2 percent of viral molecules collide on a
       corrected CB-UMI key. The status flips to frozen in the G3 signing commit.
   - id: ambient_index_hopping
     description: >-
@@ -2331,8 +2331,8 @@ factors:
     levels: [0, 0.01, 0.05]
     resolution_task: VAL-01
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off still
-      follows the round-14 external review. Rationale: 0, 1 and 5 percent of a virus's molecules relocated as
+      User-approved 2026-11-04 (DEV-040). Written by the DEF-00 amendment (DEV-020); the formal G3 sign-off
+      follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055). Rationale: 0, 1 and 5 percent of a virus's molecules relocated as
       ambient or index-hopped contamination. The status flips to frozen in the G3 signing commit.
   - id: chemistry
     description: Supported barcode and UMI geometry.
@@ -2357,20 +2357,22 @@ seeds:
     resolution_task: VAL-01
     freeze_required: true
     pending_reason: >-
-      User-approved 2026-11-04 (DEV-040): 20260727005; the formal G3 sign-off still follows the round-14 external review. Rationale: the next integer after
+      User-approved 2026-11-04 (DEV-040): 20260727005; the formal G3 sign-off follows the owed Biomni review on commit R (round 16 agent review complete; DEV-046/DEV-054/DEV-055/DEV-056). Rationale: the next integer after
       seeds.bootstrap in the root-date series (20260727 plus 001 to 004), distinct from every other
       stage seed, set before any generation run exists. The generator is Python, so the R integer
-      limit that hit seeds.cell_calling (Q154) does not apply. The value field stays null on
-      purpose: the frozen-key registry has no consumer entry for a seed value yet, and the G3 signing
-      commit writes the signed value and flips the status.
+      limit that hit seeds.cell_calling (Q154) does not apply. The value field stays null until G3
+      signing (FROZEN_KEY_CONSUMERS registers seeds.generation as not_yet_consumed: VAL-01 so the G3
+      signing commit can write the signed value and flip the status without deadlocking check_g3_diff.py).
       Consumer contract (DEV-038, review round 13 R13-F2): the generator reads its seed from the
       generation_seed argument (scripts/generate_truth_panel.py) and does not yet compare it with
       this field. Before the simulator blocker clears, production mode must consume or enforce the
       signed value of seeds.generation and refuse any other. Generation seeds are this value, not
       derived from seeds.root. DEF-00 B9 (D6): training generation is reproducible from the
       protocol. Holdout generation also takes an owner-held secret salt; the
-      protocol publishes only sha256 of the salt, recorded here before any
-      holdout sample is generated, and the salt is revealed at unblinding.
+      protocol publishes only sha256 of the salt, recorded in
+      analysis/v3_validation/freeze_sidecar.yaml (and the VAL-09 freeze.json via
+      scripts/v3_freeze.py) as holdout_salt_sha256 before any holdout sample is
+      generated, and the salt is revealed at unblinding.
   split:
     status: frozen
     value: 20260727001
@@ -2401,15 +2403,25 @@ references:
       viral_ref_cat42d (cat42b plus a checksum-pinned GRCh38 genome D-list,
       3,094,720 D-list k-mers) was previously chosen as the v3 production
       reference and passed every REF-06 gate on 2026-10-05, but viral_ref_cat42d
-      is now lost from disk. DEV-053/DEV-054 draft (amends DEV-035; pending user
+      is now lost from disk. DEV-053/DEV-054/DEV-055 draft (amends DEV-035; pending user
       sign-off): proposes viral_ref_bench01 (benchmark_ref_2026-12-21/viral_ref_bench01,
-      393-GTF viral-panel-v3.0, Ensembl 116, GRCh38 D-list; 2,809,430 D-list k-mers)
-      as the v3 production reference, pending G4 hash capture (DEV-038, review
-      round 13 F14): the hashes recorded at G4 are the binding identity, and until
-      then the D-list identity is the GRCh38 genome.fa sha256 below. G4 requires
-      functional index equivalence across rebuilds (7 byte-identical files,
-      identical kallisto inspect, and byte-identical fixed-read quant). Panel
-      changes after this choice (HPV-11 named genes, ANELLO-13 real-gene
+      393-GTF viral-panel-v3.0, Ensembl 116, host-only Ensembl GRCh38 primary assembly
+      D-list, 194 contigs; 2,809,430 D-list k-mers) as the v3 production reference,
+      pending G4 hash capture (DEV-038, review round 13 F14): the hashes recorded at G4
+      are the binding identity, and until then the D-list identity is the GRCh38
+      genome.fa sha256 below. Departure from Q77 (pending user sign-off): bench01
+      passed --genome-dlist viralscan_e2e_2026-12-16/refs/grch38/genome.fa alone, and
+      in kb_python an explicit --d-list replaces the default combined.fa D-list rather
+      than appending to it; bench01 therefore omits whole viral genomes from the D-list,
+      switches from Cell Ranger GRCh38-2024-A (fb742121...) to Ensembl GRCh38
+      (1e74081a...), and reduces n_dlist_kmers by 285,290 (-9.2%; 3,094,720 to
+      2,809,430). The owner decides at G3/G4 whether G4 keeps host-only Ensembl GRCh38
+      or rebuilds with combined.fa + genome.fa for Q77 parity. G4 requires functional
+      index equivalence across rebuilds: 7 byte-identical input/derived text files,
+      identical kallisto inspect, byte-identical synthetic fixed-read bulk kallisto
+      quant abundance.tsv (verified on job 26376124, max diff 0.0), and identical
+      single-cell kb count BUS / counts_unique / X outputs on a fixed 10x read set
+      (required before G4 closes; not yet run). Panel changes after this choice (HPV-11 named genes, ANELLO-13 real-gene
       anellovirus panel, CAT-08 leave-one-out) go to release 3.1 and do not
       enter the v3 panel.
     host_release: null
@@ -2435,11 +2447,20 @@ references:
         freeze_required: true
         hash_source: benchmark_ref_2026-12-21/viral_ref_bench01/env.txt
         pending_reason: >-
-          DEV-054 draft (amends DEV-035; pending user sign-off): viral_ref_bench01
-          GRCh38 genome D-list source (replacing lost viral_ref_cat42d/dlist.fa,
-          historical sha256 e368c0e57c749a643d51c2ad7d1b7d404b787439d4e4d40a3a82c2a41b092c65,
+          DEV-054/DEV-055 draft (amends DEV-035 and departs from Q77; pending user
+          sign-off): viral_ref_bench01 host-only Ensembl GRCh38 genome D-list source
+          (1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b; 2,809,430
+          D-list k-mers, -285,290 / -9.2% vs Q77 cat42d's 3,094,720). Passing
+          --genome-dlist alone in kb_python replaces the default combined.fa D-list
+          rather than appending to it, so whole viral genomes are omitted (historical
+          cat42d/dlist.fa combined.fa + GRCh38-2024-A: sha256
+          e368c0e57c749a643d51c2ad7d1b7d404b787439d4e4d40a3a82c2a41b092c65,
           GRCh38-2024-A fb7421217e7058120cd60a5277445198e8deef2dff1edc46cd1e98b31fe64cbb).
-          It lives outside the repository and must be reverified at the G4 freeze.
+          Note: env.txt logs $PATH kallisto 0.51.1 while kb_python used its bundled
+          kallisto 0.52.0 (index_inspect.json); bench01 was built from 42c39200 plus
+          a 1-line cache_dir code_patch (committed in ViralScan PR #343 / 251c3fe5),
+          so a clean G4 rebuild should run from a clean committed SHA. The D-list lives
+          outside the repository and must be reverified at the G4 freeze.
         resolution_task: REF-06
       - id: curated_combined_index
         role: production quantification index, t2g, GTF, and build manifest
@@ -2449,15 +2470,21 @@ references:
         freeze_required: true
         hash_source: null
         pending_reason: >-
-          DEV-053/DEV-054 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d is lost;
+          DEV-053/DEV-054/DEV-055 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d is lost;
           proposed G4 reference is viral_ref_bench01 (393-GTF panel, Ensembl 116,
-          GRCh38 D-list). Job 26376124 rebuilt all 7 input/output files byte-identically
+          host-only Ensembl GRCh38 D-list; 2,809,430 k-mers). Job 26376124 rebuilt all 7 input/output files byte-identically
           (combined.fa/gtf, viral.fa, viral_panel.gtf, panel.t2g, cdna.fa, host_cdna.gtf);
           panel.idx bytes differ under kb_python bundled kallisto 0.52.0
           (f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d vs
           00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022), with
-          identical kallisto inspect and identical 120k-read quant (max diff 0.0).
-          The 643-transcript gap (6,818 vs 6,175) and real-10x BUS equality remain unverified.
+          identical kallisto inspect and byte-identical synthetic 120k-read bulk kallisto
+          quant abundance.tsv (max diff 0.0; does not test kb count BUS, counts_unique,
+          or X). The actual +537 indexed viral transcript delta (6,712 in bench01 panel.t2g / cdna.fa
+          vs 6,175 in cat42d; 472,481 vs 471,944 total targets with 465,769 human Ensembl 116
+          ENST* transcripts; scale_check.json's 6,818 counts 106 non-indexed GTF rows: 99
+          gene-only placeholder rows + 7 CDS-only unassigned transcripts) and single-cell
+          kb count BUS / counts_unique / X equality on a fixed 10x read set remain
+          unverified and required before G4 closes.
         resolution_task: REF-07
   - id: venus_native_panel
     profile: native-published
@@ -3167,6 +3194,8 @@ frozen_inputs:
     - DEV-052
     - DEV-053
     - DEV-054
+    - DEV-055
+    - DEV-056
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3201,7 +3230,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 7ebea4bf57b78a930dbb231c9195815b3beacdac6096ddfd99b621c61ee4df02
+  contract_sha256: 8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301
 
 exclusions:
   - id: X1_invalid_input
@@ -3646,7 +3675,11 @@ execution_readiness:
         Venus and Viral-Track (and VIRTUS, since dropped by DEV-040), six ViralScan rows have no comparator
         coverage, comparator reference handling contradicts published-default,
         and the deviation-ledger and environment-pinning rails are unenforced.
-        See analysis/v3_validation/sci05_review.yaml.
+        Resolved at G3 when workflow_matrix and failure_and_deviation_reporting freeze
+        (allowed by check_g3_diff.py); the missing SCI-04 executor and its
+        provenance/environment rails remain blocked separately by
+        execution_gate_unimplemented, run_provenance_binding, tool_environments, and
+        accession_linkage_unchecked. See analysis/v3_validation/sci05_review.yaml.
       resolution_task: SCI-04
     - id: accession_linkage_unchecked
       description: >-
@@ -3704,12 +3737,19 @@ execution_readiness:
       resolution_task: SCI-04
     - id: production_reference
       description: >-
-        DEV-053 draft (amends DEV-035; pending user sign-off). viral_ref_cat42d is lost;
-        the proposed G4 reference is viral_ref_bench01 (built job 26370198, rebuilt
-        job 26376124). Proposed G4 equivalence criterion: byte-identical inputs and
-        derived text outputs (7 files), identical kallisto inspect (472,481 targets,
-        85,523,958 k-mers, 2,809,430 D-list k-mers), and identical fixed-read quant,
-        because kallisto 0.52.0 panel.idx bytes are non-deterministic across rebuilds. The calibrated
+        DEV-053/DEV-054/DEV-055 draft (amends DEV-035; pending user sign-off). viral_ref_cat42d is lost;
+        the proposed G4 reference is viral_ref_bench01 (built job 26370198 from 42c39200 plus
+        1-line cache_dir code_patch committed in ViralScan PR #343 / 251c3fe5, rebuilt job 26376124;
+        a clean G4 rebuild should run from a clean committed SHA). Proposed G4 equivalence criterion:
+        byte-identical inputs and derived text outputs (7 files), identical kallisto inspect
+        (472,481 targets, 85,523,958 k-mers, 2,809,430 D-list k-mers), byte-identical synthetic
+        120k-read bulk kallisto quant abundance.tsv (verified on job 26376124, max diff 0.0), and
+        identical single-cell kb count BUS / counts_unique / X outputs on a fixed 10x read set
+        (required before G4 closes; not yet verified),
+        because kb_python bundled kallisto 0.52.0 panel.idx bytes are non-deterministic across rebuilds
+        (note: env.txt logs $PATH kallisto 0.51.1, while index_inspect.json confirms kb_python used
+        bundled 0.52.0). Pending owner decision on Q77 D-list departure: bench01 uses host-only Ensembl
+        GRCh38 genome.fa (-285,290 D-list k-mers vs Q77 cat42d's combined.fa + GRCh38-2024-A). The calibrated
         host-homology safeguards are no longer a G4 item. REF-08 (host-homology
         thresholds, calibrated on training data only) and REF-09 (planted
         human-homology reads cannot reach probable or strong) run in the truth
@@ -3793,10 +3833,11 @@ planned_freeze_sections:
     freeze_required: true
     description: >-
       Reviewer identity, findings, resolutions, protocol and section contract
-      digests, Git SHA, explore-ledger sha256 and the user's G3 sign-off, in the
+      digests, Git SHA, holdout_salt_sha256, explore-ledger sha256 and the user's G3 sign-off, in the
       freeze sidecar analysis/v3_validation/freeze_sidecar.yaml (named by
       freeze.freeze_manifest at G3; its protocol_file_sha256 is over the committed
-      file bytes, not a re-serialisation). Pass bar (DEV-028, UC-I1): a round
+      file bytes, not a re-serialisation, and freeze_sidecar_errors validates
+      protocol_file_sha256, holdout_salt_sha256, and present provenance fields). Pass bar (DEV-028, UC-I1): a round
       with zero open Blockers and zero open Majors and every Minor dispositioned.
       Reviewers (UC-I2): an independent agent each round and Biomni on rounds 13 and 14
       (plus the owed Biomni review on the reviewed commit R before G3 sign-off); an
@@ -3840,16 +3881,22 @@ principal_risks:
     Known limitation (Q118, user, 2026-10-13): herpesvirus capture is low. A diagnosis of 8
     round-2b rows found herpes capture at 29 percent. The losses were 42 percent opposite-strand
     reads (a planter artefact, not a ViralScan loss), 19 percent outside annotated transcripts
-    (the HHV-6B GTF is CDS-only), 3 percent at transcript edges (the D-list holds whole viral
-    genomes, so reads running into UTR or intergenic sequence are dropped) and 7 percent
+    (the HHV-6B GTF is CDS-only), 3 percent at transcript edges (historical for cat42d:
+    under Q77 its D-list held whole viral genomes, 3,094,720 D-list k-mers, so reads running into
+    UTR or intergenic sequence were dropped; viral_ref_bench01 under DEV-053 to DEV-055 draft uses
+    a host-only Ensembl GRCh38 D-list of 2,809,430 k-mers with no whole viral genomes, pending
+    owner decision on whether G4 restores Q77 combined.fa + genome.fa) and 7 percent
     sibling split between EBV1 and EBV2. Whole-genome or windowed herpes pseudo-transcripts
     would address the annotation and edge losses and are deferred to protocol v2. Until then
     herpes recovery is reported as measured, together with this limitation.
   - >-
     Frozen production panel (DEV-035, user decisions Q9 and Q16, 2026-11-04; amended by
-    DEV-053/DEV-054 draft, pending user sign-off): v3 proposes viral_ref_bench01 replacing
-    lost viral_ref_cat42d (the 643-transcript delta of 6,818 vs 6,175 viral transcripts and
-    real-10x BUS output equality across panel.idx rebuilds remain unverified). Known gaps are
+    DEV-053/DEV-054/DEV-055 draft, pending user sign-off): v3 proposes viral_ref_bench01 replacing
+    lost viral_ref_cat42d (the +537 indexed viral transcript delta of 6,712 in bench01 panel.t2g /
+    cdna.fa vs 6,175 in cat42d — 6,818 in scale_check.json counts 106 non-indexed GTF rows: 99
+    gene-only placeholder rows + 7 CDS-only unassigned transcripts — the Q77 D-list departure of
+    -285,290 D-list k-mers, and real-10x BUS output equality across panel.idx rebuilds remain
+    unverified or pending owner decision). Known gaps are
     deferred to release 3.1 and are not v3 claims: the HPV-11 named-gene panel, the ANELLO-13
     real-gene anellovirus panel and the CAT-08 leave-one-out measurement.
     Host-homology safeguards (REF-08, REF-09) are measured in the truth panel's training arm and

@@ -18,6 +18,7 @@ truth is decided by the empirical probit (`v3_lod.py`), not here.
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from scipy import optimize, stats
@@ -26,10 +27,18 @@ LEVEL = 0.95  # LOD95, as in v3_lod.LOD_LEVEL
 MU_UPPER = 1.0e6  # search bracket for the per-cell mean, far above any realistic value
 
 
+def _validate_counts_and_k(n_inf: int, m: int, k: float) -> None:
+    if isinstance(n_inf, bool) or isinstance(m, bool) or n_inf < 1 or m < 1:
+        raise ValueError("n_inf and m must be integers >= 1")
+    if isinstance(k, bool) or not math.isfinite(k) or k <= 0:
+        raise ValueError("k must be a finite number > 0")
+
+
 def detection_probability(mu: float, n_inf: int, m: int, k: float) -> float:
     """P(at least `m` of `n_inf` cells hold at least `k` molecules) with Poisson(`mu`) per cell."""
-    if mu < 0 or n_inf < 1 or m < 1:
-        raise ValueError("mu must be >= 0 and n_inf, m >= 1")
+    if isinstance(mu, bool) or not math.isfinite(mu) or mu < 0:
+        raise ValueError("mu must be a finite number >= 0")
+    _validate_counts_and_k(n_inf, m, k)
     if m > n_inf:
         return 0.0
     # k may be fractional (infected_min_molecules 2.0 is a float): a count reaches k when it reaches ceil(k)
@@ -45,8 +54,9 @@ def per_cell_mu_at_level(
 
     `status` is "ok", or "unreachable" when `m > n_inf` (no mean can satisfy the rule).
     """
-    if not 0 < level < 1:
-        raise ValueError("level must be in (0, 1)")
+    _validate_counts_and_k(n_inf, m, k)
+    if isinstance(level, bool) or not math.isfinite(level) or not 0 < level < 1:
+        raise ValueError("level must be a finite number in (0, 1)")
     if m > n_inf:
         return {"status": "unreachable", "mu": None, "total_expected_observed": None}
     mu = optimize.brentq(

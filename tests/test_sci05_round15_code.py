@@ -266,7 +266,13 @@ def _g3_edit(protocol):
     doc["execution_readiness"]["training_blockers"] = [
         b
         for b in doc["execution_readiness"]["training_blockers"]
-        if b["id"] not in {"partitions_metrics", "independent_review_round_2", "independent_review"}
+        if b["id"]
+        not in {
+            "partitions_metrics",
+            "workflow_rows",
+            "independent_review_round_2",
+            "independent_review",
+        }
     ]
     return doc
 
@@ -275,6 +281,7 @@ def test_the_g3_diff_check_accepts_exactly_the_freeze_edits(protocol):
     assert g3.protocol_violations(protocol, protocol) == []
     doc = _g3_edit(protocol)
     assert g3.protocol_violations(protocol, doc) == []
+    assert gate.frozen_key_coverage_errors(doc) == []
     doc["pre_freeze_runs"]["inventory"].append({"id": "PFR-99", "notes": "appended"})
     assert g3.protocol_violations(protocol, doc) == []
 
@@ -293,6 +300,13 @@ def test_the_g3_diff_check_accepts_exactly_the_freeze_edits(protocol):
                 b
                 for b in d["execution_readiness"]["training_blockers"]
                 if b["id"] != "run_provenance_binding"
+            ]
+        ),
+        lambda d: d["execution_readiness"].update(
+            training_blockers=[
+                b
+                for b in d["execution_readiness"]["training_blockers"]
+                if b["id"] != "execution_gate_unimplemented"
             ]
         ),
         lambda d: d["frozen_inputs"]["recorded_deviations"].pop(0),

@@ -1643,12 +1643,17 @@ def freeze_sidecar_errors(
 ) -> list[str]:
     """Open the freeze sidecar named by ``freeze.freeze_manifest`` and re-hash what it pins.
 
-    SCI-05 r13: the sidecar had no reader, so "hashed" was a manual claim. Layout (the file is
-    written at G3): ``protocol_file_sha256`` over the committed protocol bytes and, for the holdout
-    phase, ``artifacts.training_results`` and ``artifacts.thresholds``, each ``{path, sha256}``
-    (path relative to the repository root) whose sha256 must equal ``freeze.training_results_sha256``
-    / ``freeze.thresholds_sha256`` and the bytes on disk. ``freeze_manifest: null`` (draft) checks
-    nothing; a named manifest that is missing or malformed is an error at every phase.
+    SCI-05 r13 / DEV-056: the sidecar is written at G3 and is the canonical location for
+    ``holdout_salt_sha256``. Layout: ``protocol_file_sha256`` over the committed protocol bytes
+    (required at every phase); ``holdout_salt_sha256`` (64-hex SHA-256 of the owner-held secret
+    holdout salt; validated whenever present and required at ``phase == "holdout"``); optional
+    G3 provenance fields ``reviewed_commit_sha`` (7-40 hex), ``explore_ledger_sha256`` (64-hex),
+    ``reviewers`` (non-empty list), and ``signoff`` (non-empty string or mapping); and, for the
+    holdout phase, ``artifacts.training_results`` and ``artifacts.thresholds``, each
+    ``{path, sha256}`` (path relative to the repository root) whose sha256 must equal
+    ``freeze.training_results_sha256`` / ``freeze.thresholds_sha256`` and the bytes on disk.
+    ``freeze_manifest: null`` (draft) checks nothing; a named manifest that is missing or
+    malformed is an error at every phase.
     """
     freeze = document.get("freeze") or {}
     name = freeze.get("freeze_manifest")
@@ -1667,6 +1672,35 @@ def freeze_sidecar_errors(
         != hashlib.sha256(protocol_path.read_bytes()).hexdigest()
     ):
         errors.append("freeze sidecar protocol_file_sha256 does not match the protocol file bytes")
+    if "holdout_salt_sha256" in sidecar or phase == "holdout":
+        salt_hash = sidecar.get("holdout_salt_sha256")
+        if not isinstance(salt_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", salt_hash):
+            errors.append(
+                "freeze sidecar holdout_salt_sha256 must be a 64-character lowercase hex SHA-256"
+            )
+    if "explore_ledger_sha256" in sidecar:
+        explore_hash = sidecar.get("explore_ledger_sha256")
+        if not isinstance(explore_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", explore_hash):
+            errors.append(
+                "freeze sidecar explore_ledger_sha256 must be a 64-character lowercase hex SHA-256"
+            )
+    if "reviewed_commit_sha" in sidecar:
+        reviewed_sha = sidecar.get("reviewed_commit_sha")
+        if not isinstance(reviewed_sha, str) or not re.fullmatch(r"[0-9a-f]{7,40}", reviewed_sha):
+            errors.append(
+                "freeze sidecar reviewed_commit_sha must be a 7-to-40-character lowercase hex SHA"
+            )
+    if "reviewers" in sidecar:
+        reviewers = sidecar.get("reviewers")
+        if not isinstance(reviewers, list) or not reviewers:
+            errors.append("freeze sidecar reviewers must be a non-empty list")
+    if "signoff" in sidecar:
+        signoff = sidecar.get("signoff")
+        if not (
+            (isinstance(signoff, str) and signoff.strip())
+            or (isinstance(signoff, dict) and bool(signoff))
+        ):
+            errors.append("freeze sidecar signoff must be a non-empty string or mapping")
     if phase == "holdout":
         artifacts = sidecar.get("artifacts") or {}
         for key, field in (
@@ -1844,7 +1878,8 @@ def require_protocol_run_config(
 #: ``not_yet_consumed: <stage>`` -- the consumer belongs to a stage not built yet.
 #: Keys are dotted prefixes; every numeric leaf under one is covered by it.
 FROZEN_KEY_CONSUMERS: dict[str, str] = {
-    "seeds.root": "not_yet_consumed: VAL-01 (seeds.generation pending; Panel.rng takes --generation-seed)",
+    "seeds.root": "not_yet_consumed: VAL-01 (root seed; stage seeds fixed/derived, generation uses seeds.generation)",
+    "seeds.generation": "not_yet_consumed: VAL-01 (generate_truth_panel.py --production must enforce signed seeds.generation before simulator blocker clears)",
     "seeds.split": "consumed: generate_truth_panel.Panel",  # also production_structure_errors
     "seeds.cell_calling": "consumed: validate_v3_protocol.run_config_errors",
     "seeds.evidence_sampling": "not_yet_consumed: SCI-04 executor (viralscan evidence --sampling-seed)",

@@ -2537,3 +2537,140 @@ deviations:
     review_reference: independent read-only adversarial G3 readiness audit of ViralScan-reproducibility
       main 9be04243 (2026-12-25; not Biomni)
     record_sha256: f27a1af2ed2c64fbf9f681ccc879100f554d0ccadb5f0276d6557b6d099c65d3
+  - deviation_id: DEV-055
+    date: '2026-12-25'
+    affected_workflow_row_ids: []
+    protocol_section: factors, seeds, references, execution_readiness, principal_risks, frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Pre-R G3 readiness re-audit fixes on top of DEV-054
+      (main 65eced55). Does not sign G3, does not flip any execution flag, and edits none of DEV-000 to
+      DEV-054. Fixes 2 Majors and 4 Minors from the independent read-only adversarial re-audit of 65eced55
+      (not Biomni): (1) M1 corrects the viral_ref_bench01 vs viral_ref_cat42d indexed viral transcript delta
+      from +643 (6,818 vs 6,175) to +537 (6,712 in bench01 panel.t2g / cdna.fa vs 6,175 in cat42d; 472,481
+      vs 471,944 total targets with 465,769 human Ensembl 116 ENST* transcripts). scale_check.json''s 6,818
+      counts 106 non-indexed GTF rows: 99 gene-only placeholder rows plus 7 CDS-only unassigned transcripts
+      (the 1 apparent space-typo row ROTA_A_RVA_s4_g p1 is indexed as ROTA_A_RVA_s4_gp1). Updated protocol.yaml
+      curated_combined_index.pending_reason, principal_risks[-1], and G3_SIGNOFF_CHECKLIST.md; corrected
+      DEV-053/DEV-054 via field_corrections below. (2) M2 discloses the Q77 D-list architectural departure:
+      viral_ref_bench01 passed --genome-dlist viralscan_e2e_2026-12-16/refs/grch38/genome.fa (Ensembl GRCh38
+      primary assembly, 194 contigs) alone, and in kb_python an explicit --d-list replaces the default combined.fa
+      D-list rather than appending to it; bench01 therefore omits whole viral genomes from the D-list, switches
+      from Cell Ranger GRCh38-2024-A (fb742121...) to Ensembl GRCh38 (1e74081a...), and drops n_dlist_kmers
+      by -285,290 (-9.2%; 3,094,720 to 2,809,430). Updated curated_human_virus.purpose, full_human_genome_dlist.pending_reason,
+      production_reference blocker, and qualified principal_risks[-2] as historical for cat42d. Owner decides
+      whether G4 keeps host-only Ensembl GRCh38 or rebuilds with combined.fa + genome.fa for Q77 parity.
+      (3) m1 notes that viral_ref_bench01/env.txt logs $PATH kallisto 0.51.1 while index_inspect.json confirms
+      kb_python used bundled kallisto 0.52.0, and that bench01 was built from 42c39200 plus a 1-line cache_dir
+      code_patch (committed in ViralScan PR #343 / 251c3fe5); a clean G4 rebuild should run from a clean
+      committed SHA. (4) m2 updates the six remaining ''round-14 external review'' strings in protocol.yaml
+      (factors[infected_cell_fraction, low_complexity, pcr_duplication, cb_umi_collisions, ambient_index_hopping]
+      and seeds.generation pending_reason) to cite the owed Biomni review on commit R. (5) m3 marks REPIN-FE732C5F-01
+      complete in PLAN.md and adds DEV-053/DEV-054/DEV-055 rows. (6) m4 records reason provenance for DEV-054''s
+      two field_corrections entries, renames test_cat42d_is_the_production_reference_with_no_hash_before_the_g4_rebuild
+      to test_bench01_is_the_proposed_production_reference_with_no_hash_before_g4 (with D-list sha256 assertion),
+      and hardens scripts/v3_lod_cellrule.py input validation (finite, k > 0, non-bool ints checked before
+      m > n_inf) with tests. Digests moved: frozen_inputs.contract_sha256 7ebea4bf to e905eb6e (DEV-055
+      added to frozen_inputs.recorded_deviations). All other section digests unchanged.'
+    reason: An independent read-only adversarial re-audit of main 65eced55 caught an overstated bench01
+      vs cat42d transcript delta (+643 vs actual +537 indexed), an undisclosed Q77 D-list departure (-285,290
+      D-list k-mers contradicting principal_risks[-2]), and minor kallisto/round-14/PLAN/test/guard drift.
+      Because check_g3_diff.py locks references, principal_risks, and production_reference out of the G3
+      signing commit, these fixes must land before setting commit R.
+    outcome_triggered: false
+    outcome_triggered_justification: Prompted by a read-only G3 readiness re-audit comparing tracked protocol
+      prose against on-disk panel.t2g, index_inspect JSONs, and kb_python --d-list behavior, not by any
+      viral detection outcome. No workflow row has executed, and no scored or pending dataset was read.
+    field_corrections:
+    - deviation_id: DEV-053
+      field: description
+      reason: DEV-053 subtracted cat42d's indexed panel.t2g count (6,175) from bench01's scale_check.json
+        n_transcripts (6,818), which includes 106 non-indexed GTF rows (99 gene-only placeholders + 7 CDS-only
+        unassigned transcripts). Actual indexed viral target count in bench01 panel.t2g / cdna.fa is 6,712
+        (+537 vs cat42d; 472,481 vs 471,944 total targets with 465,769 human Ensembl 116 ENST* transcripts).
+      corrected_value: 'DEV-053 transcript-delta correction (via DEV-055): viral_ref_bench01 indexes 6,712
+        viral transcripts (472,481 total - 465,769 human ENST*), +537 vs cat42d''s 6,175 (471,944 total),
+        not +643 (6,818 in scale_check.json counts 106 non-indexed GTF rows). Also note bench01 omits whole
+        viral genomes from its D-list (2,809,430 vs Q77 cat42d''s 3,094,720 D-list k-mers; -285,290 / -9.2%).'
+    - deviation_id: DEV-054
+      field: description
+      reason: DEV-054 carried forward DEV-053's 643 / 6,818 figure without noting the Q77 D-list composition
+        change (-285,290 D-list k-mers) or the env.txt $PATH kallisto 0.51.1 vs kb_python bundled 0.52.0
+        discrepancy, and omitted reason keys on its field_corrections entries.
+      corrected_value: 'DEV-054 addendum (via DEV-055): indexed viral delta is +537 (6,712 vs 6,175; 6,818
+        includes 106 non-indexed GTF rows); bench01 uses a host-only Ensembl GRCh38 D-list (2,809,430 k-mers,
+        -285,290 vs Q77 cat42d''s 3,094,720); env.txt logs $PATH kallisto 0.51.1 while index_inspect.json
+        confirms kb_python bundled 0.52.0; bench01 was built from 42c39200 + 1-line cache_dir patch (committed
+        PR #343 / 251c3fe5). DEV-054 field_corrections reasons: (a) DEV-045.user_decisions_recorded aligned
+        with actual defaults.py value 2.0 (re-audit F9); (b) DEV-053.review_reference recorded full 64-hex
+        rebuilt panel.idx sha256 and env.txt path (re-audit F3).'
+    user_decisions_recorded: []
+    user_decision_needed:
+    - 'Decide G4 D-list composition (Q77 departure): keep viral_ref_bench01''s host-only Ensembl GRCh38
+      D-list (1e74081a..., 2,809,430 D-list k-mers, -285,290 / -9.2% vs Q77 cat42d) OR rebuild G4 with combined.fa
+      + genome.fa to restore Q77 parity (from a clean committed package SHA without code_42c39200.patch.diff).'
+    - Confirm acceptance (or schedule G4/G5 verification) of the +537 indexed viral transcript delta (6,712
+      in bench01 panel.t2g / cdna.fa vs 6,175 in cat42d) and real-10x BUS equality across panel.idx rebuilds.
+    - 'Complete the remaining owner-only G3 gates: owed Biomni review on commit R (or explicit waiver),
+      private holdout-registry check (GSE351695, GSE230239, GSE154900), seed 20261104 confirmation, holdout
+      salt SHA-256, and sign-off of DEV-044 to DEV-055 in the G3 signing commit.'
+    protocol_sha256_before: 7ebea4bf57b78a930dbb231c9195815b3beacdac6096ddfd99b621c61ee4df02
+    protocol_sha256_after: e905eb6e0938e5c6b5cfbc83571eb1c1195cda5509c76f855c0d1bd45c549f6e
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 65eced55
+    review_reference: independent read-only adversarial G3 readiness re-audit of ViralScan-reproducibility
+      main 65eced55 (2026-12-25; not Biomni)
+    record_sha256: 9f1fdbe01107b083b6f8d5707989e783d83f6f9da8f1b253b805675ac2cf39b1
+  - deviation_id: DEV-056
+    date: '2026-12-25'
+    affected_workflow_row_ids: []
+    protocol_section: seeds, references, execution_readiness, planned_freeze_sections, frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Pre-R technical blocker fixes on top of DEV-055
+      (18c26ba2). Does not sign G3, does not create freeze_sidecar.yaml, does not flip any execution flag,
+      and edits none of DEV-000 to DEV-055. Fixes 2 technical Blockers, 2 Majors, and 1 Minor from the independent
+      pre-G3 adversarial review of DEV-055: (1) B-01 resolves the G3 signing deadlock on seeds.generation:
+      registers seeds.generation in FROZEN_KEY_CONSUMERS (scripts/validate_v3_protocol.py) as not_yet_consumed:
+      VAL-01 and updates seeds.generation.pending_reason so setting seeds.generation.value = 20260727005
+      at G3 passes frozen_key_coverage_errors without editing validate_v3_protocol.py (forbidden by check_g3_diff.py),
+      with unit tests. (2) B-02 reconciles the workflow_rows training blocker across scripts/check_g3_diff.py
+      (adds workflow_rows to RESOLVED_BLOCKERS), protocol.yaml, PLAN.md, and tests (test_validation_protocol.py,
+      test_sci05_round15_code.py): workflow_rows resolves when G3 freezes workflow_matrix and failure_and_deviation_reporting,
+      while the missing SCI-04 executor remains blocked separately by execution_gate_unimplemented, run_provenance_binding,
+      tool_environments, and accession_linkage_unchecked. (3) M-01 tightens G4 functional index equivalence
+      wording in protocol.yaml (references[curated_human_virus].purpose, curated_combined_index.pending_reason,
+      production_reference blocker) and G3_SIGNOFF_CHECKLIST.md to distinguish what job 26376124 verified
+      (7 byte-identical input/text files, identical kallisto inspect, byte-identical synthetic 120k-read
+      bulk kallisto quant abundance.tsv, max diff 0.0) from required single-cell kb count BUS / counts_unique
+      / X parity on a fixed 10x read set (still unverified and required before G4 closes). (4) M-02 reconciles
+      reference/viral_ref_bench01/README.md (lines 9, 23, 40) with DEV-053 to DEV-055 (proposed G4 production
+      reference status, Q77 host-only D-list departure -285,290 k-mers, env.txt kallisto 0.51.1 vs bundled
+      0.52.0, PR #343 cache_dir patch, and job 26376124 determinism rebuild results). (5) m-01 resolves
+      the holdout_salt_sha256 location contradiction: seeds.generation.pending_reason and planned_freeze_sections.independent_review
+      now point consistently to analysis/v3_validation/freeze_sidecar.yaml (and VAL-09 freeze.json via v3_freeze.py),
+      and freeze_sidecar_errors validates holdout_salt_sha256 (required at phase=holdout, validated whenever
+      present) plus explore_ledger_sha256, reviewed_commit_sha, reviewers, and signoff when present, with
+      unit tests. Owner-only items B-03 (Biomni review / private holdout registry check) and M-04 (Q77 D-list
+      decision) remain intentionally open for the owner. Digests moved: frozen_inputs.contract_sha256 e905eb6e
+      to 8d4b2d18 (DEV-056 added to frozen_inputs.recorded_deviations). All other section digests unchanged.'
+    reason: An independent pre-G3 adversarial review of DEV-055 (18c26ba2) returned DOES-NOT-PASS due to
+      a G3 signing deadlock on seeds.generation in FROZEN_KEY_CONSUMERS (B-01), workflow_rows absent from
+      check_g3_diff.py RESOLVED_BLOCKERS (B-02), imprecise G4 bulk-vs-BUS equivalence wording (M-01), stale
+      bench01 README prose (M-02), and a holdout_salt_sha256 location/validation gap (m-01). Because check_g3_diff.py
+      forbids editing scripts, tests, references, and prose during the G3 signing commit, these must land
+      before setting commit R.
+    outcome_triggered: false
+    outcome_triggered_justification: Prompted by a read-only adversarial pre-G3 audit of protocol governance
+      scripts, tests, and reference documentation, not by any viral detection outcome. No workflow row has
+      executed, and no scored or pending dataset was read.
+    user_decisions_recorded: []
+    user_decision_needed:
+    - 'Decide G4 D-list composition (Q77 departure, M-04): keep viral_ref_bench01 host-only Ensembl GRCh38
+      D-list (2,809,430 D-list k-mers, -285,290 / -9.2% vs Q77 cat42d) OR rebuild G4 with combined.fa +
+      genome.fa from a clean committed package SHA.'
+    - 'Complete the remaining owner-only G3 gates (B-03): owed Biomni review on commit R (or explicit waiver),
+      private holdout-registry check (GSE351695, GSE230239, GSE154900), seed 20261104 confirmation, holdout_salt_sha256
+      for freeze_sidecar.yaml, and sign-off of DEV-044 to DEV-056 in the G3 signing commit.'
+    protocol_sha256_before: e905eb6e0938e5c6b5cfbc83571eb1c1195cda5509c76f855c0d1bd45c549f6e
+    protocol_sha256_after: 8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 18c26ba2
+    review_reference: independent pre-G3 adversarial review of DEV-055 (18c26ba2, 2026-12-25; not Biomni)
+    record_sha256: a11fb9d944c9a9e1d6e82b524de95325e83179a86d097c231a59cc9f6207ffb6
