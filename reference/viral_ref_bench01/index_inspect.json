@@ -1,0 +1,14 @@
+{
+  "max_ec_size": 9921,
+  "discarded_ec_count": 0,
+  "n_unitigs": 525120,
+  "n_targets": 472481,
+  "n_kmers": 85523958,
+  "n_dlist_kmers": 2809430,
+  "k": 31,
+  "index_version": 13,
+  "kallisto": "/exports/archive/hg-funcgenom-research/mdmanurung/conda/envs/viralscan_test_full/lib/python3.11/site-packages/kb_python/bins/linux/kallisto/kallisto",
+  "kallisto_version": "0.52.0",
+  "index": "/exports/archive/hg-funcgenom-research/mdmanurung/benchmark_ref_2026-12-21/viral_ref_bench01/panel.idx",
+  "index_bytes": 530957087
+}

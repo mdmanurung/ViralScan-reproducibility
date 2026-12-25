@@ -1,0 +1,17 @@
+cached-property @ file:///home/conda/feedstock_root/build_artifacts/cached_property_1615209429212/work
+certifi==2021.10.8
+cutadapt @ file:///opt/conda/conda-bld/cutadapt_1617790579816/work
+dnaio @ file:///opt/conda/conda-bld/dnaio_1619511668685/work
+h5py @ file:///home/conda/feedstock_root/build_artifacts/h5py_1624405615966/work
+isal @ file:///home/conda/feedstock_root/build_artifacts/python-isal_1627044579198/work
+numpy @ file:///home/conda/feedstock_root/build_artifacts/numpy_1626648378336/work
+pandas==1.3.0
+parallel-fastq-dump @ file:///opt/conda/conda-bld/parallel-fastq-dump_1618336676089/work
+pybedtools==0.8.2
+pysam==0.16.0.1
+python-dateutil==2.8.1
+pytz==2020.1
+scipy @ file:///home/conda/feedstock_root/build_artifacts/scipy_1619561912123/work
+six==1.15.0
+wget==3.2
+xopen @ file:///home/conda/feedstock_root/build_artifacts/xopen_1632239056053/work
