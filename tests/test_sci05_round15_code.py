@@ -273,7 +273,10 @@ def _g3_edit(protocol):
 
 def test_the_g3_diff_check_accepts_exactly_the_freeze_edits(protocol):
     assert g3.protocol_violations(protocol, protocol) == []
-    assert g3.protocol_violations(protocol, _g3_edit(protocol)) == []
+    doc = _g3_edit(protocol)
+    assert g3.protocol_violations(protocol, doc) == []
+    doc["pre_freeze_runs"]["inventory"].append({"id": "PFR-99", "notes": "appended"})
+    assert g3.protocol_violations(protocol, doc) == []
 
 
 @pytest.mark.parametrize(
@@ -293,6 +296,8 @@ def test_the_g3_diff_check_accepts_exactly_the_freeze_edits(protocol):
             ]
         ),
         lambda d: d["frozen_inputs"]["recorded_deviations"].pop(0),
+        lambda d: d["pre_freeze_runs"]["inventory"].pop(0),
+        lambda d: d["pre_freeze_runs"]["inventory"][0].update(notes="tampered"),
     ],
 )
 def test_the_g3_diff_check_rejects_anything_else(protocol, mutate):
