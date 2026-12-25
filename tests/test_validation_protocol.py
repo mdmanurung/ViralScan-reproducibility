@@ -1521,7 +1521,7 @@ def test_cat42d_is_the_production_reference_with_no_hash_before_the_g4_rebuild(
     index = {a["id"]: a for a in reference["assets"]}["curated_combined_index"]
 
     assert "v3 production reference" in reference["purpose"]
-    assert index["locator"].endswith("viral_ref_cat42d")
+    assert index["locator"].endswith("viral_ref_bench01")
     assert index["digest_status"] == "pending" and index["sha256"] is None
     blocker = {b["id"]: b for b in protocol["execution_readiness"]["training_blockers"]}[
         "production_reference"

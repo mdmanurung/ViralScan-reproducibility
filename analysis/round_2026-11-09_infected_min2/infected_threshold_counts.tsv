@@ -1,0 +1,19 @@
+dataset	run	virus	scope	n_called_cells	cells_ge1	cells_ge2	pct_change	singleton_share	other_virus_calls_ge1	other_virus_calls_ge2
+KSHV GSM5725695 uninduced	GSE190558/GSM5725695/combined_off/GSM5725695	Human herpesvirus 8	called	5690	3086	2483	-19.54	19.54	17	0
+KSHV GSM5725695 uninduced	GSE190558/GSM5725695/combined_off/GSM5725695	Human herpesvirus 8	all_barcodes	5690	6515	2561	-60.69	60.69	17	0
+KSHV GSM5725696 induced	GSE190558/GSM5725696/combined_off_r2/GSM5725696	Human herpesvirus 8	called	7942	7941	7936	-0.06	0.06	14	0
+KSHV GSM5725696 induced	GSE190558/GSM5725696/combined_off_r2/GSM5725696	Human herpesvirus 8	all_barcodes	7942	460043	120016	-73.91	73.91	14	0
+KSHV GSM5725697 induced	GSE190558/GSM5725697/combined_off_r2/GSM5725697	Human herpesvirus 8	called	6839	6836	6832	-0.06	0.06	18	0
+KSHV GSM5725697 induced	GSE190558/GSM5725697/combined_off_r2/GSM5725697	Human herpesvirus 8	all_barcodes	6839	442439	113379	-74.37	74.37	19	0
+KSHV GSM5725698	GSE190558/GSM5725698/combined_off_r2/GSM5725698	Human herpesvirus 8	called	9159	9159	9157	-0.02	0.02	16	0
+KSHV GSM5725698	GSE190558/GSM5725698/combined_off_r2/GSM5725698	Human herpesvirus 8	all_barcodes	9159	572013	145311	-74.60	74.60	16	0
+HPV16 raft SRR19537341	hpv16/SRR19537341/combined_off/SRR19537341	Human papillomavirus 16	called	12555	1950	1140	-41.54	41.54	11	0
+HPV16 raft SRR19537341	hpv16/SRR19537341/combined_off/SRR19537341	Human papillomavirus 16	all_barcodes	12555	2527	1147	-54.61	54.61	15	0
+HPV16 parental SRR19537339	hpv16/SRR19537339/combined_off/SRR19537339	Human papillomavirus 16	called	10085	0	0			17	0
+HPV16 parental SRR19537339	hpv16/SRR19537339/combined_off/SRR19537339	Human papillomavirus 16	all_barcodes	10085	8	0	-100.00	100.00	18	0
+EBV SRR12682296	ebv_SRR12682296/combined_off/SRR12682296	Epstein-Barr virus	called	2647	2400	2248	-6.33	6.33	1494	786
+EBV SRR12682296	ebv_SRR12682296/combined_off/SRR12682296	Epstein-Barr virus	all_barcodes	2647	39367	11835	-69.94	69.94	3530	1204
+HSV-1 SRR8315713	hsv1_SRR8315713/combined_off_r2/out/SRR8315713	Human herpesvirus 1	called	3767	737	416	-43.55	43.55	17	2
+HSV-1 SRR8315713	hsv1_SRR8315713/combined_off_r2/out/SRR8315713	Human herpesvirus 1	all_barcodes	3767	9814	1281	-86.95	86.95	35	3
+HHV-6B SRR20710641	hhv6b_SRR20710641/twostep/SRR20710641	Human herpesvirus 6b	called	482	8	6	-25.00	25.00	4	0
+HHV-6B SRR20710641	hhv6b_SRR20710641/twostep/SRR20710641	Human herpesvirus 6b	all_barcodes	482	2279	257	-88.72	88.72	24	0
