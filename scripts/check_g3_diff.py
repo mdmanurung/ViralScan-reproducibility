@@ -75,10 +75,20 @@ def protocol_violations(base: dict[str, Any], head: dict[str, Any]) -> list[str]
         if before.get(path, object()) != after.get(path, object())
         and not any(rx.fullmatch(path) for rx in allowed)
     ]
-    old = (base.get("frozen_inputs") or {}).get("recorded_deviations") or []
-    new = (head.get("frozen_inputs") or {}).get("recorded_deviations") or []
-    if list(new[: len(old)]) != list(old):
-        bad.append("frozen_inputs.recorded_deviations (not append-only)")
+    for path_key, getter in (
+        (
+            "frozen_inputs.recorded_deviations",
+            lambda doc: (doc.get("frozen_inputs") or {}).get("recorded_deviations") or [],
+        ),
+        (
+            "pre_freeze_runs.inventory",
+            lambda doc: (doc.get("pre_freeze_runs") or {}).get("inventory") or [],
+        ),
+    ):
+        old = getter(base)
+        new = getter(head)
+        if list(new[: len(old)]) != list(old):
+            bad.append(f"{path_key} (not append-only)")
     return bad
 
 

@@ -2469,3 +2469,71 @@ deviations:
     review_reference: benchmark_ref_2026-12-21/rebuild_compare.txt and index_equivalence/README.md (git_sha
       is the base commit on codex/g3-repin-fe732c5f)
     record_sha256: 5d26c1346dfe860dfafd099b42f4e6cd17bd941ae9a5d2cb0d0fedb9e539cd70
+  - deviation_id: DEV-054
+    date: '2026-12-25'
+    affected_workflow_row_ids: []
+    protocol_section: references, datasets, execution_readiness, planned_freeze_sections, principal_risks,
+      frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Pre-R G3 readiness audit fixes on top of DEV-053
+      (main 9be04243). Does not sign G3, does not flip any execution flag, and edits none of DEV-000 to
+      DEV-053. Fixes: (1) F1 reconciles references[curated_human_virus].purpose, curated_reference_manifest.pending_reason,
+      and full_human_genome_dlist to viral_ref_bench01 (GRCh38 genome D-list locator viralscan_e2e_2026-12-16/refs/grch38/genome.fa,
+      sha256 1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b, hash_source benchmark_ref_2026-12-21/viral_ref_bench01/env.txt;
+      historical cat42d D-list sha256 e368c0e57c749a643d51c2ad7d1b7d404b787439d4e4d40a3a82c2a41b092c65 and
+      GRCh38-2024-A fb7421217e7058120cd60a5277445198e8deef2dff1edc46cd1e98b31fe64cbb retained in prose only;
+      historical cat42d references in public_data_rule and PFR rows left untouched). (2) F3 records full
+      64-hex SHA-256 of both viral_ref_bench01 panel.idx builds under kb_python bundled kallisto 0.52.0
+      (f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d and 00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022)
+      in curated_combined_index.pending_reason and notes that the 643-transcript gap (6,818 vs 6,175) and
+      real-10x BUS equality remain unverified; curated_combined_index stays digest_status pending / sha256
+      null until G3/G4 sign-off. (3) F5 updates evid06_gse184257.source (NC_009333.1 confirmed present in
+      viral_ref_bench01/viral_panel.gtf, 586 lines) and principal_risks[-1] (viral_ref_bench01 replacing
+      lost cat42d, noting the unverified 643-transcript delta and BUS check). (4) F6 tightens scripts/check_g3_diff.py
+      to enforce append-only on pre_freeze_runs.inventory alongside frozen_inputs.recorded_deviations (with
+      unit tests). (5) F8 updates execution_readiness.training_blockers[independent_review_round_2] and
+      planned_freeze_sections.independent_review to reflect round 16 agent review and the owed Biomni review
+      on commit R; the boilerplate phrase ''after the round-14 external review'' in DEV-046 to DEV-052 is
+      superseded by this note. (6) F9 records that DEV-045''s wording ''moves from 1 to 2'' for infected_min_molecules
+      is superseded: it was already 2.0 in defaults.py (at ViralScan main 3cce8222, src/viralscan/_internal/defaults.py:71).
+      (7) F10/F11 notes for completeness: PFR-17 scripts/functional_check_b1.sh was re-hashed c682f1e3 to
+      2b18604c after PR 50 (already recorded in DEV-050), and provenance/PACKAGE_BASE_SHA remains fe732c5f
+      (40 commits behind ViralScan main 3cce8222; src/viralscan/schemas/v3/validation_protocol.schema.json
+      is byte-identical between them). (8) F2 updates G3_SIGNOFF_CHECKLIST.md through DEV-054. Digests moved:
+      frozen_inputs.contract_sha256 7ea1fe6c to 7ebea4bf (DEV-054 added to frozen_inputs.recorded_deviations).
+      All other section digests unchanged.'
+    reason: An independent read-only adversarial G3 readiness audit of main 9be04243 identified contradictions
+      between DEV-053 and curated_human_virus / full_human_genome_dlist / principal_risks / evid06_gse184257.source,
+      a truncated panel.idx digest, a stale G3_SIGNOFF_CHECKLIST.md, a non-append-only gap in check_g3_diff.py,
+      and minor round/text drift. Because check_g3_diff.py excludes references and prose fields from the
+      G3 signing commit allowlist, these must land before setting the reviewed commit R.
+    outcome_triggered: false
+    outcome_triggered_justification: Prompted by a read-only G3 readiness audit against tracked files and
+      local reference build manifests, not by any viral detection outcome. No workflow row has executed,
+      and no scored or pending dataset was read.
+    field_corrections:
+    - deviation_id: DEV-045
+      field: user_decisions_recorded
+      corrected_value:
+      - 'Detection rule (user decision, 2026-11-09; wording corrected by DEV-054): infected_min_molecules
+        is 2.0 (already 2.0 in pinned package defaults.py; at ViralScan main 3cce8222 it is src/viralscan/_internal/defaults.py:71).'
+    - deviation_id: DEV-053
+      field: review_reference
+      corrected_value: benchmark_ref_2026-12-21/rebuild_compare.txt, benchmark_ref_2026-12-21/index_equivalence/README.md,
+        and benchmark_ref_2026-12-21/viral_ref_bench01/env.txt (full rebuilt panel.idx sha256 00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022;
+        git_sha is the base commit on codex/g3-repin-fe732c5f)
+    user_decisions_recorded: []
+    user_decision_needed:
+    - Approve the reconciled curated_human_virus / full_human_genome_dlist metadata pointing to viral_ref_bench01
+      (amending DEV-035).
+    - Confirm acceptance (or schedule G4/G5 verification) of the 643-transcript delta (6,818 vs 6,175) and
+      real-10x BUS equality across panel.idx rebuilds.
+    - 'Complete the remaining owner-only G3 gates: owed Biomni review on commit R (or explicit waiver),
+      private holdout-registry check (GSE351695, GSE230239, GSE154900), seed 20261104 confirmation, holdout
+      salt SHA-256, and sign-off of DEV-044 to DEV-054 in the G3 signing commit.'
+    protocol_sha256_before: 7ea1fe6cfb0f9e91e52ecd8b2dbdf9675cabd97d7861b86365c76e74b98aad6c
+    protocol_sha256_after: 7ebea4bf57b78a930dbb231c9195815b3beacdac6096ddfd99b621c61ee4df02
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 9be04243
+    review_reference: independent read-only adversarial G3 readiness audit of ViralScan-reproducibility
+      main 9be04243 (2026-12-25; not Biomni)
+    record_sha256: f27a1af2ed2c64fbf9f681ccc879100f554d0ccadb5f0276d6557b6d099c65d3

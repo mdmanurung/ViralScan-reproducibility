@@ -2075,7 +2075,8 @@ datasets:
       Infection truth in the paper is reporter based (rKSHV.219 GFP and RFP); native LANA and RTA transcripts are
       mostly undetected at 10x depth, and the paper's reference was hg38 plus KSHV JSC-1 (GQ994935.1) plus GFP and
       RFP. The cat42d KSHV accession is not confirmed from tracked files (the package catalog lists RefSeq
-      NC_009333.1 for human gammaherpesvirus 8) and must be read from the cat42d GTF at the G4 rebuild; GFP and RFP
+      NC_009333.1 for human gammaherpesvirus 8, confirmed present in benchmark_ref_2026-12-21/viral_ref_bench01/viral_panel.gtf
+      with 586 lines; DEV-054 draft replaces the unverified cat42d placeholder pending G3/G4 sign-off); GFP and RFP
       are not in the panel, so they cannot inflate counts. The set therefore tests detection of a
       low-native-transcript herpesvirus against reporter-defined labels, and low agreement in infected libraries
       is biology plus capture, not a sensitivity or specificity result. Set 3 (GSM6249889 to GSM6249892,
@@ -2396,17 +2397,21 @@ references:
     profile: curated
     purpose: >-
       Primary combined host-plus-virus quantification and competitive evidence
-      reference. DEF-00 C2: cat42d is cat42b plus a checksum-pinned GRCh38
-      genome D-list (3,094,720 D-list k-mers); it passed every REF-06 gate on
-      2026-10-05. DEV-035 (user decisions Q9 and Q16, 2026-11-04): cat42d
-      (data/references/panel_builds/viral_ref_cat42d) is the v3 production
-      reference and no other panel is a candidate, pending G4 hash capture
-      (DEV-038, review round 13 F14): the hashes recorded at G4 are the binding
-      identity, and until then the identity is the D-list sha256 below. G4 is a byte-identical
-      rebuild of cat42d plus the GRCh38 D-list; hashes are recorded at that
-      rebuild. Panel changes after this choice (HPV-11 named genes, ANELLO-13
-      real-gene anellovirus panel, CAT-08 leave-one-out) go to release 3.1 and
-      do not enter the v3 panel.
+      reference. Historical note (DEV-035, user decisions Q9 and Q16, 2026-11-04):
+      viral_ref_cat42d (cat42b plus a checksum-pinned GRCh38 genome D-list,
+      3,094,720 D-list k-mers) was previously chosen as the v3 production
+      reference and passed every REF-06 gate on 2026-10-05, but viral_ref_cat42d
+      is now lost from disk. DEV-053/DEV-054 draft (amends DEV-035; pending user
+      sign-off): proposes viral_ref_bench01 (benchmark_ref_2026-12-21/viral_ref_bench01,
+      393-GTF viral-panel-v3.0, Ensembl 116, GRCh38 D-list; 2,809,430 D-list k-mers)
+      as the v3 production reference, pending G4 hash capture (DEV-038, review
+      round 13 F14): the hashes recorded at G4 are the binding identity, and until
+      then the D-list identity is the GRCh38 genome.fa sha256 below. G4 requires
+      functional index equivalence across rebuilds (7 byte-identical files,
+      identical kallisto inspect, and byte-identical fixed-read quant). Panel
+      changes after this choice (HPV-11 named genes, ANELLO-13 real-gene
+      anellovirus panel, CAT-08 leave-one-out) go to release 3.1 and do not
+      enter the v3 panel.
     host_release: null
     viral_panel: null
     assets:
@@ -2418,21 +2423,23 @@ references:
         freeze_required: true
         hash_source: null
         pending_reason: >-
-          The panel is cat42d (DEV-035, Q9 and Q16). Its accession manifest and the
-          host release are pinned at the G4 byte-identical rebuild.
+          DEV-053/DEV-054 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d
+          is lost; proposed panel is viral_ref_bench01 (393-GTF viral-panel-v3.0 archive,
+          Ensembl 116). Its accession manifest and host release are pinned at G4.
         resolution_task: REF-01
       - id: full_human_genome_dlist
         role: checksum-pinned full-genome host-competition D-list
-        locator: viral_ref_cat42d/dlist.fa
+        locator: viralscan_e2e_2026-12-16/refs/grch38/genome.fa
         digest_status: recorded-reverify
-        sha256: e368c0e57c749a643d51c2ad7d1b7d404b787439d4e4d40a3a82c2a41b092c65
+        sha256: 1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b
         freeze_required: true
-        hash_source: viral_ref_cat42d/dlist.sha256
+        hash_source: benchmark_ref_2026-12-21/viral_ref_bench01/env.txt
         pending_reason: >-
-          cat42d D-list, the cat42b combined.fa plus GRCh38-2024-A genome.fa
-          (sha256 fb7421217e7058120cd60a5277445198e8deef2dff1edc46cd1e98b31fe64cbb).
-          It lives outside the repository and must be
-          reverified at the G4 freeze.
+          DEV-054 draft (amends DEV-035; pending user sign-off): viral_ref_bench01
+          GRCh38 genome D-list source (replacing lost viral_ref_cat42d/dlist.fa,
+          historical sha256 e368c0e57c749a643d51c2ad7d1b7d404b787439d4e4d40a3a82c2a41b092c65,
+          GRCh38-2024-A fb7421217e7058120cd60a5277445198e8deef2dff1edc46cd1e98b31fe64cbb).
+          It lives outside the repository and must be reverified at the G4 freeze.
         resolution_task: REF-06
       - id: curated_combined_index
         role: production quantification index, t2g, GTF, and build manifest
@@ -2442,12 +2449,15 @@ references:
         freeze_required: true
         hash_source: null
         pending_reason: >-
-          DEV-053 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d is lost;
+          DEV-053/DEV-054 draft (amends DEV-035; pending user sign-off): viral_ref_cat42d is lost;
           proposed G4 reference is viral_ref_bench01 (393-GTF panel, Ensembl 116,
           GRCh38 D-list). Job 26376124 rebuilt all 7 input/output files byte-identically
           (combined.fa/gtf, viral.fa, viral_panel.gtf, panel.t2g, cdna.fa, host_cdna.gtf);
-          panel.idx bytes differ under kallisto 0.52.0 (f2ed6790... vs 00664dd2...), with
+          panel.idx bytes differ under kb_python bundled kallisto 0.52.0
+          (f2ed67900d52568ca84235a01fc830f05611a6c311dcd85dc9ac0ce752dea21d vs
+          00664dd29afc8f5042e7fa0457f5ca335f66cb9043752ba81e5ec025bc7c3022), with
           identical kallisto inspect and identical 120k-read quant (max diff 0.0).
+          The 643-transcript gap (6,818 vs 6,175) and real-10x BUS equality remain unverified.
         resolution_task: REF-07
   - id: venus_native_panel
     profile: native-published
@@ -3156,6 +3166,7 @@ frozen_inputs:
     - DEV-051
     - DEV-052
     - DEV-053
+    - DEV-054
   # DEV-027 (SCI-05 round 12, m2): canonical sha256 of the validation schema. The
   # schema pins the harmonization digests as const and was itself in no digest.
   schema_sha256: 9f33e6904a29bb42da816b8ac1e2f8f63cda92b72faa8dc6f7a96a4fbfc1e4c9
@@ -3190,7 +3201,7 @@ frozen_inputs:
     trust, so this detects a changed claim, not a false one. It does not cover
     prose fields elsewhere in the protocol whose sections carry their own
     contract digests.
-  contract_sha256: 7ea1fe6cfb0f9e91e52ecd8b2dbdf9675cabd97d7861b86365c76e74b98aad6c
+  contract_sha256: 7ebea4bf57b78a930dbb231c9195815b3beacdac6096ddfd99b621c61ee4df02
 
 exclusions:
   - id: X1_invalid_input
@@ -3658,12 +3669,13 @@ execution_readiness:
       resolution_task: REL-03
     - id: independent_review_round_2
       description: >-
-        SCI-05 has run fifteen rounds (rounds 1 to 11 are recorded in
-        analysis/v3_validation/sci05_review*.yaml; rounds 12 to 15 are tracked in PLAN
-        SCI-05) and the verdict stays does-not-pass until a round passes with no
-        open Major. A clean round against the corrected protocol is required, with
-        its protocol SHA-256 and Git SHA recorded, before any outcome-generating
-        run.
+        SCI-05 has run sixteen rounds (rounds 1 to 11 are recorded in
+        analysis/v3_validation/sci05_review*.yaml; rounds 12 to 16 are tracked in PLAN
+        SCI-05; round 16 agent review passed with conditions at e1e71109, fixed by DEV-046;
+        the Biomni review round on the reviewed commit R remains owed) and the verdict stays
+        does-not-pass until a round passes with no open Major. A clean round against the
+        corrected protocol is required, with its protocol SHA-256 and Git SHA recorded,
+        before any outcome-generating run.
       resolution_task: SCI-05
     - id: independent_review
       description: The freeze sidecar and the user's G3 sign-off do not exist; the review itself is independent_review_round_2.
@@ -3786,7 +3798,8 @@ planned_freeze_sections:
       freeze.freeze_manifest at G3; its protocol_file_sha256 is over the committed
       file bytes, not a re-serialisation). Pass bar (DEV-028, UC-I1): a round
       with zero open Blockers and zero open Majors and every Minor dispositioned.
-      Reviewers (UC-I2): an independent agent each round and Biomni on rounds 13 and 14; an
+      Reviewers (UC-I2): an independent agent each round and Biomni on rounds 13 and 14
+      (plus the owed Biomni review on the reviewed commit R before G3 sign-off); an
       open Blocker or Major from either reviewer blocks G3. Two-step freeze (UC-I4):
       G3 freezes the six sections, the factors and the sidecar with the top-level
       status left at draft; the top-level flip is a later ledgered commit once the
@@ -3833,9 +3846,12 @@ principal_risks:
     would address the annotation and edge losses and are deferred to protocol v2. Until then
     herpes recovery is reported as measured, together with this limitation.
   - >-
-    Frozen production panel (DEV-035, user decisions Q9 and Q16, 2026-11-04): v3 ships cat42d as
-    built. Known gaps are deferred to release 3.1 and are not v3 claims: the HPV-11 named-gene
-    panel, the ANELLO-13 real-gene anellovirus panel and the CAT-08 leave-one-out measurement.
+    Frozen production panel (DEV-035, user decisions Q9 and Q16, 2026-11-04; amended by
+    DEV-053/DEV-054 draft, pending user sign-off): v3 proposes viral_ref_bench01 replacing
+    lost viral_ref_cat42d (the 643-transcript delta of 6,818 vs 6,175 viral transcripts and
+    real-10x BUS output equality across panel.idx rebuilds remain unverified). Known gaps are
+    deferred to release 3.1 and are not v3 claims: the HPV-11 named-gene panel, the ANELLO-13
+    real-gene anellovirus panel and the CAT-08 leave-one-out measurement.
     Host-homology safeguards (REF-08, REF-09) are measured in the truth panel's training arm and
     reported at G5, so G4 does not certify them. Read any v3 specificity result for HPV or
     anellovirus targets with that limit in mind.
