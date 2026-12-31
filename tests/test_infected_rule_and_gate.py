@@ -17,12 +17,12 @@ import pytest
 
 matplotlib.use("Agg")
 
-from viralscan.defaults import DEFAULTS  # noqa: E402
-from viralscan.enrichment import cell_type_enrichment  # noqa: E402
-from viralscan.runconfig import RunConfig  # noqa: E402
-from viralscan.scripts import detection as D  # noqa: E402
-from viralscan.scripts.umap import label_infected_cells  # noqa: E402
-from viralscan.utils import infected_masks, virus_molecules_per_cell  # noqa: E402
+from viralscan._internal.defaults import DEFAULTS  # noqa: E402
+from viralscan._internal.enrichment import cell_type_enrichment  # noqa: E402
+from viralscan._internal.runconfig import RunConfig  # noqa: E402
+from viralscan._internal.scripts import detection as D  # noqa: E402
+from viralscan._internal.scripts.umap import label_infected_cells  # noqa: E402
+from viralscan._internal.utils import infected_masks, virus_molecules_per_cell  # noqa: E402
 
 
 def _adata(X, genes, cells=None):
@@ -205,7 +205,7 @@ class TestCalledCellGate:
 
 class TestOptions:
     def test_cli_defaults_are_unset_and_resolve_at_use(self):
-        from viralscan.cli.parsers import build_parser
+        from viralscan._internal.cli.parsers import build_parser
 
         args = build_parser().parse_args(["run", "-o", "o", "--r1", "a", "--r2", "b"])
         assert args.infected_min_molecules == DEFAULTS["infected_min_molecules"] == 2.0  # package default since 9221904
@@ -269,7 +269,7 @@ def _sample_dir(tmp_path: Path, **cfg_kw) -> Path:
 
 
 def _run_subcommand(sample_dir: Path, **overrides) -> dict:
-    from viralscan.menu import _run_hostresponse_subcommand
+    from viralscan._internal.menu import _run_hostresponse_subcommand
 
     args = MagicMock()
     for k, v in dict(
@@ -287,8 +287,8 @@ def _run_subcommand(sample_dir: Path, **overrides) -> dict:
     kb.current_adata.return_value = sample_dir / "virus.h5ad"
     (sample_dir / "virus.h5ad").touch()
     with (
-        patch("viralscan.kb_outputs.KbCountOutputs.from_config_output", return_value=kb),
-        patch("viralscan.scripts.hostresponse.run_hostresponse") as run,
+        patch("viralscan._internal.kb_outputs.KbCountOutputs.from_config_output", return_value=kb),
+        patch("viralscan._internal.scripts.hostresponse.run_hostresponse") as run,
     ):
         _run_hostresponse_subcommand(args)
     return run.call_args.kwargs

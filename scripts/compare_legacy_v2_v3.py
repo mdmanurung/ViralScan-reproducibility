@@ -443,7 +443,7 @@ def reconstruct_legacy(
     }
 
     if virus_name_map is None:
-        from viralscan.constants import VIRUS_NAME_MAP
+        from viralscan._internal.constants import VIRUS_NAME_MAP
 
         virus_name_map = VIRUS_NAME_MAP
     reconstructed_virus_totals: dict[str, float] = {}

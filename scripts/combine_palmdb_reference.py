@@ -24,7 +24,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from viralscan.run_safety import sha256_file
+from viralscan._internal.run_safety import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = "https://raw.githubusercontent.com/pachterlab/LSCHWCP_2023/main/PalmDB/"

@@ -37,11 +37,11 @@ import yaml
 from scipy.optimize import minimize
 from scipy.stats import betabinom
 
-from viralscan.gene_programs import EVIDENCE_LAYER, load_catalogue, resolve_markers
-from viralscan.runconfig import RunConfig
-from viralscan.scripts import gene_programs as gp
-from viralscan.scripts.cellcalling import load_called_mask
-from viralscan.virus_grouping import group_genes_by_identity, load_run_identity
+from viralscan._internal.gene_programs import EVIDENCE_LAYER, load_catalogue, resolve_markers
+from viralscan._internal.runconfig import RunConfig
+from viralscan._internal.scripts import gene_programs as gp
+from viralscan._internal.scripts.cellcalling import load_called_mask
+from viralscan._internal.virus_grouping import group_genes_by_identity, load_run_identity
 
 # run from the repro checkout root: data/ is not in branch worktrees
 ROOT = Path.cwd()

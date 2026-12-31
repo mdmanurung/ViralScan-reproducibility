@@ -305,7 +305,7 @@ def test_parse_viralscan_metrics_accepts_real_detection_output(tmp_path: Path) -
     import numpy as np
     import scipy.sparse as sp
 
-    from viralscan.scripts.detection import compute_stats
+    from viralscan._internal.scripts.detection import compute_stats
 
     adata = ad.AnnData(sp.csr_matrix(np.array([[10, 0, 100], [0, 5, 200], [1, 0, 3]], float)))
     adata.obs_names = ["bc0", "bc1", "bc2"]
@@ -455,7 +455,7 @@ def test_write_slurm_array_preflights_required_runtime_tools(tmp_path: Path) -> 
 
 def test_viralscan_two_step_row_parses_with_the_real_cli(tmp_path: Path) -> None:
     """PLAN SW-25: the harness argv must be accepted by menu.py, not just built."""
-    from viralscan.menu import build_parser
+    from viralscan._internal.menu import build_parser
     from scripts.reference_strategy import commands_for_row, default_manifest
 
     row = next(

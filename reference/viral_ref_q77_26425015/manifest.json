@@ -1,0 +1,72 @@
+{
+  "name": "viral_ref_q77_26425015",
+  "status": "candidate, not frozen (freeze signature and DEV row are the user's)",
+  "replaces": "viral_ref_bench01 (host-only D-list departure) and lost viral_ref_cat42d",
+  "locator": "pub_ready_2026-12-30/viral_ref_q77_26425015",
+  "built": "2026-12-30",
+  "package_commit": "a6a5ffba41a85bd6b723a17d339c82091e62b28b",
+  "package_commit_patch": "none (clean committed SHA on fix/pub-ready-phase0-1, subsequently merged into main via PR #369)",
+  "builder": "scripts/build_bundled_panel_ref.py",
+  "command": "python scripts/build_bundled_panel_ref.py --out <O> --ensembl-release 116 --homopolymer-run-length 20 --lowcomplexity-kmer-mask --genome-dlist <genome.fa> --threads 8",
+  "panel": {
+    "release_tag": "viral-panel-v3.0",
+    "archive_sha256": "7c157694cbf2b7f85bab676eb5a64fcfab13f82b22dea17ac0c687f780b4c931",
+    "gtf_files": 393,
+    "gtf_hashes_match": "curation/panel/gtf_corpus_manifest.tsv",
+    "indexed_viral_transcripts": 6712,
+    "scale_check_gtf_transcripts": 6818
+  },
+  "host": {
+    "ensembl_release": 116,
+    "gtf_gz_sha256": "ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6",
+    "cdna_gz_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1"
+  },
+  "genome_dlist": {
+    "composition": "combined.fa + Ensembl GRCh38 primary assembly genome.fa (Q77 parity restored via _prepare_genome_dlist)",
+    "host_genome_locator": "viralscan_e2e_2026-12-16/refs/grch38/genome.fa",
+    "host_genome_sha256": "1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b",
+    "combined_dlist_sha256": "ae64638ea9603ecf7d03784f5ad8cb916b44e6ea3a912d0913eeb604ac0a1741"
+  },
+  "tools": {
+    "kallisto_in_index": "0.52.0 (kb_python bundled)",
+    "kallisto_on_path": "0.51.1",
+    "bustools": "0.45.1",
+    "minimap2": "2.31-r1302",
+    "dustmasker": "1.0.0",
+    "python": "3.11.16",
+    "env": "conda viralscan_test_full"
+  },
+  "sha256": {
+    "combined.gtf": "7291b690d155cdd0676dd071b7e8ef9c61006dd291fd579c83e901481d45133a",
+    "cdna.fa": "0a2db9c92bbd506e9e3b4b01984260e0cb3b8ba13998600409bb6ec30e1f1d5a",
+    "panel.t2g": "742cad922ec89a37d2a8e15220697c26ec5c0afede0c9991e335bd819ef870a3",
+    "panel.idx": "32b539a258d9a1b930ccf9dc54cbe6f9a13f30e9c68dd5ebff4df1fd8356a812",
+    "viral.fa": "38c67d4c5d46468d1bf051d656ea08a28bc416d69583d2599ccb7bba3e5b0335",
+    "viral_panel.gtf": "fa71677166a619ce11dc086d399545df54a23accd7939f30ae8687dbcf2ea231",
+    "combined.fa": "1822051d8a1de67e5300ecb5875179a12c49f9666852103227eb5a9a560b66f1",
+    "host/host_cdna.gtf": "ee5e647533fb23b6ac2e3929fbdd194864ffc50f9843b5b7608ece4f2c9c46c7",
+    "dlist_combined_genome.fa": "ae64638ea9603ecf7d03784f5ad8cb916b44e6ea3a912d0913eeb604ac0a1741"
+  },
+  "index": {
+    "n_targets": 472481,
+    "n_unitigs": 525120,
+    "n_kmers": 85523958,
+    "n_dlist_kmers": 3095695,
+    "k": 31,
+    "index_bytes": 533245548
+  },
+  "slurm": {
+    "job": 26425015,
+    "partition": "all",
+    "cpus": 8,
+    "req_mem": "72G",
+    "elapsed": "04:18:09",
+    "max_rss_kib": 48816688
+  },
+  "equivalence_checks": {
+    "text_files_vs_bench01": "all 7 input/derived text files (combined.fa, combined.gtf, viral.fa, viral_panel.gtf, panel.t2g, cdna.fa, host/host_cdna.gtf) are byte-identical to viral_ref_bench01",
+    "track_a2_single_cell_determinism_job": 26428287,
+    "track_a2_result": "q77_repA vs q77_repB on deterministic 2M-read EBV SRR12682296 subset: X, counts_unique, and viral_summary.tsv bytes exact-identical (same panel.idx)",
+    "open_before_g4_freeze": "independent second Q77 panel.idx rebuild + cross-rebuild single-cell kb count BUS / counts_unique / X equality check"
+  }
+}

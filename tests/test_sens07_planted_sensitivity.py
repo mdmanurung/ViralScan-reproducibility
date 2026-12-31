@@ -17,8 +17,8 @@ from types import SimpleNamespace
 import pytest
 
 from tests._exact_control import ACCESSION, write_exact_control
-from viralscan.sensitivity import minimum_molecules_for_detection, verify_exact_control
-from viralscan.virus_identity import GeneIdentity, VirusIdentityTable
+from viralscan._internal.sensitivity import minimum_molecules_for_detection, verify_exact_control
+from viralscan._internal.virus_identity import GeneIdentity, VirusIdentityTable
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))

@@ -55,7 +55,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from viralscan.sensitivity import DEFAULT_K  # noqa: E402
+from viralscan._internal.sensitivity import DEFAULT_K  # noqa: E402
 
 DEFAULT_READ_LENGTH = 90
 _ACGT = frozenset("ACGT")

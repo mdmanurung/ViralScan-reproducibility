@@ -18,11 +18,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import plant_anello_10x as planter  # noqa: E402
 
-from viralscan.anello_align import _edge_len, _revcomp  # noqa: E402
-from viralscan.evidence import _open_maybe_gzip, parse_flagged_target_bus  # noqa: E402
-from viralscan.run_safety import sha256_file  # noqa: E402
-from viralscan.scripts import read_filter as rf  # noqa: E402
-from viralscan.scripts.host_filter import canonical_read_id  # noqa: E402
+from viralscan._internal.anello_align import _edge_len, _revcomp  # noqa: E402
+from viralscan._internal.evidence import _open_maybe_gzip, parse_flagged_target_bus  # noqa: E402
+from viralscan._internal.run_safety import sha256_file  # noqa: E402
+from viralscan._internal.scripts import read_filter as rf  # noqa: E402
+from viralscan._internal.scripts.host_filter import canonical_read_id  # noqa: E402
 
 
 def write_json(path, value):

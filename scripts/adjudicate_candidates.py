@@ -53,8 +53,8 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO / "src") not in sys.path:  # run from a checkout without `pip install -e .`
     sys.path.insert(0, str(REPO / "src"))
 
-from viralscan.evidence_tiers import package_tier_analogue  # noqa: E402
-from viralscan.virus_grouping import (  # noqa: E402
+from viralscan._internal.evidence_tiers import package_tier_analogue  # noqa: E402
+from viralscan._internal.virus_grouping import (  # noqa: E402
     CLAIM_SCOPE_SCREENING,
     legacy_claim_scope,
     load_run_identity,

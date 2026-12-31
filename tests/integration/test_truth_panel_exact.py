@@ -36,10 +36,10 @@ import generate_truth_panel as gt  # noqa: E402
 import v3_score as score  # noqa: E402
 import val08_golden as val08  # noqa: E402
 
-from viralscan.evidence import have_tools  # noqa: E402
-from viralscan.run_safety import sha256_file  # noqa: E402
-from viralscan.validation import tool_path  # noqa: E402
-from viralscan.virus_identity import VirusIdentityTable  # noqa: E402
+from viralscan._internal.evidence import have_tools  # noqa: E402
+from viralscan._internal.run_safety import sha256_file  # noqa: E402
+from viralscan._internal.validation import tool_path  # noqa: E402
+from viralscan._internal.virus_identity import VirusIdentityTable  # noqa: E402
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -123,7 +123,7 @@ def _full_run(panel: Path, sid: str, out: Path, reference, *, reorder: bool = Fa
     command = [
         sys.executable,
         "-m",
-        "viralscan.menu",
+        "viralscan",
         "run",
         "-o",
         str(out),
@@ -204,7 +204,9 @@ def _native_host_anchor(sample, panel, sid, gene_virus, host_truth):
         if transcript not in gene_virus
     )
     manifest = json.loads((sample.parent / "run_manifest.json").read_text())
-    counts = sample / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad"
+    from viralscan._internal.kb_outputs import KbCountOutputs
+
+    counts = KbCountOutputs(sample).adata_multimap
     matrix, provenance = score.read_run_count_layer(
         sample,
         barcodes=barcodes,
@@ -271,7 +273,9 @@ def test_full_viralscan_truth_and_conservation(tmp_path):
         }
         viral, host, unresolved = _assigned_sets(assignments, reference[3])
         metric = score.precision_recall_f1(planted, viral)
-        matrix_path = sample / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad"
+        from viralscan._internal.kb_outputs import KbCountOutputs
+
+        matrix_path = KbCountOutputs(sample).adata_multimap
         adata = ad.read_h5ad(matrix_path)
         audit = dict(adata.uns["molecule_audit"])
         status = Counter(row["status"] for row in assignments)

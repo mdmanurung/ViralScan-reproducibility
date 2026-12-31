@@ -25,20 +25,20 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-import viralscan.constants as virus_constants_module
-import viralscan.multimapping as multimapping_module
-import viralscan.scripts.multimap as multimap_worker_module
-import viralscan.virus_grouping as virus_grouping_module
-from viralscan.constants import VIRUS_NAME_MAP
-from viralscan.multimapping import build_multimap_layers
-from viralscan.scripts.multimap import (
+import viralscan._internal.constants as virus_constants_module
+import viralscan._internal.multimapping as multimapping_module
+import viralscan._internal.scripts.multimap as multimap_worker_module
+import viralscan._internal.virus_grouping as virus_grouping_module
+from viralscan._internal.constants import VIRUS_NAME_MAP
+from viralscan._internal.multimapping import build_multimap_layers
+from viralscan._internal.scripts.multimap import (
     load_barcodes,
     load_genes,
     load_transcripts,
     prepare_resolved_bus,
     read_ec,
 )
-from viralscan.virus_grouping import virus_name_for_gene
+from viralscan._internal.virus_grouping import virus_name_for_gene
 
 FROZEN_ENDPOINT_METHODS = ("equal", "host-conservative")
 
@@ -161,12 +161,12 @@ def _loaded_module_path(name: str, module: Any) -> Path:
 def _code_fingerprints() -> dict[str, dict[str, int | str]]:
     paths = {
         "benchmark_v3_multimap": Path(__file__).resolve(),
-        "multimapping": _loaded_module_path("viralscan.multimapping", multimapping_module),
+        "multimapping": _loaded_module_path("viralscan._internal.multimapping", multimapping_module),
         "multimap_worker": _loaded_module_path(
-            "viralscan.scripts.multimap", multimap_worker_module
+            "viralscan._internal.scripts.multimap", multimap_worker_module
         ),
-        "virus_grouping": _loaded_module_path("viralscan.virus_grouping", virus_grouping_module),
-        "virus_constants": _loaded_module_path("viralscan.constants", virus_constants_module),
+        "virus_grouping": _loaded_module_path("viralscan._internal.virus_grouping", virus_grouping_module),
+        "virus_constants": _loaded_module_path("viralscan._internal.constants", virus_constants_module),
     }
     return {name: _artifact_record(path) for name, path in sorted(paths.items())}
 

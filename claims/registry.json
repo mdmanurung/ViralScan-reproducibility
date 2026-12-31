@@ -12,7 +12,7 @@
       "evidence_version": "v3",
       "source_locations": [
         {
-          "path": "docs/v3_counting_contract.md",
+          "path": "docs/user_guide/background/multimapping_and_em.md",
           "marker": "<!-- viralscan-claim:v3-molecule-conservation-synthetic status=validated_v3 -->"
         }
       ],
@@ -20,32 +20,32 @@
         {
           "artifact_id": "test-multimapping",
           "path": "tests/test_multimapping.py",
-          "sha256": "117183f4e10a46d8f3865ba9fb55b283e475b91db714baa57d95ddf5d117a4a4"
+          "sha256": "0efa556d3b5fd94d0d5ad55f4c3ee00e2cede02acebca834cfbee4fa649877c2"
         },
         {
           "artifact_id": "test-multimap-boundaries",
           "path": "tests/test_multimap.py",
-          "sha256": "6caf3cb4a2804cdd3465e8dd51dda7f36eeab0c396c16029ba49670d38648541"
+          "sha256": "9a9abe5f80aff1f8f39aa7c4dd05bf2b24ec1e76a715ff9e42b086591418c59d"
         },
         {
           "artifact_id": "test-multimapping-properties",
           "path": "tests/test_multimapping_properties.py",
-          "sha256": "d936a91b6f0714a6de66319a709ebcd616ac0a5a966c9089b020f11fec01fb7d"
+          "sha256": "f9d6b23f8634f8f308bb50515e793a704464047a8b7d2596a655ce2be73ecfae"
         }
       ],
-      "git_sha": "fe732c5ffc25ed36948626e6cd5c7c460aed8736",
+      "git_sha": "89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2",
       "input_hashes": [
         {
           "id": "test-multimapping",
-          "sha256": "117183f4e10a46d8f3865ba9fb55b283e475b91db714baa57d95ddf5d117a4a4"
+          "sha256": "0efa556d3b5fd94d0d5ad55f4c3ee00e2cede02acebca834cfbee4fa649877c2"
         },
         {
           "id": "test-multimap-boundaries",
-          "sha256": "6caf3cb4a2804cdd3465e8dd51dda7f36eeab0c396c16029ba49670d38648541"
+          "sha256": "9a9abe5f80aff1f8f39aa7c4dd05bf2b24ec1e76a715ff9e42b086591418c59d"
         },
         {
           "id": "test-multimapping-properties",
-          "sha256": "d936a91b6f0714a6de66319a709ebcd616ac0a5a966c9089b020f11fec01fb7d"
+          "sha256": "f9d6b23f8634f8f308bb50515e793a704464047a8b7d2596a655ce2be73ecfae"
         }
       ],
       "reference_hashes": [],
@@ -175,15 +175,15 @@
         {
           "artifact_id": "test-exact-lineage",
           "path": "tests/integration/test_exact_lineage.py",
-          "sha256": "5b65332c88d2961c8dc9b122b93a9d21a56c4853b3abc45453cbed85aacf5efe"
+          "sha256": "f4881533b8ffec2555e9829519e2d1b04dd3c3942fdcba24fafab044665abea1"
         },
         {
           "artifact_id": "test-evidence-chain",
           "path": "tests/integration/test_evidence_chain.py",
-          "sha256": "7b7e5810ffe82aabe7f0ead23d9722fcb5c4274c8432083e36ad582475bd5142"
+          "sha256": "fb9584a487d10d936d87a815809c856bb4a44e2fbd1d3725a9b90184c341f2cc"
         }
       ],
-      "git_sha": "5ba7bcb31a76090195dae6531bb600d21c9c6a60",
+      "git_sha": "89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2",
       "input_hashes": [
         {
           "id": "evidence-tiny-r1",
@@ -227,16 +227,16 @@
       "artifacts": [
         {
           "artifact_id": "build-reference-command",
-          "path": "src/viralscan/scripts/build_reference.py",
-          "sha256": "0a9214a6b7497de02804e2ae05d97bf858b91b035a037b9811ec782174c30394"
+          "path": "src/viralscan/_internal/scripts/build_reference.py",
+          "sha256": "4be54cf61bb038db89095e3927260a323ed30259c483dbeb563a308803e0e39d"
         },
         {
           "artifact_id": "reference-manifest-schema",
           "path": "src/viralscan/schemas/v3/reference_manifest.schema.json",
-          "sha256": "885ef61b4c2d6c562ac72897c67aff68aac33ac6c78ce3e7aab70ebd077cb055"
+          "sha256": "b82c3e61c46119fec23c5a090e2217475425b275c15c74eb9bd03ce1177effe6"
         }
       ],
-      "git_sha": "fe732c5ffc25ed36948626e6cd5c7c460aed8736",
+      "git_sha": "89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2",
       "input_hashes": [
         {
           "id": "anellovirus-accessions",
@@ -263,7 +263,7 @@
         {
           "artifact_id": "validation-protocol",
           "path": "analysis/v3_validation/protocol.yaml",
-          "sha256": "7a6eb0e0603dbe3682b57b3c9e34866a8489501aed9545c47c179bdbb7f96b46"
+          "sha256": "60542a3e845c9bb77a885391653189ff6735cba9e52324125a6c619171cf1563"
         },
         {
           "artifact_id": "validation-protocol-schema",
@@ -273,19 +273,19 @@
         {
           "artifact_id": "validation-protocol-command",
           "path": "scripts/validate_v3_protocol.py",
-          "sha256": "c242d76ff5802ae8eb7b43c1a8c5ba1503100176a03b77298d99c68f064ca796"
+          "sha256": "fbcdac2fb5d0add6e6425e32326bceb098b94be0e86f5c65dc68402bff6a6ac3"
         },
         {
           "artifact_id": "validation-protocol-tests",
           "path": "tests/test_validation_protocol.py",
-          "sha256": "b6e8a69e9b1260c979bc2dc6d3b2bce56ca9d33b34852f3eee1d9ef461a39821"
+          "sha256": "ed5ce285364bed2ab31288aa30646434c10e2e45c9e7f174a2cfa2a7c44e269d"
         }
       ],
-      "git_sha": "222df86b330001e03bef2ec5dc9ee9581e8161df",
+      "git_sha": "0d3c8e5d1dffc6c415be864a967a90a3b9ab475f",
       "input_hashes": [
         {
           "id": "validation-protocol",
-          "sha256": "7a6eb0e0603dbe3682b57b3c9e34866a8489501aed9545c47c179bdbb7f96b46"
+          "sha256": "60542a3e845c9bb77a885391653189ff6735cba9e52324125a6c619171cf1563"
         }
       ],
       "reference_hashes": [
@@ -318,23 +318,23 @@
         {
           "artifact_id": "test-detection-sensitivity-contract",
           "path": "tests/test_detection_sensitivity_contract.py",
-          "sha256": "9464d45a9efb4f85f030c6733bb10f12e2c351feb6934e12aa49758fcc30b383"
+          "sha256": "4c27bd065366495adfcab01402f3fa6c4c666c8a7169c69da254b61b46eec21d"
         },
         {
           "artifact_id": "test-sensitivity",
           "path": "tests/test_sensitivity.py",
-          "sha256": "ef5c0d66fd228a60558e810db7b0e2d2d6dd3604e287763688cd9ca81e77fb27"
+          "sha256": "ac43081cb3c2507afbe4051494738bd3b85a1a024975ae31467e75f48e7dcaa8"
         }
       ],
-      "git_sha": "3728a9699e3f193f88b5ea2e50e85c79dcc4cf23",
+      "git_sha": "89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2",
       "input_hashes": [
         {
           "id": "test-detection-sensitivity-contract",
-          "sha256": "9464d45a9efb4f85f030c6733bb10f12e2c351feb6934e12aa49758fcc30b383"
+          "sha256": "4c27bd065366495adfcab01402f3fa6c4c666c8a7169c69da254b61b46eec21d"
         },
         {
           "id": "test-sensitivity",
-          "sha256": "ef5c0d66fd228a60558e810db7b0e2d2d6dd3604e287763688cd9ca81e77fb27"
+          "sha256": "ac43081cb3c2507afbe4051494738bd3b85a1a024975ae31467e75f48e7dcaa8"
         }
       ],
       "reference_hashes": [],
@@ -361,14 +361,14 @@
         {
           "artifact_id": "test-sensitivity",
           "path": "tests/test_sensitivity.py",
-          "sha256": "ef5c0d66fd228a60558e810db7b0e2d2d6dd3604e287763688cd9ca81e77fb27"
+          "sha256": "ac43081cb3c2507afbe4051494738bd3b85a1a024975ae31467e75f48e7dcaa8"
         }
       ],
-      "git_sha": "695f7be2539a928031306110a7d139c52e1f66b5",
+      "git_sha": "89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2",
       "input_hashes": [
         {
           "id": "test-sensitivity",
-          "sha256": "ef5c0d66fd228a60558e810db7b0e2d2d6dd3604e287763688cd9ca81e77fb27"
+          "sha256": "ac43081cb3c2507afbe4051494738bd3b85a1a024975ae31467e75f48e7dcaa8"
         }
       ],
       "reference_hashes": [],

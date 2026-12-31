@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from tests._fastq import write_fastq
-from viralscan.scripts import read_filter as rf
+from viralscan._internal.scripts import read_filter as rf
 
 spec = importlib.util.spec_from_file_location(
     "cleanup_pilot", Path(__file__).parents[1] / "analysis/viral_read_cleanup/pilot.py"

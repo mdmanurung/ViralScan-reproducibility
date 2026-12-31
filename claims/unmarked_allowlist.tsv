@@ -4,34 +4,81 @@ CHANGELOG.md	derived percentage changes from **4.0% to 0.2%**	verified 2026-11-0
 CHANGELOG.md	under 5% of the record's	near-copy threshold (parameter)
 README.md	img.shields.io/badge/python	badge
 docs/cli_reference.md	| `--cell-calling METHOD` |	CLI help (parameter)
-docs/cli_reference.md	| `--cluster` | | off |	CLI help (parameter)
 docs/cli_reference.md	fewer than 90 % of the called cells	barcode-check threshold (parameter)
 docs/cli_reference.md	| `--strand STRAND` |	generated argparse help; F-020 finding, not a registered claim
-docs/cli_reference.md	| `--host-filter-star-params	generated argparse help (STAR parameters)
-docs/cli_reference.md	| `--strict-reference, --no-strict-reference` |	generated argparse help (threshold)
-docs/cli_reference.md	| `--cluster` | `False` |	generated argparse help (parameter)
 docs/cli_reference.md	sensitivity cost of `--host-filter starsolo`	states the cost is unmeasured
 docs/faq.md	read 100 % /	worked arithmetic, not a measurement
 docs/output_reference.md	sensitivity cost of the STARsolo path	states the cost is unmeasured
-docs/output_reference.md	| `ambient_viral_fraction_ub95` |	column definition (95 % bound)
-docs/output_reference.md	| `alignment_breadth` |	column definition; F-005 threshold
-docs/output_reference.md	so dividing by it gives 100 %	worked arithmetic
-docs/output_reference.md	badge (above 1 %)	badge threshold (parameter)
-docs/output_reference.md	**Correction (2026-09-27).** `BARF1`	annotation correction; divergence example
-docs/output_reference.md	at least 50 % of the	overlap threshold (parameter)
-docs/output_reference.md	would read as 100 % swapping	worked arithmetic
-docs/output_reference.md	at 95 % identity, so a divergent	clustering threshold (parameter)
-docs/output_reference.md	≥80 % of the read aligned	alignment filter (parameter)
-docs/output_reference.md	| `molecule_support.tsv`, `read_support_summary.tsv` |	file definition (filter parameters)
 docs/results.md	over 9,850 called cells (0.38 %)	worked example of one output row
 docs/reference_panel.md	fewer than 5% of its	exclusion threshold (parameter)
-docs/reference_panel.md	| `--cluster` | Run `cd-hit-est` at 95% identity	CLI help (parameter)
 CHANGELOG.md	too few host blocks (< 200) or no clear host orientation (< 80 % agreeing)	strand QC thresholds (parameter), PLAN EVID-03
-docs/output_reference.md	filled when at least 200 host blocks exist and 80 % of them agree	strand QC thresholds (parameter), PLAN EVID-03
 CHANGELOG.md	Depth-based sensitivity columns are `NA`	column names (lod95_per_10k, p_detect_at_1_per_10k), not a measured value; package PLAN LOD95-DEPTH-01
 CHANGELOG.md	on EBV SRR12682296 `host-conservative` gives EBV-2 16.1 %	rationale for the default change quotes two observed EBV shares from one run (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim
 CHANGELOG.md	On 1M real 10x v2 pairs the two modes	timing note for one input, not a claim (package PLAN READFILTER-SPEED-01)
 CHANGELOG.md	in the cat42d panel 2,461 of 6,115 genes	panel gene counts behind the STAR exon fix, observed on one panel (package PLAN STAR-CDS-EXON-01)
 CHANGELOG.md	PLAN `REPORT-NA-01`	bug-fix note; the numbers are the NA string and an error text, not measured values (package PLAN REPORT-NA-01)
-docs/v3_counting_contract.md	gives EBV-2 16.1 % of EBV molecules against a 396:1	design rationale quotes one observed EBV share (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim
-docs/v3_counting_contract.md	equally), `em-cell-af` gives 4.1 %	design rationale quotes one observed EBV share (package PLAN MULTIMAP-DEFAULT-01); not a public performance claim
+CHANGELOG.md	`--multimap-em-tol`: `1e-6` → `1e-4`	provisional default-calibration changelog note (DEFAULTS-CALIBRATION-01); not a G5 validation claim
+CHANGELOG.md	UMAP QC `--min-counts`: `1000` → `500`	provisional default-calibration changelog note (DEFAULTS-CALIBRATION-01); not a G5 validation claim
+CHANGELOG.md	KSHV (`Human herpesvirus 8`) mixed veto in `src/viralscan/data/gene_program_vetoes.tsv`	provisional default-calibration changelog note (DEFAULTS-CALIBRATION-01); not a G5 validation claim
+CHANGELOG.md	Common-outcome host-response E-values and called-cell sensitivity depth	statistical method description (95% Wald CI, PUB-READY-PHASE0-1); not a performance claim
+CHANGELOG.md	Full-depth 16-library public dataset showcase (`FULL-PUBLIC-SHOWCASE-01`)	descriptive changelog summary of public showcase runs; defaults stay provisional until G5
+CHANGELOG.md	`sensitivity.tsv` gains `capture_lo` and `capture_hi`	column definition (exact 95% Clopper-Pearson interval, CAPTURE-CI-01)
+CHANGELOG.md	`pct_infected_called` is now `None` (`NA`) when `n_called_cells == 0`	rendering fix note (`NA` vs `0.00%`, detection-8); not a measurement
+CHANGELOG.md	`build translated-index` leaves out PalmDB members that carry a sequencing adapter	bug-fix rationale quoting one HHV-6B adapter artifact (PALMDB-ADAPTER-01); not a public performance claim
+CHANGELOG.md	`viralscan translated` accepts valid 6-frame PalmDB hits on negative	barcode overlap gate threshold (90% parameter, E2E-TRGATE-02)
+CHANGELOG.md	`translated` checks that >=90% of translated barcodes match	barcode overlap gate threshold (90% parameter, E2E-TRGATE-01)
+CHANGELOG.md	The `translated` barcode gate names its real cause	error-message fix quoting the 90% threshold parameter (E2E-TRMSG-01)
+docs/benchmarks_and_showcase.md	| BC-1 PEL (`SRR12287751`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| Cervical HPV16 (`SRR13927092`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| Ebolavirus (`SRR12698509`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| EBV LCL (`SRR12682296`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| HHV-6B CAR-T (`SRR20710641`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| SARS-CoV-2 Calu-3 (`SRR11550081`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| HSV-1 (`SRR8315713`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| KSHV lytic (`SRR17180394`, GSE190558) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| KSHV latent (`SRR17180398`, GSE190558) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| Calu-3 mock (`SRR11550068`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	| Uninfected PBMC (`pbmc_1k_v3`) |	descriptive full-depth public showcase row (FULL-PUBLIC-SHOWCASE-01); contextual, not G5 truth validation
+docs/benchmarks_and_showcase.md	pseudoalignment (`forward` 2.7% → `reverse` 60.6%	strand-pilot example on 1M 10x 5' reads (DOCS-BENCH-SHOWCASE-01); illustrative, not G5 truth validation
+docs/benchmarks_and_showcase.md	| SARS-CoV-2 Calu-3 (`SRR11550043`) |	descriptive bulk showcase row (experimental, FULL-PUBLIC-SHOWCASE-01); not G5 truth validation
+docs/benchmarks_and_showcase.md	| Influenza A NHBE (`SRR25779462`) |	descriptive bulk showcase row (experimental, FULL-PUBLIC-SHOWCASE-01); not G5 truth validation
+docs/benchmarks_and_showcase.md	| Matched NHBE mock (`SRR25779471`) |	descriptive bulk showcase row (experimental, FULL-PUBLIC-SHOWCASE-01); not G5 truth validation
+docs/benchmarks_and_showcase.md	| Co-sequenced Calu-3 mock (`SRR11550035`) |	descriptive bulk showcase row (experimental, FULL-PUBLIC-SHOWCASE-01); not G5 truth validation
+docs/benchmarks_and_showcase.md	| Deep PE cDNA (`SRR12287753`) |	descriptive bulk showcase row (experimental, FULL-PUBLIC-SHOWCASE-01); not G5 truth validation
+docs/benchmarks_and_showcase.md	| Multimap EM tolerance (`multimap_em_tol`) |	provisional default-calibration sweep rationale (DEFAULTS-CALIBRATION-01); stays provisional until G5
+docs/benchmarks_and_showcase.md	| `--min-counts` (UMAP QC) |	provisional default-calibration sweep rationale (DEFAULTS-CALIBRATION-01); stays provisional until G5
+docs/benchmarks_and_showcase.md	| `gene_program_vetoes.tsv` (KSHV) |	provisional default-calibration sweep rationale (DEFAULTS-CALIBRATION-01); stays provisional until G5
+docs/benchmarks_and_showcase.md	| `viralscan bulk` `--min-rpm` |	provisional experimental bulk-gate rationale (DEFAULTS-CALIBRATION-01); stays provisional until G5
+docs/benchmarks_and_showcase.md	| Confirmed unchanged defaults |	parameter table listing unchanged defaults (DEFAULTS-CALIBRATION-01); not a G5 validation claim
+docs/faq.md	pooled floor is not guaranteed the stated 95 % probability	statistical caveat explaining why lod95_is_floor blocks informative_negative
+docs/faq.md	become `true` (`capture_lo` and `capture_hi` give the exact 95 % Clopper-Pearson	statistical definition of exact 95% Clopper-Pearson interval
+docs/faq.md	(always true under default `--depth-match`, where prevalence is 50%)	mathematical property of 1:1 matched case-control design (50% prevalence)
+docs/faq.md	95% Wald CI limit closest to 1).	statistical definition of E-value confidence-interval bound
+docs/optional_analyses.md	`discover translated` checks that at least 90% of translated barcodes	barcode overlap gate threshold (parameter)
+docs/read_level_evidence.md	blocks and 80 % agreement, the row fills `expected_orientation`	strand QC threshold (parameter, PLAN EVID-03)
+docs/reference/outputs/core_tables.md	| `ambient_viral_fraction_ub95` |	column definition (95 % bound, relocated from output_reference.md)
+docs/reference/outputs/core_tables.md	| `alignment_breadth` |	column definition; F-005 threshold (relocated from output_reference.md)
+docs/reference/outputs/core_tables.md	so dividing by it gives 100 %	worked arithmetic (relocated from output_reference.md)
+docs/reference/outputs/core_tables.md	badge (above 1 %)	badge threshold parameter (relocated from output_reference.md)
+docs/reference/outputs/core_tables.md	| `lod95_rpm` |	column definition (95% Poisson detection-limit floor)
+docs/reference/outputs/core_tables.md	| `lod95_is_floor` |	column definition (95% detection-limit floor flag)
+docs/reference/outputs/evidence_and_qc.md	would read as 100 % swapping	worked arithmetic (relocated from output_reference.md)
+docs/reference/outputs/evidence_and_qc.md	| `strand_qc.tsv` |	table definition (strand QC threshold parameters, PLAN EVID-03)
+docs/reference/outputs/evidence_and_qc.md	| `molecule_support.tsv`, `read_support_summary.tsv` |	file definition (filter parameters, relocated from output_reference.md)
+docs/reference/outputs/evidence_and_qc.md	`se_delta_bic`, Gini/top-1% shares	column definition (top-1% viral share summary metric)
+docs/reference/outputs/optional_arms.md	**Correction (2026-09-27).** `BARF1`	annotation correction; divergence example (relocated from output_reference.md)
+docs/reference/outputs/optional_arms.md	at least 50 % of the	overlap threshold parameter (relocated from output_reference.md)
+docs/reference/outputs/optional_arms.md	| `mixed` | both of the above in the same cell.	method description of KSHV mixed-veto parameter (PROG-MIXED-VETO-01)
+docs/reference/outputs/optional_arms.md	at 95 % identity, so a divergent	clustering threshold parameter (relocated from output_reference.md)
+docs/reference/outputs/optional_arms.md	≥80 % of the read aligned	alignment filter parameter (relocated from output_reference.md)
+docs/reference/outputs/optional_arms.md	adjusted odds ratio (`adj_OR`, with 95% Wald CI	column definition (95% Wald CI)
+docs/results.md	give the exact 95 % interval of `capture`.	column definition (exact 95% Clopper-Pearson interval)
+docs/user_guide/background/denominators_and_ambient.md	exact 95% Clopper-Pearson intervals when a positive control is present.	method overview (exact 95% interval definition)
+docs/user_guide/background/denominators_and_ambient.md	be the exact 95% upper Poisson confidence bound	mathematical definition of ambient upper bound f_U
+docs/user_guide/background/denominators_and_ambient.md	Under the maximally conservative assumption that **100%**	mathematical assumption (rho = 1 conservative soup bound)
+docs/user_guide/background/denominators_and_ambient.md	least one molecule with 95% probability requires	mathematical definition of Poisson LOD95
+docs/user_guide/background/denominators_and_ambient.md	reported as the exact 95%	mathematical definition of Clopper-Pearson capture CI
+docs/user_guide/background/host_response_and_evidence.md	## Common-outcome E-values with Wald 95% CIs	section heading (statistical method definition)
+docs/user_guide/background/host_response_and_evidence.md	ViralScan also computes the 95% Wald confidence interval	statistical method definition (95% Wald CI)
+docs/user_guide/background/index.md	Wald 95% CIs, competitive host-vs-virus scoring	user-guide card summary (statistical method definition)
+docs/user_guide/index.md	Depth matching, VanderWeele & Ding common-outcome E-values with Wald 95% CIs	user-guide card summary (statistical method definition)

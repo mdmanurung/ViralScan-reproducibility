@@ -1,0 +1,52 @@
+[
+  {
+    "virus": "Epstein-Barr virus",
+    "resolved": 17,
+    "unresolved": []
+  },
+  {
+    "virus": "Human cytomegalovirus",
+    "resolved": 9,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 1",
+    "resolved": 5,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 2",
+    "resolved": 5,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 6A",
+    "resolved": 8,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 6b",
+    "resolved": 7,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 7",
+    "resolved": 8,
+    "unresolved": []
+  },
+  {
+    "virus": "Human herpesvirus 8",
+    "resolved": 13,
+    "unresolved": []
+  },
+  {
+    "virus": "Human papillomavirus 16",
+    "resolved": 2,
+    "unresolved": []
+  },
+  {
+    "virus": "Varicella-zoster virus",
+    "resolved": 5,
+    "unresolved": []
+  }
+]

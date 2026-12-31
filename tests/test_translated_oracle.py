@@ -48,7 +48,7 @@ def _expected(dataset: str) -> list[str]:
 )
 @pytest.mark.parametrize("restrict", ["all", "cells"])
 def test_summarize_reproduces_frozen_summary(lib, dataset, chem, restrict):
-    translated = pytest.importorskip("viralscan.translated")
+    translated = pytest.importorskip("viralscan._internal.translated")
     armp = Path(ARMP)
     frozen = json.loads(
         (armp / "summary" / lib / restrict / f"{lib}.summary.json").read_text()

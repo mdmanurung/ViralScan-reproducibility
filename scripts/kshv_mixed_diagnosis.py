@@ -17,7 +17,7 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-from viralscan.gene_programs import call_cell_programme, catalogue_virus_facts, resolve_markers
+from viralscan._internal.gene_programs import call_cell_programme, catalogue_virus_facts, resolve_markers
 
 V = "Human herpesvirus 8"
 import viralscan

@@ -27,7 +27,7 @@ import generate_truth_panel as gt  # noqa: E402
 import v3_partition as part  # noqa: E402
 import v3_score as score  # noqa: E402
 
-from viralscan import chemistry as chem_mod  # noqa: E402
+from viralscan._internal import chemistry as chem_mod  # noqa: E402
 
 BASE = ["--generation-seed", "1", "--error-rate", "0"]
 

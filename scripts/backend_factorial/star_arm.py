@@ -21,9 +21,9 @@ from pathlib import Path
 PINNED_SRC = "/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data/pinned_snapshots/vs_pinned/af8cb98/src"
 sys.path.insert(0, os.environ.get("PYTHONPATH", PINNED_SRC).split(":")[0])
 
-from viralscan.chemistry import cb_umi_geometry  # noqa: E402
-from viralscan.star_hostvirus import align_cmd  # noqa: E402
-from viralscan.star_run import run_star  # noqa: E402
+from viralscan._internal.chemistry import cb_umi_geometry  # noqa: E402
+from viralscan._internal.star_hostvirus import align_cmd  # noqa: E402
+from viralscan._internal.star_run import run_star  # noqa: E402
 
 DATA = Path(
     "/exports/archive/hg-funcgenom-research/mdmanurung/ViralScan-reproducibility/data"

@@ -31,10 +31,10 @@ import pandas as pd
 import scanpy as sc
 import yaml
 
-from viralscan.gene_programs import load_catalogue
-from viralscan.runconfig import RunConfig
-from viralscan.scripts import gene_programs as gp
-from viralscan.virus_grouping import load_run_identity
+from viralscan._internal.gene_programs import load_catalogue
+from viralscan._internal.runconfig import RunConfig
+from viralscan._internal.scripts import gene_programs as gp
+from viralscan._internal.virus_grouping import load_run_identity
 
 # run from the repro checkout root: data/ is not in branch worktrees
 ROOT = Path.cwd()

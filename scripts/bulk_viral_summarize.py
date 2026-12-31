@@ -143,8 +143,8 @@ def main() -> None:
         sys.path.insert(0, args.pythonpath)
 
     try:
-        from viralscan.virus_grouping import virus_name_for_gene  # noqa: E402
-        from viralscan.anellovirus import merged_name_map as _merged_name_map  # noqa: E402
+        from viralscan._internal.virus_grouping import virus_name_for_gene  # noqa: E402
+        from viralscan._internal.anellovirus import merged_name_map as _merged_name_map  # noqa: E402
     except ImportError:
         sys.exit("ERROR: cannot import viralscan. Set PYTHONPATH=<repo>/src or pass --pythonpath.")
 

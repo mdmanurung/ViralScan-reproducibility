@@ -1,0 +1,39 @@
+{
+  "slurm_job_id": 26428287,
+  "package_commit": "73a7a9ad",
+  "input_dataset": "SRR12682296 deterministic 2M-read subset (first 8,000,000 FASTQ lines, 10xv2 forward)",
+  "scope_note": "q77_repA and q77_repB ran independently against the same panel.idx (32b539a2...); verifies single-cell kb count / X / counts_unique / viral_summary.tsv run-to-run determinism, not yet cross-rebuild panel.idx equality between two independent builds.",
+  "q77_repA_vs_repB_X_exact": true,
+  "q77_repA_vs_repB_counts_unique_exact": true,
+  "q77_repA_vs_repB_viral_summary_bytes_exact": true,
+  "q77_ebv_headline": {
+    "virus_name": "Epstein-Barr virus",
+    "viral_molecules_total_est": 19615.0,
+    "molecules_unique": 9878.0,
+    "infected_called_cells": 124,
+    "n_called_cells": 1481,
+    "pct_infected_called": 8.3727,
+    "n_features_supported": 79,
+    "n_index_genes": 96,
+    "accession_breadth": 0.9479,
+    "ebv2_molecules_total_est": 2516.069438,
+    "ebv2_molecules_unique": 27.0
+  },
+  "buildref_393_ebv_headline": {
+    "index_job_id": 26425016,
+    "n_targets": 469931,
+    "n_dlist_kmers": 3087073,
+    "virus_name": "Epstein-Barr virus",
+    "viral_molecules_total_est": 14098.360764,
+    "molecules_unique": 5965.0,
+    "infected_called_cells": 101,
+    "n_called_cells": 1486,
+    "pct_infected_called": 6.7968,
+    "n_features_supported": 55,
+    "n_index_genes": 96,
+    "accession_breadth": 0.8438,
+    "ebv2_molecules_total_est": 4159.639236,
+    "ebv2_molecules_unique": 3.0,
+    "delta_cause": "Curated viral_panel.gtf indexes 139 NC_007605.1 transcripts (UTRs + EBER/BART ncRNAs) vs 96 raw NCBI protein-coding CDS-only spans in viralscan build ref."
+  }
+}

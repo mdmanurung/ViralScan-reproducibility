@@ -12,7 +12,7 @@ from pathlib import Path
 
 from audit_fastq_pair import FastqAuditError, _open_fastq, _pair_id, _record, audit_pair
 
-from viralscan.run_safety import sha256_file
+from viralscan._internal.run_safety import sha256_file
 
 
 def subset(read1: Path, read2: Path, output: Path, pairs: int) -> dict:

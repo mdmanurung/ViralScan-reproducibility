@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from viralscan.virus_identity import GeneIdentity, VirusIdentityTable
+from viralscan._internal.virus_identity import GeneIdentity, VirusIdentityTable
 
 _spec = importlib.util.spec_from_file_location(
     "dsr03_evidence_cards",
