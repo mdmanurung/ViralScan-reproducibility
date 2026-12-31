@@ -278,10 +278,10 @@
         {
           "artifact_id": "validation-protocol-tests",
           "path": "tests/test_validation_protocol.py",
-          "sha256": "ed5ce285364bed2ab31288aa30646434c10e2e45c9e7f174a2cfa2a7c44e269d"
+          "sha256": "d6d98fcbb47e51570fb294ccc668a3cbee8becfeacdd0319d9b2ba155966a9f5"
         }
       ],
-      "git_sha": "0d3c8e5d1dffc6c415be864a967a90a3b9ab475f",
+      "git_sha": "d94a0cf5ca82f0dfe1b9cac05528cc3f2d919c6e",
       "input_hashes": [
         {
           "id": "validation-protocol",
