@@ -75,7 +75,7 @@ def build_conditions(pool: str = "outside_truth") -> list[dict]:
 def host_loss(truth_tsv, lineage, work: Path) -> dict:
     """``lost_truth_counts`` of a spike truth table (``name``/``cb``/``umi``) against a fragment lineage."""
     sys.path.insert(0, str(grid.SRC))
-    from viralscan.scripts.host_filter import lost_truth_counts
+    from viralscan._internal.scripts.host_filter import lost_truth_counts
 
     work.mkdir(parents=True, exist_ok=True)
     conv = work / "truth_for_loss.tsv"

@@ -35,7 +35,7 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sens07_planted_sensitivity as s7  # noqa: E402
 import v3_lod  # noqa: E402
-from viralscan.virus_identity import VirusIdentityTable  # noqa: E402
+from viralscan._internal.virus_identity import VirusIdentityTable  # noqa: E402
 
 # ── Parameters ───────────────────────────────────────────────────────────────────────────────
 THRESHOLD = 1  # net molecules that count a condition as detected (the default 1-UMI call)
@@ -173,7 +173,7 @@ with open(OUT / "lod95_by_genus.tsv", "w", newline="") as fh:
     w.writerows(result)
 
 # ── Figure 2: per-genome capture versus nearest-panel identity, with the exact DP ────────────
-from viralscan.sensitivity import fragment_capture_exact  # noqa: E402
+from viralscan._internal.sensitivity import fragment_capture_exact  # noqa: E402
 
 fig2, ax2 = plt.subplots(figsize=(5.6, 4))
 for g in GROUPS:

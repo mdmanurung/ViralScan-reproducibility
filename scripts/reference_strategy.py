@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 
 import viralscan
-from viralscan.evidence import _open_maybe_gzip, cb_umi_geometry
-from viralscan.run_safety import sha256_file
+from viralscan._internal.evidence import _open_maybe_gzip, cb_umi_geometry
+from viralscan._internal.run_safety import sha256_file
 
 PANEL_ID = "serratus_plus_expanded_anellovirus"
 # STAR executable for the benchmark harness. Defaults to ``STAR`` on ``PATH``;

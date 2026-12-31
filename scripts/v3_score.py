@@ -384,9 +384,9 @@ def read_run_count_layer(
     import numpy as np
     from scipy import sparse
 
-    from viralscan.kb_outputs import KbCountOutputs
-    from viralscan.run_safety import sha256_file
-    from viralscan.validation import (
+    from viralscan._internal.kb_outputs import KbCountOutputs
+    from viralscan._internal.run_safety import sha256_file
+    from viralscan._internal.validation import (
         _completion_issues,
         _matrix_issues,
         h5ad_contract,

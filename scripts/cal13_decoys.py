@@ -57,9 +57,9 @@ from typing import Any
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from viralscan.enrichment import _bh_adjust  # noqa: E402
-from viralscan.run_safety import sha256_file  # noqa: E402
-from viralscan.scripts.build_reference import (  # noqa: E402
+from viralscan._internal.enrichment import _bh_adjust  # noqa: E402
+from viralscan._internal.run_safety import sha256_file  # noqa: E402
+from viralscan._internal.scripts.build_reference import (  # noqa: E402
     _fasta_records,
     _genome_as_transcript_gtf,
     _write_fasta,

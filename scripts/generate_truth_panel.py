@@ -65,7 +65,7 @@ import v3_score as score  # noqa: E402
 from validate_v3_protocol import require_execution_allowed  # noqa: E402
 
 from viralscan import __version__ as VIRALSCAN_VERSION  # noqa: E402
-from viralscan import chemistry as chem_mod  # noqa: E402
+from viralscan._internal import chemistry as chem_mod  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 GENERATOR_VERSION = "viralscan-truth-panel/1"

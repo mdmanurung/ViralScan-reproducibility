@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-from viralscan.anellovirus import merged_name_map
-from viralscan.scripts.hostresponse import DEFAULT_SEEDS, _safe_name, run_hostresponse
-from viralscan.virus_grouping import group_genes_by_virus
+from viralscan._internal.anellovirus import merged_name_map
+from viralscan._internal.scripts.hostresponse import DEFAULT_SEEDS, _safe_name, run_hostresponse
+from viralscan._internal.virus_grouping import group_genes_by_virus
 
 EBV_NAME = "Epstein-Barr virus"
 

@@ -70,8 +70,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import plant_anello_10x as planter  # noqa: E402
 
-from viralscan import chemistry as chem_mod  # noqa: E402
-from viralscan.sensitivity import minimum_molecules_for_detection  # noqa: E402
+from viralscan._internal import chemistry as chem_mod  # noqa: E402
+from viralscan._internal.sensitivity import minimum_molecules_for_detection  # noqa: E402
 
 DEFAULT_CELLS_PER_CONDITION = 20
 DEFAULT_ERROR_RATE = 0.0
@@ -278,7 +278,7 @@ def write_receipt(
     count_strategy: str,
 ) -> Path:
     """A checksum-bound exact-control receipt for *gene* (``sensitivity.verify_exact_control``)."""
-    from viralscan.validation import require_schema_valid
+    from viralscan._internal.validation import require_schema_valid
 
     manifest = json.loads(manifest_path.read_text())
     rows = [r for r in manifest["sequences"] if r["accession_version"] == accession]
@@ -476,7 +476,7 @@ def plant(args: argparse.Namespace) -> dict[str, Any]:
             f"{expected:g}",
         ]
         if args.index and args.reference_manifest and args.identity:
-            from viralscan.virus_identity import VirusIdentityTable
+            from viralscan._internal.virus_identity import VirusIdentityTable
 
             table = VirusIdentityTable.read_tsv(args.identity)
             gene_row = table.by_gene().get(control["gene"])
@@ -694,7 +694,7 @@ def write_tsv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def run_score(args: argparse.Namespace) -> dict[str, Any]:
-    from viralscan.virus_identity import VirusIdentityTable
+    from viralscan._internal.virus_identity import VirusIdentityTable
 
     if args.group_column != "family":
         raise ValueError("SENS-07 truth records family labels; --group-column must be family")

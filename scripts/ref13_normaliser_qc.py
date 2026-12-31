@@ -22,8 +22,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "src"))
 
-from viralscan.gtf_normalise import normalise_gtf_file  # noqa: E402
-from viralscan.scripts.ncbi_fetch import DEFAULT_CACHE_DIR  # noqa: E402
+from viralscan._internal.gtf_normalise import normalise_gtf_file  # noqa: E402
+from viralscan._internal.scripts.ncbi_fetch import DEFAULT_CACHE_DIR  # noqa: E402
 
 ATTR = re.compile(r'(\w+)\s+"([^"]*)"')
 COLUMNS = (

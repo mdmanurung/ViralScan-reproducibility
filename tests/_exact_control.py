@@ -11,9 +11,9 @@ from __future__ import annotations
 import hashlib
 import json
 
-from viralscan.run_safety import sha256_file
-from viralscan.scripts import detection as D
-from viralscan.virus_identity import GeneIdentity, VirusIdentityTable
+from viralscan._internal.run_safety import sha256_file
+from viralscan._internal.scripts import detection as D
+from viralscan._internal.virus_identity import GeneIdentity, VirusIdentityTable
 
 ACCESSION = "NC_123456.1"
 

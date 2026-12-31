@@ -38,14 +38,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from viralscan.anello_align import (  # noqa: E402
+from viralscan._internal.anello_align import (  # noqa: E402
     accession_metrics,
     align_cmd,
     iter_fasta,
     parse_sam_line,
     virus_molecules,
 )
-from viralscan.scripts.host_filter import starsolo_barcode_args  # noqa: E402
+from viralscan._internal.scripts.host_filter import starsolo_barcode_args  # noqa: E402
 
 #: Anellovirus accessions are the panel rows whose family is Anelloviridae.
 FAMILY = "Anelloviridae"

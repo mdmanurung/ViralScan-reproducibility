@@ -36,7 +36,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plant_anello_10x as planter  # noqa: E402
-from viralscan.scripts import ncbi_fetch as nf  # noqa: E402
+from viralscan._internal.scripts import ncbi_fetch as nf  # noqa: E402
 
 # ── Parameters ───────────────────────────────────────────────────────────────────────────────
 SEED = 20261102  # every shuffle and every NCBI subsample derives from this

@@ -52,7 +52,7 @@ def _resolve_target_label(run_dir: Path, target: str) -> str:
     """Canonical label of the target via the installed viralscan resolver, else as given."""
 
     try:
-        from viralscan.evidence import resolve_viral_target
+        from viralscan._internal.evidence import resolve_viral_target
 
         ids = [line.strip() for line in (run_dir / "log" / "analysis.txt").open()]
         return resolve_viral_target(target, ids)[0]

@@ -12,8 +12,8 @@ import pytest
 
 matplotlib.use("Agg")
 
-from viralscan.runconfig import RunConfig  # noqa: E402
-from viralscan.scripts import detection as D  # noqa: E402
+from viralscan._internal.runconfig import RunConfig  # noqa: E402
+from viralscan._internal.scripts import detection as D  # noqa: E402
 
 
 def _adata(X, genes):

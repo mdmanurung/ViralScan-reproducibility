@@ -40,15 +40,15 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO / "src") not in sys.path:  # run from a checkout without `pip install -e .`
     sys.path.insert(0, str(REPO / "src"))
 
-from viralscan.evidence import _is_low_complexity  # noqa: E402
-from viralscan.molecule_verdict import (  # noqa: E402
+from viralscan._internal.evidence import _is_low_complexity  # noqa: E402
+from viralscan._internal.molecule_verdict import (  # noqa: E402
     counted_read_numbers,
     deduplicate_competitive_alignments,
     side_score,
     verdict_of,
 )
-from viralscan.read_support import write_molecule_support  # noqa: E402
-from viralscan.run_safety import software_identity  # noqa: E402
+from viralscan._internal.read_support import write_molecule_support  # noqa: E402
+from viralscan._internal.run_safety import software_identity  # noqa: E402
 
 READ_COLS = [
     "read",

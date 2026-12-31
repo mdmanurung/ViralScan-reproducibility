@@ -2674,3 +2674,61 @@ deviations:
     git_sha: 18c26ba2
     review_reference: independent pre-G3 adversarial review of DEV-055 (18c26ba2, 2026-12-25; not Biomni)
     record_sha256: a11fb9d944c9a9e1d6e82b524de95325e83179a86d097c231a59cc9f6207ffb6
+  - deviation_id: DEV-057
+    date: '2026-12-31'
+    affected_workflow_row_ids: []
+    protocol_section: references, execution_readiness, principal_risks, frozen_inputs
+    description: 'DRAFT, proposed_pending_user_signoff. Combines (A) package re-pin REPRO-REPIN from fe732c5f
+      to ViralScan main 89b23d6f (89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2; post-PR-#369 publication-readiness
+      Wave 1-4 fixes, principled super-expressors, scvi-tools docs, byte-identical de-bloat, and PR #370 claim-marker
+      restoration) and (B) Q77-restored candidate production reference viral_ref_q77_26425015 (amending DEV-053
+      to DEV-056 draft). Does not sign G3, does not create freeze_sidecar.yaml, does not flip any execution flag,
+      and edits none of DEV-000 to DEV-056. (A) Package re-pin: updates provenance/PACKAGE_BASE_SHA to 89b23d6fb3e5b66c3b8f47f7e8f36e9bb003e4b2,
+      re-hashes 14 changed/relocated package rows in analysis/v3_artifact_inventory.tsv and claims/registry.json
+      (relocating build_reference.py to src/viralscan/_internal/scripts/build_reference.py and v3-molecule-conservation-synthetic
+      from deleted docs/v3_counting_contract.md to docs/user_guide/background/multimapping_and_em.md), updates
+      claims/unmarked_allowlist.tsv for post-fe732c5f public docs (0 unmarked claims, 0 unused anchors), migrates
+      repro scripts/tests and FROZEN_KEY_CONSUMERS to viralscan._internal.* imports, and confirms validation_protocol.schema.json
+      remains byte-identical (7332788c...). (B) Q77-restored candidate G4 reference: per owner decision on 2026-12-30
+      (PUB-READY-PHASE0-1), scripts/build_bundled_panel_ref.py and build_reference.py now pass combined.fa +
+      genome.fa to kb ref --d-list. SLURM job 26425015 built viral_ref_q77_26425015 from clean committed package
+      SHA a6a5ffba (no uncommitted patch; merged into main via PR #369): all 7 input/derived text files match
+      viral_ref_bench01 byte-for-byte (472,481 targets, 6,712 indexed viral transcripts, 85,523,958 k-mers),
+      n_dlist_kmers is restored from 2,809,430 to 3,095,695 (dlist_combined_genome.fa sha256 ae64638e..., combining
+      combined.fa 1822051d... + Ensembl GRCh38 genome.fa 1e74081a...), and 10/10 gene-program viruses resolve
+      100% of markers. Track A2 single-cell determinism check (SLURM job 26428287, reference/viral_ref_q77_26425015/g4_equiv_summary.json)
+      verified exact byte-identical X, counts_unique, and viral_summary.tsv across two independent viralscan
+      run executions (q77_repA vs q77_repB) on a deterministic 2M-read EBV SRR12682296 subset against the same
+      panel.idx (32b539a2...); independent cross-rebuild single-cell kb count BUS / counts_unique / X equality
+      across two separate viral_ref_q77 builds remains required before G4 closes, and curated_combined_index
+      stays digest_status: pending / sha256: null. Digests moved: frozen_inputs.contract_sha256 8d4b2d18 to 83fedbe5.
+      All other section digests unchanged.'
+    reason: Moves provenance/PACKAGE_BASE_SHA from fe732c5f (55 commits behind ViralScan main) to the current
+      post-PR-#369/#370 release-candidate main SHA and reconciles protocol.yaml with the owner-approved 2026-12-30
+      Q77 combined.fa + genome.fa D-list rebuild (viral_ref_q77_26425015, job 26425015) and Track A2 single-cell
+      determinism receipt (job 26428287) before setting the reviewed commit R for G3.
+    outcome_triggered: false
+    outcome_triggered_justification: Package pin bookkeeping and Q77 reference-build metadata update from a clean
+      committed SHA; moves no protocol rule, endpoint, threshold, seed, or grid level. No workflow row has executed,
+      and no scored or protected holdout dataset was read.
+    user_decisions_recorded:
+    - 'Q77 D-list restoration (user decision, 2026-12-30, PUB-READY-PHASE0-1): switched scripts/build_bundled_panel_ref.py
+      and build_reference.py --genome-dlist to pass combined.fa + genome.fa (restoring 3,095,695 D-list k-mers
+      in viral_ref_q77_26425015) while keeping reference-1 dustmasker soft-masking unchanged.'
+    user_decision_needed:
+    - Confirm the package pin move from fe732c5f to 89b23d6f (14 re-hashed/relocated package rows, _internal
+      import migration, and DOC-10 allowlist refresh).
+    - Approve viral_ref_q77_26425015 (Q77 combined.fa + genome.fa D-list, 3,095,695 k-mers, clean SHA a6a5ffba)
+      as the proposed G4 production reference replacing viral_ref_bench01, noting that independent cross-rebuild
+      single-cell kb count BUS / counts_unique / X equality and the +537 indexed viral transcript delta verification
+      remain required before G4 closes.
+    - 'Complete the remaining owner-only G3 gates: owed Biomni review on commit R (or explicit waiver), private
+      holdout-registry check (GSE351695, GSE230239, GSE154900), seed 20261104 confirmation, holdout_salt_sha256
+      for freeze_sidecar.yaml, and sign-off of DEV-044 to DEV-057 in the G3 signing commit.'
+    protocol_sha256_before: 8d4b2d185c2dc081446d85ea39b8f58df9c92353a0aa6c4e848642d39eee5301
+    protocol_sha256_after: 83fedbe523cf8e6d20fdc3ef343bc7442191dd17dbf20350cf30fc552bd2f9e6
+    digest_scope: frozen_inputs.contract_sha256
+    git_sha: 3f2969c4
+    review_reference: 'ViralScan PR #369/#370 (89b23d6f), reference/viral_ref_q77_26425015/manifest.json (job
+      26425015), and reference/viral_ref_q77_26425015/g4_equiv_summary.json (job 26428287)'
+    record_sha256: 1707585ee26df7672e5b08692b382196b0510e8237a3a2db2a4f6b346f8ebfaa

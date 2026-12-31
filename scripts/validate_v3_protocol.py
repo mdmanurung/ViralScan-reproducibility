@@ -1892,7 +1892,7 @@ FROZEN_KEY_CONSUMERS: dict[str, str] = {
     "partitions.generated_sample_structure": "consumed: generate_truth_panel.production_structure_errors",
     "calibration.uncertainty.replicates": "pinned: v3_lod.REPLICATES",
     "calibration.uncertainty.minimum_samples_for_interval": "pinned: v3_lod.MINIMUM_UNITS",
-    "calibration.threshold_search.grid": "consumed: viralscan.evidence_tiers.grid_from_protocol",
+    "calibration.threshold_search.grid": "consumed: viralscan._internal.evidence_tiers.grid_from_protocol",
 }
 
 

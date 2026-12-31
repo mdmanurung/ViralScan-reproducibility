@@ -25,8 +25,8 @@ import generate_truth_panel as gt  # noqa: E402
 import v3_score as score  # noqa: E402
 import validate_v3_protocol as gate  # noqa: E402
 
-from viralscan.defaults import DEFAULTS  # noqa: E402
-from viralscan.runconfig import RunConfig  # noqa: E402
+from viralscan._internal.defaults import DEFAULTS  # noqa: E402
+from viralscan._internal.runconfig import RunConfig  # noqa: E402
 
 BLOCK = ("harmonization", "cell_universe", "host_only_emptydrops")
 
@@ -126,7 +126,7 @@ def test_m5_external_is_allowed_and_needs_no_seed(protocol):
 
 def test_m5_the_cli_still_offers_knee_for_non_protocol_use():
     # PLAN SW-23 / DEF-00 A7: the option stays, warned, outside protocol runs.
-    from viralscan.defaults import CELL_CALLING_METHODS
+    from viralscan._internal.defaults import CELL_CALLING_METHODS
 
     assert "knee" in CELL_CALLING_METHODS
 

@@ -41,8 +41,8 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO / "src") not in sys.path:  # run from a checkout without `pip install -e .`
     sys.path.insert(0, str(REPO / "src"))
 
-from viralscan.sensitivity import poisson_detection_probability  # noqa: E402
-from viralscan.virus_grouping import group_genes_by_identity, load_run_identity  # noqa: E402
+from viralscan._internal.sensitivity import poisson_detection_probability  # noqa: E402
+from viralscan._internal.virus_grouping import group_genes_by_identity, load_run_identity  # noqa: E402
 
 REFERENCE_ARM = "combined_off"
 EVIDENCE_DIRS = ("evidence_v2", "evidence")

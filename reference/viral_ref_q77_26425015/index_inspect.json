@@ -1,0 +1,14 @@
+{
+  "max_ec_size": 9921,
+  "discarded_ec_count": 0,
+  "n_unitigs": 525120,
+  "n_targets": 472481,
+  "n_kmers": 85523958,
+  "n_dlist_kmers": 3095695,
+  "k": 31,
+  "index_version": 13,
+  "kallisto": "kb_python bundled kallisto 0.52.0",
+  "kallisto_version": "0.52.0",
+  "index": "pub_ready_2026-12-30/viral_ref_q77_26425015/panel.idx",
+  "index_bytes": 533245548
+}

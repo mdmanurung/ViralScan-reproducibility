@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from viralscan.evidence import write_competitive_fasta
+from viralscan._internal.evidence import write_competitive_fasta
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "package_starsolo_viral_references.py"
 _spec = importlib.util.spec_from_file_location("package_starsolo_viral_references", SCRIPT)

@@ -25,8 +25,8 @@ import numpy as np
 import pandas as pd
 import scanpy as sc
 
-from viralscan.gene_programs import EVIDENCE_LAYER
-from viralscan.virus_grouping import group_genes_by_identity, load_run_identity
+from viralscan._internal.gene_programs import EVIDENCE_LAYER
+from viralscan._internal.virus_grouping import group_genes_by_identity, load_run_identity
 
 ROUND, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 KSHV = "Human herpesvirus 8"

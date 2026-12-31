@@ -296,7 +296,12 @@ def check_run(
         known = host_truth | {(cb, umi) for cb, umi, _ in planted}
         if {(row["barcode"], row["umi"]) for row in assignments} != known:
             failures.append("the molecules that entered counting differ from the truth molecules")
-    adata = ad.read_h5ad(sample_dir / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad")
+    from viralscan._internal.kb_outputs import KbCountOutputs
+
+    h5 = KbCountOutputs(sample_dir).adata_multimap
+    if not h5.is_file():
+        h5 = sample_dir / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad"
+    adata = ad.read_h5ad(h5)
     failures += conservation_failures(adata, assignments)
     return dict(
         sample=sample,
@@ -329,8 +334,13 @@ def compare_runs(first: Path, second: Path) -> list[str]:
             for row in read_assignments(sample_dir)
         )
 
-    path = Path("kb-python") / "counts_unfiltered" / "adata_multimap.h5ad"
-    a, b = ad.read_h5ad(first / path), ad.read_h5ad(second / path)
+    from viralscan._internal.kb_outputs import KbCountOutputs
+
+    def _h5(sample_dir: Path) -> Path:
+        p = KbCountOutputs(sample_dir).adata_multimap
+        return p if p.is_file() else sample_dir / "kb-python" / "counts_unfiltered" / "adata_multimap.h5ad"
+
+    a, b = ad.read_h5ad(_h5(first)), ad.read_h5ad(_h5(second))
     failures = []
     if canonical(first) != canonical(second):
         failures.append("molecule assignments differ")

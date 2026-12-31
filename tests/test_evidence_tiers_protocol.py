@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from viralscan import evidence_tiers as et
-from viralscan.evidence_tiers import Calibration, Cutoffs, GridPoint, TierEvidence  # noqa: F401
+from viralscan._internal import evidence_tiers as et
+from viralscan._internal.evidence_tiers import Calibration, Cutoffs, GridPoint, TierEvidence  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "analysis" / "v3_validation" / "protocol.yaml"

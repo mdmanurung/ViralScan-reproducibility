@@ -380,7 +380,7 @@ def _plan(tmp_path: Path, sample: str = "s0123456789ab"):
 
 
 def test_plan_commands_parse_with_the_real_parsers(tmp_path):
-    from viralscan.menu import create_help
+    from viralscan._internal.menu import create_help
 
     commands = _plan(tmp_path)
     assert len(commands) == 11

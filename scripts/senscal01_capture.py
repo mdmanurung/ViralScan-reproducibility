@@ -31,8 +31,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sens07_planted_sensitivity as s7  # noqa: E402
-from viralscan.sensitivity import fragment_capture_exact  # noqa: E402
-from viralscan.virus_identity import VirusIdentityTable  # noqa: E402
+from viralscan._internal.sensitivity import fragment_capture_exact  # noqa: E402
+from viralscan._internal.virus_identity import VirusIdentityTable  # noqa: E402
 
 # ── Parameters ───────────────────────────────────────────────────────────────────────────────
 DIVERGENCES = [0, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10, 0.125, 0.15]

@@ -9,9 +9,9 @@ import pandas as pd
 import pytest
 import scipy.sparse as sp
 
-from viralscan.hostresponse_contract import CV_MODES, validate_evaluation
-from viralscan.scripts import hostresponse as hr
-from viralscan.scripts.hostresponse import run_hostresponse
+from viralscan._internal.hostresponse_contract import CV_MODES, validate_evaluation
+from viralscan._internal.scripts import hostresponse as hr
+from viralscan._internal.scripts.hostresponse import run_hostresponse
 
 N_GROUPS, PER_GROUP = 6, 10
 N = N_GROUPS * PER_GROUP
@@ -50,6 +50,7 @@ def _inputs(tmp_path, y=None, **obs_cols):
         n_stab_iter=5,
         detection_threshold=1,
         control_mito=False,
+        depth_match=False,
     )
 
 

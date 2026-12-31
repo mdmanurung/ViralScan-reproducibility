@@ -1,0 +1,9 @@
+{
+  "gtf": "pub_ready_2026-12-30/viral_ref_q77_26425015/viral_panel.gtf",
+  "n_genes": 6654,
+  "n_transcripts": 6818,
+  "n_contigs": 2414,
+  "exon_bp": 10580674,
+  "analysis_extract_seconds": 0.031,
+  "warnings": []
+}

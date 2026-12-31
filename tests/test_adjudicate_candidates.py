@@ -15,7 +15,7 @@ import pytest
 
 from scripts.governance_utils import package_path
 
-from viralscan.virus_identity import GeneIdentity, VirusIdentityTable
+from viralscan._internal.virus_identity import GeneIdentity, VirusIdentityTable
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
@@ -336,7 +336,7 @@ def test_every_level_the_ladder_emits_has_a_package_tier_analogue():
     import inspect
     import re
 
-    from viralscan.evidence_tiers import STUDY_LEVEL_TO_PACKAGE_TIER
+    from viralscan._internal.evidence_tiers import STUDY_LEVEL_TO_PACKAGE_TIER
 
     source = inspect.getsource(adj.adjudicate) + inspect.getsource(adj._cap)
     literal = {int(n) for n in re.findall(r"return (\d),|_cap\((\d),", source) for n in n if n}

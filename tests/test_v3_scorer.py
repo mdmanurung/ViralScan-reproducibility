@@ -313,14 +313,14 @@ def native_count_run(tmp_path):
     }
     (sample.parent / "run_manifest.json").write_text(json.dumps(manifest))
     (sample / "config.yaml").write_text("output: sample\n")
-    from viralscan.run_safety import write_run_complete
+    from viralscan._internal.run_safety import write_run_complete
 
     write_run_complete(sample.parent)
     return sample, counts, adata
 
 
 def native_declaration(counts):
-    from viralscan.run_safety import sha256_file
+    from viralscan._internal.run_safety import sha256_file
 
     return {
         "barcodes": ["TGCA-1", "ACGT-1"],
@@ -333,7 +333,7 @@ def native_declaration(counts):
 
 
 def test_native_output_adapter_uses_declared_cells_genes_and_layer(native_count_run):
-    from viralscan.run_safety import sha256_file
+    from viralscan._internal.run_safety import sha256_file
 
     sample, counts, _ = native_count_run
     matrix, provenance = score.read_run_count_layer(sample, **native_declaration(counts))
@@ -390,7 +390,7 @@ def test_native_output_adapter_checks_persisted_count_contract(native_count_run,
     else:
         adata.obs_names = ["ACGT-1", "ACGT-1", "empty"]
     adata.write_h5ad(counts)
-    from viralscan.run_safety import write_run_complete
+    from viralscan._internal.run_safety import write_run_complete
 
     write_run_complete(sample.parent)
     with pytest.raises(ValueError):
@@ -415,7 +415,7 @@ def test_native_adapter_refuses_uncompleted_or_unpinned_output(native_count_run)
 def test_native_adapter_is_dense_and_output_order_independent(native_count_run):
     import numpy as np
 
-    from viralscan.run_safety import write_run_complete
+    from viralscan._internal.run_safety import write_run_complete
 
     sample, counts, adata = native_count_run
 
