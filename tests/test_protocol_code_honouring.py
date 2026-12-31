@@ -87,8 +87,16 @@ def test_m2_seed_source_is_followed_not_hard_coded(protocol):
 
 
 def test_m2_a_pending_seed_cannot_be_used(protocol):
+    pending = copy.deepcopy(protocol)
+    pending["seeds"]["generation"] = {
+        "status": "pending",
+        "value": None,
+        "resolution_task": "VAL-01",
+        "freeze_required": True,
+        "pending_reason": "pending for this test",
+    }
     with pytest.raises(ValueError, match="not a frozen integer seed"):
-        gate.frozen_seed(protocol, "generation")
+        gate.frozen_seed(pending, "generation")
 
 
 def test_m2_guard_runs_the_execution_gate_first(protocol):

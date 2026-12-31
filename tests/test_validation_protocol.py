@@ -1400,14 +1400,28 @@ def test_frozen_inputs_covers_every_frozen_seed_and_factor(protocol: dict) -> No
 
 
 def test_pending_seeds_may_still_change_freely(protocol: dict, schema: dict) -> None:
-    """The rule binds frozen entries only; VAL-01 must still be able to land."""
-    tampered = deepcopy(protocol)
-    assert tampered["seeds"]["generation"]["status"] == "pending"
+    """The rule binds frozen entries only; VAL-01 must still be able to land.
+
+    Constructs a pending copy so the invariant holds both before and after G3
+    freezes ``seeds.generation`` (G3-PREP-2).
+    """
+    pending = deepcopy(protocol)
+    pending["seeds"]["generation"] = {
+        "status": "pending",
+        "value": None,
+        "resolution_task": "VAL-01",
+        "freeze_required": True,
+        "pending_reason": "pending before G3",
+    }
+    pending["frozen_inputs"]["contract_sha256"] = frozen_inputs_sha256(pending)
+
+    tampered = deepcopy(pending)
     tampered["seeds"]["generation"]["pending_reason"] = "reworded during VAL-01 design"
 
     errors = validate_protocol(tampered, schema)
 
     assert not any("frozen_inputs" in error for error in errors)
+    assert errors == []
 
 
 def test_frozen_inputs_states_what_it_does_not_cover(protocol: dict) -> None:
